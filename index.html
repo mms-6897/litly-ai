@@ -1,0 +1,1220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | Read Slowly. Remember More.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #81796f;
+  --line: #e1dbd2;
+  --accent: #8d4235;
+  --soft: #ede9e2;
+  --green: #526c59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { font: inherit; }
+
+.sidebar {
+  width: 279px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 36px 29px 25px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  z-index: 5;
+}
+
+.logo {
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 62px;
+}
+
+.logo-icon {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+nav { display: grid; gap: 6px; }
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #a49b90;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+main {
+  margin-left: 279px;
+  padding: 35px 50px 65px;
+  max-width: 1600px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 9px 0 14px;
+  letter-spacing: -.8px;
+}
+
+h2 { font-size: 27px; }
+h3 { font-size: 20px; }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 690px;
+  font-size: 16px;
+}
+
+.streak {
+  border: 1px solid var(--line);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  gap: 24px;
+  margin-top: 39px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 26px 28px;
+  margin-bottom: 23px;
+}
+
+.featured {
+  padding: 39px 40px;
+  min-height: 415px;
+}
+
+.flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 7px 12px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.featured h2 {
+  font-size: 35px;
+  margin: 23px 0 8px;
+}
+
+.author {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.italic {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.metadata {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 25px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary:hover { opacity: .85; }
+
+.secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.section-heading {
+  margin: 26px 0 12px;
+}
+
+.passage-row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.passage-row:last-child { border-bottom: 0; }
+.passage-row:hover h3 { color: var(--accent); }
+.passage-row h3 { margin: 0 0 4px; font-size: 19px; }
+
+.number {
+  color: var(--accent);
+  min-width: 28px;
+}
+
+.right-card h2 {
+  font-size: 24px;
+  margin: 12px 0 8px;
+}
+
+.progress {
+  height: 7px;
+  background: #ebe6df;
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 17px 0 9px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 30px;
+  transition: width .4s;
+}
+
+.progress-fill.green { background: var(--green); }
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 19px;
+}
+
+.stat strong {
+  display: block;
+  font: 25px 'Playfair Display', serif;
+}
+
+.stat small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.tip-word {
+  background: #f1eee7;
+}
+
+.tip-word h2 {
+  font: italic 29px 'Playfair Display', serif;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.reader {
+  max-width: 800px;
+  margin: 15px auto;
+}
+
+.reader h1 { font-size: 40px; }
+
+.reader-text {
+  font: 21px/2 'Playfair Display', serif;
+  white-space: pre-line;
+  margin: 32px 0;
+}
+
+.reader-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.question {
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0;
+}
+
+.question p { font-weight: 500; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.option:hover { background: var(--soft); }
+
+.option input { accent-color: var(--accent); }
+
+.feedback {
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 18px;
+  display: none;
+  line-height: 1.7;
+}
+
+.feedback.show { display: block; }
+.feedback.good { background: #edf2eb; color: #405a45; }
+.feedback.retry { background: #f5eee8; color: #8d4235; }
+
+.hidden { display: none !important; }
+
+.small-link {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+}
+
+@media(max-width: 1000px) {
+  main { padding: 30px 25px; }
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 650px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo { margin: 0 0 12px; }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  .sidebar-footer { display: none; }
+  main { margin: 0; padding: 25px 17px; }
+  h1 { font-size: 32px; }
+  .featured { padding: 25px; }
+  .featured h2 { font-size: 28px; }
+  .streak { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo"><span class="logo-icon">♧</span>Litly AI</div>
+
+  <nav>
+    <button class="active">▣ &nbsp; Today</button>
+    <button onclick="comingSoon('Library')">Ⅲ &nbsp; Library</button>
+    <button onclick="comingSoon('Journal')">▤ &nbsp; Journal</button>
+    <button onclick="comingSoon('Hand in')">◇ &nbsp; Hand in</button>
+    <button onclick="comingSoon('Chat with Litly')">◌ &nbsp; Chat with Litly</button>
+    <button onclick="comingSoon('Focus room')">◷ &nbsp; Focus room</button>
+    <button onclick="comingSoon('Review')">▱ &nbsp; Review</button>
+    <button onclick="comingSoon('Vocabulary')">✧ &nbsp; Vocabulary</button>
+    <button onclick="comingSoon('Reading room')">♧ &nbsp; Reading room</button>
+    <button onclick="comingSoon('Workshop')">⌁ &nbsp; Workshop</button>
+    <button onclick="comingSoon('Settings')">⚙ &nbsp; Settings</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    READ SLOWLY.<br>
+    REMEMBER MORE.
+  </div>
+</aside>
+
+<main>
+
+<!-- TODAY DASHBOARD -->
+<section id="today-page" class="page active">
+
+  <div class="topline">
+    <span class="eyebrow" id="today-date"></span>
+    <span class="streak" id="streak">♨ &nbsp; 0-day streak</span>
+  </div>
+
+  <h1 id="greeting">Good evening. One passage is waiting.</h1>
+
+  <p class="subtitle" id="level-description">
+    Level 1 · Approachable. Passages grow as your comprehension develops.
+  </p>
+
+  <div class="layout">
+
+    <div>
+      <div class="card featured">
+
+        <div class="flex">
+          <span class="eyebrow">Today's passage</span>
+          <span class="tag" id="level-tag">LEVEL 1 · APPROACHABLE</span>
+        </div>
+
+        <h2 id="featured-title">The Ants and the Grasshopper</h2>
+        <div class="author" id="featured-author">Aesop · Classics</div>
+
+        <p class="description italic" id="featured-description">
+          A fable about time. Notice how reasonable the grasshopper
+          sounds, and how the story refuses to let him be right.
+        </p>
+
+        <div class="metadata">
+          <span id="featured-words">80 words</span>
+          <span>•</span>
+          <span id="featured-time">about 1 min</span>
+          <span>•</span>
+          <span>then active recall</span>
+        </div>
+
+        <button class="primary" onclick="beginReading()">
+          Begin reading &nbsp; →
+        </button>
+      </div>
+
+      <div class="flex section-heading">
+        <span class="eyebrow">Further in your path</span>
+        <button class="small-link" onclick="showPath()">Whole collection →</button>
+      </div>
+
+      <div class="card" id="path-list"></div>
+    </div>
+
+    <div>
+
+      <div class="card right-card">
+        <div class="flex">
+          <span class="eyebrow">Stamina plan</span>
+          <span class="tag">BUILDING</span>
+        </div>
+
+        <h2 id="stamina-ceiling">80 words in one sitting</h2>
+
+        <p class="description" id="stamina-description">
+          About 1 minute. One finished passage at this length keeps the base you have built.
+        </p>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+        <p class="description" id="next-ceiling">
+          ↗ Your next reading ceiling is 120 words.
+        </p>
+
+        <div class="progress">
+          <div class="progress-fill" id="stamina-bar"></div>
+        </div>
+      </div>
+
+      <div class="card right-card">
+        <span class="eyebrow">Reading stamina</span>
+        <h2 id="stamina-name">First Pages</h2>
+        <p class="description">Building the habit of finishing a whole passage.</p>
+
+        <div class="progress">
+          <div class="progress-fill" id="overall-bar"></div>
+        </div>
+
+        <div class="flex description">
+          <span id="longest-passage">Longest passage: 0 words</span>
+          <span>80 for Steady Reader</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="minutes-read">0</strong>
+            <small>MINUTES READ</small>
+          </div>
+          <div class="stat">
+            <strong id="passages-finished">0</strong>
+            <small>PASSAGES FINISHED</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card right-card">
+        <span class="eyebrow">Due for review</span>
+        <div class="flex">
+          <h2 id="review-count">0</h2>
+          <span class="description">ideas and words ready to come back</span>
+        </div>
+        <button class="small-link" onclick="alert('Your review system will be developed in the Review section.')">
+          Start review →
+        </button>
+      </div>
+
+      <div class="card right-card">
+        <span class="eyebrow">Staying with it</span>
+        <h2>Same time, same chair</h2>
+        <p class="description">
+          The habit is what carries the stamina, not the willpower.
+          A fixed time and place removes one decision from the day.
+        </p>
+        <p class="description">
+          A short, finished passage beats a long, abandoned one.
+        </p>
+      </div>
+
+      <div class="card tip-word">
+        <span class="eyebrow">Word worth keeping</span>
+        <h2>Perseverance</h2>
+        <p>Continuing steadily despite difficulty.</p>
+        <hr style="border:0;border-top:1px solid var(--line)">
+        <p class="description">Learning here is a daily habit, not a burst of enthusiasm.</p>
+      </div>
+
+      <p class="description" style="padding:0 5px">
+        Your session is set for 08:00. A short, finished passage beats a long, abandoned one.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- READING PAGE -->
+<section id="reader-page" class="page">
+  <div class="reader">
+
+    <button class="secondary" onclick="showToday()">← Back to today</button>
+
+    <p class="eyebrow" id="reader-category" style="margin-top:35px"></p>
+    <h1 id="reader-title"></h1>
+    <p class="description" id="reader-author"></p>
+    <span class="tag" id="reader-level"></span>
+
+    <p class="reader-text" id="reader-text"></p>
+
+    <div class="reader-tools">
+      <span class="description" id="reader-word-count"></span>
+      <span class="description">Read carefully. There is no rush.</span>
+    </div>
+
+    <div class="card" style="margin-top:35px">
+      <span class="eyebrow">Ready to reflect?</span>
+      <h2>Before you move on</h2>
+      <p class="description">
+        Take a moment to consider the passage. Your understanding matters more than your speed.
+      </p>
+      <button class="primary" onclick="beginQuiz()">Continue to active recall →</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ PAGE -->
+<section id="quiz-page" class="page">
+  <div class="reader">
+    <button class="secondary" onclick="showReader()">← Back to passage</button>
+
+    <p class="eyebrow" style="margin-top:35px">Active recall</p>
+    <h1>What stayed with you?</h1>
+    <p class="subtitle">
+      Answer from what you understood. You can revisit the passage if necessary.
+    </p>
+
+    <div class="card" id="quiz-container"></div>
+
+    <button class="primary" onclick="submitQuiz()">Check my understanding →</button>
+
+    <div class="feedback" id="quiz-feedback"></div>
+    <button class="primary hidden" id="continue-button" onclick="finishQuiz()">
+      Continue →
+    </button>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="result-page" class="page">
+  <div class="reader">
+    <p class="eyebrow">Reading reflection</p>
+    <h1 id="result-title">A passage completed.</h1>
+    <div class="card">
+      <h2 id="result-score"></h2>
+      <p class="description" id="result-message"></p>
+      <p class="description" id="result-level"></p>
+      <button class="primary" onclick="showToday()">Return to Today →</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+
+// -----------------------------------
+// PASSAGE COLLECTION
+// -----------------------------------
+
+const passages = [
+{
+  title: "The Ants and the Grasshopper",
+  author: "Aesop",
+  category: "Classics · Fable",
+  level: 1,
+  length: 80,
+  description: "A fable about time. Notice how reasonable the grasshopper sounds, and how the story refuses to let him be right.",
+  text: `During the warm summer months, a grasshopper spent his days singing beneath the sun. Nearby, a colony of ants worked steadily, carrying food back to their home.
+
+"Why work so hard?" the grasshopper asked. "There is plenty of time to prepare for tomorrow."
+
+The ants continued their work. They understood that the pleasant days would not last forever.
+
+When winter arrived, the grasshopper discovered that the fields had changed. The food he had taken for granted was no longer easy to find.
+
+The fable asks us to consider the relationship between present comfort and future responsibility.`,
+  questions: [
+    {
+      q: "What contrast is central to the fable?",
+      options: [
+        "The difference between summer and winter weather",
+        "Preparation for the future versus enjoying the present",
+        "The differences between two types of insects"
+      ],
+      answer: 1,
+      explanation: "The ants prepare for a future difficulty, while the grasshopper prioritizes immediate enjoyment."
+    },
+    {
+      q: "Why do the ants continue working?",
+      options: [
+        "They understand that favorable conditions will not last",
+        "They want to impress the grasshopper",
+        "They dislike spending time outside"
+      ],
+      answer: 0,
+      explanation: "Their actions reflect an awareness that circumstances can change."
+    },
+    {
+      q: "What broader idea does the fable explore?",
+      options: [
+        "Competition is always necessary",
+        "Music is more valuable than work",
+        "Present decisions can affect future circumstances"
+      ],
+      answer: 2,
+      explanation: "The story connects present choices with their future consequences."
+    }
+  ]
+},
+{
+  title: "Who Has Seen the Wind?",
+  author: "Christina Rossetti",
+  category: "Poetry",
+  level: 1,
+  length: 42,
+  description: "A short poem about how invisible things can be understood through their effects.",
+  text: `Who has seen the wind?
+Neither I nor you:
+But when the leaves hang trembling,
+The wind is passing through.
+
+Who has seen the wind?
+Neither you nor I:
+But when the trees bow down their heads,
+The wind is passing by.`,
+  questions: [
+    {
+      q: "How does the poem suggest that the wind exists?",
+      options: [
+        "By describing its color",
+        "By showing its effects on leaves and trees",
+        "By explaining where it comes from"
+      ],
+      answer: 1,
+      explanation: "The wind is invisible, but its effects can be observed."
+    },
+    {
+      q: "What is the poem's central contrast?",
+      options: [
+        "Seeing something directly versus noticing its effects",
+        "Summer versus winter",
+        "Trees versus flowers"
+      ],
+      answer: 0,
+      explanation: "The poem distinguishes direct sight from indirect understanding."
+    },
+    {
+      q: "What technique makes the wind feel present?",
+      options: [
+        "A detailed scientific explanation",
+        "A conversation between characters",
+        "Images of movement in nature"
+      ],
+      answer: 2,
+      explanation: "The trembling leaves and bending trees make an invisible force tangible."
+    }
+  ]
+},
+{
+  title: "The Value of Attention",
+  author: "Litly Original",
+  category: "Essays · Reflection",
+  level: 2,
+  length: 130,
+  description: "A reflection on the difference between looking at something and truly noticing it.",
+  text: `Attention is not simply the act of looking. It is the decision to remain with something long enough to understand it.
+
+A painting may reveal little to someone who glances at it for a moment. Given time, however, its details begin to connect. A shadow becomes deliberate. A color seems to answer another. What appeared ordinary develops a history of its own.
+
+The same is true of reading. A sentence may initially seem confusing because its meaning depends on something that came before it. Returning to the sentence can reveal a relationship that was invisible during a hurried first reading.
+
+Perhaps understanding begins not when we encounter more things, but when we learn to notice what is already before us.`,
+  questions: [
+    {
+      q: "How does the painting example support the main argument?",
+      options: [
+        "It suggests that art is more important than writing",
+        "It demonstrates how sustained attention reveals details",
+        "It shows that paintings should always be interpreted literally"
+      ],
+      answer: 1,
+      explanation: "The painting illustrates how details and relationships emerge through sustained attention."
+    },
+    {
+      q: "Why might a sentence initially seem confusing?",
+      options: [
+        "Its meaning may depend on earlier context",
+        "It necessarily contains unfamiliar vocabulary",
+        "It has no relationship with the rest of the text"
+      ],
+      answer: 0,
+      explanation: "The passage explains that meaning can depend on connections established earlier."
+    },
+    {
+      q: "Which statement best captures the author's argument?",
+      options: [
+        "Reading quickly is always ineffective",
+        "People should avoid unfamiliar material",
+        "Deeper understanding can come from careful attention"
+      ],
+      answer: 2,
+      explanation: "The essay argues for noticing relationships rather than simply consuming more information."
+    }
+  ]
+},
+{
+  title: "The Nature of Evidence",
+  author: "Litly Original",
+  category: "Science · Philosophy",
+  level: 3,
+  length: 180,
+  description: "An introduction to the relationship between observation, evidence, and interpretation.",
+  text: `Observation is often treated as the beginning of knowledge, yet observing something does not automatically mean understanding it.
+
+A scientist may notice that two events repeatedly occur together. This pattern is worth investigating, but repetition alone does not establish that one event causes the other. Other variables may be responsible, or the relationship may be coincidental.
+
+The distinction between correlation and causation illustrates a broader problem in human reasoning: the tendency to mistake a convincing pattern for a complete explanation.
+
+Evidence must therefore be interpreted within a framework of questions. What was measured? What was left out? Could another explanation account for the same observation?
+
+Scientific progress depends not only on collecting information but also on remaining willing to revise interpretations. An explanation becomes stronger when it can withstand careful examination, not merely when it initially appears persuasive.`,
+  questions: [
+    {
+      q: "Why does repeated correlation not establish causation?",
+      options: [
+        "Repeated observations are never useful",
+        "Other variables or coincidence may explain the relationship",
+        "Scientific evidence cannot be interpreted"
+      ],
+      answer: 1,
+      explanation: "A relationship between events does not, by itself, identify the cause."
+    },
+    {
+      q: "What does the passage suggest about scientific explanations?",
+      options: [
+        "They should remain open to revision",
+        "They should never change once published",
+        "They should rely primarily on intuition"
+      ],
+      answer: 0,
+      explanation: "Scientific explanations grow stronger through examination and revision."
+    },
+    {
+      q: "What is the broader reasoning problem discussed?",
+      options: [
+        "Collecting too much information",
+        "Avoiding all interpretation",
+        "Mistaking an apparent pattern for a complete explanation"
+      ],
+      answer: 2,
+      explanation: "The author warns against treating a convincing pattern as sufficient proof."
+    }
+  ]
+}
+];
+
+// -----------------------------------
+// SAVED PROGRESS
+// -----------------------------------
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem("litly-progress")) || {
+      level: 1,
+      completed: [],
+      totalMinutes: 0,
+      longest: 0,
+      lastDate: null,
+      streak: 0
+    };
+  } catch {
+    return {
+      level: 1,
+      completed: [],
+      totalMinutes: 0,
+      longest: 0,
+      lastDate: null,
+      streak: 0
+    };
+  }
+}
+
+let progress = loadProgress();
+let currentPassage = 0;
+let submitted = false;
+let lastScore = 0;
+
+// -----------------------------------
+// NAVIGATION
+// -----------------------------------
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function showToday() {
+  showPage("today-page");
+  updateDashboard();
+}
+
+function showReader() {
+  showPage("reader-page");
+}
+
+function comingSoon(name) {
+  alert(name + " is planned for the next development stage. We're building Today first!");
+}
+
+function showPath() {
+  document.getElementById("path-list").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// -----------------------------------
+// DAILY RECOMMENDATION
+// -----------------------------------
+
+function getRecommendedPassage() {
+  const available = passages.filter(p =>
+    p.level <= progress.level &&
+    !progress.completed.includes(p.title)
+  );
+
+  if (available.length) {
+    return passages.indexOf(available[0]);
+  }
+
+  return 0;
+}
+
+function renderPath() {
+  const list = document.getElementById("path-list");
+
+  list.innerHTML = passages.map((p, i) => {
+    const done = progress.completed.includes(p.title);
+    const locked = p.level > progress.level;
+
+    return `
+      <div class="passage-row" onclick="openPassage(${i})"
+        style="${locked ? 'opacity:.5' : ''}">
+        <span class="number">${p.level}</span>
+        <div style="flex:1">
+          <h3>${p.title}</h3>
+          <div class="description">
+            ${p.author} · ${p.category} · ${p.length} words
+            ${done ? ' · ✓ Completed' : ''}
+            ${locked ? ' · Locked' : ''}
+          </div>
+        </div>
+        <span>${locked ? '🔒' : '↗'}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+// -----------------------------------
+// OPEN A PASSAGE
+// -----------------------------------
+
+function openPassage(index) {
+  const p = passages[index];
+
+  if (p.level > progress.level) {
+    alert("Complete your current reading level to unlock this passage.");
+    return;
+  }
+
+  currentPassage = index;
+  submitted = false;
+
+  document.getElementById("reader-category").textContent =
+    p.category;
+
+  document.getElementById("reader-title").textContent =
+    p.title;
+
+  document.getElementById("reader-author").textContent =
+    p.author;
+
+  document.getElementById("reader-level").textContent =
+    "LEVEL " + p.level;
+
+  document.getElementById("reader-text").textContent =
+    p.text;
+
+  document.getElementById("reader-word-count").textContent =
+    p.length + " words · Approximately " +
+    Math.max(1, Math.ceil(p.length / 130)) + " min";
+
+  showReader();
+}
+
+function beginReading() {
+  openPassage(getRecommendedPassage());
+}
+
+// -----------------------------------
+// ACTIVE RECALL QUIZ
+// -----------------------------------
+
+function beginQuiz() {
+  const p = passages[currentPassage];
+  submitted = false;
+
+  const container = document.getElementById("quiz-container");
+
+  container.innerHTML = p.questions.map((q, i) => `
+    <div class="question">
+      <p>${i + 1}. ${q.q}</p>
+      ${q.options.map((option, j) => `
+        <label class="option">
+          <input type="radio" name="question-${i}" value="${j}">
+          ${option}
+        </label>
+      `).join("")}
+    </div>
+  `).join("");
+
+  document.getElementById("quiz-feedback").className = "feedback";
+  document.getElementById("continue-button").classList.add("hidden");
+
+  showPage("quiz-page");
+}
+
+function submitQuiz() {
+  if (submitted) return;
+
+  const p = passages[currentPassage];
+  let score = 0;
+
+  for (let i = 0; i < p.questions.length; i++) {
+    const selected = document.querySelector(
+      `input[name="question-${i}"]:checked`
+    );
+
+    if (!selected) {
+      alert("Please answer all three questions before submitting.");
+      return;
+    }
+
+    if (Number(selected.value) === p.questions[i].answer) {
+      score++;
+    }
+  }
+
+  submitted = true;
+  lastScore = score;
+
+  const feedback = document.getElementById("quiz-feedback");
+
+  let explanations = p.questions.map((q, i) =>
+    `<p><strong>${i + 1}. ${q.options[q.answer]}</strong><br>
+    ${q.explanation}</p>`
+  ).join("");
+
+  if (score >= 2) {
+    feedback.className = "feedback show good";
+    feedback.innerHTML =
+      `<strong>You demonstrated a good understanding: ${score}/3.</strong>
+      <p>Review the explanations below to strengthen your interpretation.</p>` +
+      explanations;
+  } else {
+    feedback.className = "feedback show retry";
+    feedback.innerHTML =
+      `<strong>You scored ${score}/3. There is more to understand here.</strong>
+      <p>That is part of learning. Revisit the passage and consider the explanations before trying another reading.</p>` +
+      explanations;
+  }
+
+  document.querySelectorAll("#quiz-container input").forEach(input => {
+    input.disabled = true;
+  });
+
+  document.getElementById("continue-button").classList.remove("hidden");
+}
+
+function finishQuiz() {
+  const p = passages[currentPassage];
+  const successful = lastScore >= 2;
+
+  if (!progress.completed.includes(p.title)) {
+    progress.completed.push(p.title);
+    progress.totalMinutes += Math.max(1, Math.ceil(p.length / 130));
+  }
+
+  progress.longest = Math.max(progress.longest, p.length);
+
+  if (successful && progress.level < 3) {
+    progress.level++;
+  }
+
+  const today = new Date().toLocaleDateString();
+
+  if (progress.lastDate !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    if (progress.lastDate === yesterday.toLocaleDateString()) {
+      progress.streak++;
+    } else if (progress.lastDate === null) {
+      progress.streak = 1;
+    } else {
+      progress.streak = 1;
+    }
+
+    progress.lastDate = today;
+  }
+
+  localStorage.setItem("litly-progress", JSON.stringify(progress));
+
+  document.getElementById("result-title").textContent =
+    successful ? "A passage understood." : "A chance to keep learning.";
+
+  document.getElementById("result-score").textContent =
+    lastScore + " / 3";
+
+  document.getElementById("result-message").textContent =
+    successful
+    ? "You demonstrated a good understanding of this passage. Take time to reflect on what made the ideas connect."
+    : "You completed the passage. Review the explanations and revisit difficult ideas as you continue reading.";
+
+  document.getElementById("result-level").textContent =
+    successful
+    ? "Your reading level is now " + progress.level + "."
+    : "Your current reading level remains " + progress.level + ".";
+
+  updateDashboard();
+  renderPath();
+  showPage("result-page");
+}
+
+// -----------------------------------
+// DASHBOARD
+// -----------------------------------
+
+function updateDashboard() {
+  const level = progress.level;
+
+  const levelNames = {
+    1: "Approachable",
+    2: "Developing",
+    3: "Challenging"
+  };
+
+  const ceilings = {
+    1: 80,
+    2: 130,
+    3: 180
+  };
+
+  const ceiling = ceilings[level];
+
+  const recommended = passages[getRecommendedPassage()];
+
+  document.getElementById("level-description").textContent =
+    "Level " + level + " · " + levelNames[level] +
+    ". Passages grow as your comprehension develops.";
+
+  document.getElementById("level-tag").textContent =
+    "LEVEL " + level + " · " + levelNames[level].toUpperCase();
+
+  document.getElementById("featured-title").textContent =
+    recommended.title;
+
+  document.getElementById("featured-author").textContent =
+    recommended.author + " · " + recommended.category;
+
+  document.getElementById("featured-description").textContent =
+    recommended.description;
+
+  document.getElementById("featured-words").textContent =
+    recommended.length + " words";
+
+  document.getElementById("featured-time").textContent =
+    "about " + Math.max(1, Math.ceil(recommended.length / 130)) + " min";
+
+  document.getElementById("stamina-ceiling").textContent =
+    ceiling + " words in one sitting";
+
+  document.getElementById("next-ceiling").textContent =
+    "↗ " + (level < 3 ? (ceilings[level + 1] + " more words to your next ceiling") : "You have reached the current reading ceiling.");
+
+  document.getElementById("stamina-name").textContent =
+    level === 1 ? "First Pages" : level === 2 ? "Steady Reader" : "Deep Reader";
+
+  document.getElementById("passages-finished").textContent =
+    progress.completed.length;
+
+  document.getElementById("minutes-read").textContent =
+    progress.totalMinutes;
+
+  document.getElementById("longest-passage").textContent =
+    "Longest passage: " + progress.longest + " words";
+
+  document.getElementById("overall-bar").style.width =
+    Math.min(progress.completed.length / 10 * 100, 100) + "%";
+
+  document.getElementById("stamina-bar").style.width =
+    progress.longest ? Math.min(progress.longest / ceiling * 100, 100) + "%" : "0%";
+
+  document.getElementById("streak").textContent =
+    "♨ " + progress.streak + "-day streak";
+
+  renderPath();
+}
+
+// -----------------------------------
+// GREETING AND DATE
+// -----------------------------------
+
+function initialize() {
+  const now = new Date();
+  const hour = now.getHours();
+
+  const greeting =
+    hour < 12 ? "Good morning." :
+    hour < 17 ? "Good afternoon." :
+    "Good evening.";
+
+  document.getElementById("greeting").textContent =
+    greeting + " One passage is waiting.";
+
+  document.getElementById("today-date").textContent =
+    now.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric"
+    }).toUpperCase();
+
+  updateDashboard();
+}
+
+initialize();
+
+</script>
+</body>
+</html>
