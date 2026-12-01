@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | Chat with Litly</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #81796f;
+  --line: #e1dbd2;
+  --accent: #8d4235;
+  --soft: #ede9e2;
+  --green: #526c59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input, textarea { font: inherit; }
+
+/* SIDEBAR (Matches index.html) */
+.sidebar {
+  width: 279px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 36px 29px 25px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  z-index: 5;
+}
+
+.logo {
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 62px;
+}
+
+.logo-icon {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+nav { display: grid; gap: 6px; }
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #a49b90;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+/* MAIN LAYOUT */
+main {
+  margin-left: 279px;
+  padding: 35px 50px 50px;
+  max-width: 1400px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 9px 0 14px;
+  letter-spacing: -.8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 690px;
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.status-pill {
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--card);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.status-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* API CONFIG DRAWER */
+.api-drawer {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: none;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.api-drawer.open { display: flex; }
+
+.api-drawer input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--card);
+  font-size: 13px;
+}
+
+/* CHAT WORKSPACE GRID */
+.chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.85fr);
+  gap: 24px;
+  flex: 1;
+}
+
+.chat-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 620px;
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.msg {
+  max-width: 82%;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.msg.bot {
+  align-self: flex-start;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--soft);
+  padding: 14px 18px;
+  border-radius: 12px 12px 2px 12px;
+  border: 1px solid var(--line);
+}
+
+.msg-label {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.msg.user .msg-label {
+  color: var(--muted);
+  text-align: right;
+}
+
+.msg-body {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px 20px;
+  border-radius: 2px 12px 12px 12px;
+}
+
+.msg-body p { margin: 0 0 10px; }
+.msg-body p:last-child { margin-bottom: 0; }
+
+.msg-body a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.book-chip {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* INPUT AREA */
+.input-area {
+  border-top: 1px solid var(--line);
+  padding: 16px 20px;
+  background: var(--paper);
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.input-area textarea {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 12px 14px;
+  resize: none;
+  height: 48px;
+  max-height: 120px;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+
+.input-area textarea:focus {
+  border-color: var(--accent);
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.primary:hover { opacity: .85; }
+
+.secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* RIGHT SIDEBAR PROMPTS & BOOK LINKS */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 22px 24px;
+}
+
+.card h3 {
+  margin: 8px 0 12px;
+  font-size: 21px;
+}
+
+.prompt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin-bottom: 9px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: .2s;
+  line-height: 1.4;
+}
+
+.prompt-btn:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.link-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.link-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.link-item a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-item a:hover { text-decoration: underline; }
+.link-item span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+@media(max-width: 1000px) {
+  main { padding: 30px 25px; }
+  .chat-layout { grid-template-columns: 1fr; }
+  .chat-box { height: 520px; }
+}
+
+@media(max-width: 650px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { margin: 0 0 12px; }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  .sidebar-footer { display: none; }
+  main { margin: 0; padding: 25px 17px; }
+  h1 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo"><span class="logo-icon">♧</span>Litly AI</div>
+
+  <nav>
+    <button onclick="window.location.href='index.html'">▣ &nbsp; Today</button>
+    <button onclick="window.location.href='library.html'">Ⅲ &nbsp; Library</button>
+    <button onclick="window.location.href='journal.html'">▤ &nbsp; Journal</button>
+    <button onclick="alert('Hand in is planned next!')">◇ &nbsp; Hand in</button>
+    <button class="active">◌ &nbsp; Chat with Litly</button>
+    <button onclick="alert('Focus room is planned next!')">◷ &nbsp; Focus room</button>
+    <button onclick="alert('Review is planned next!')">▱ &nbsp; Review</button>
+    <button onclick="alert('Vocabulary is planned next!')">✧ &nbsp; Vocabulary</button>
+    <button onclick="alert('Reading room is planned next!')">♧ &nbsp; Reading room</button>
+    <button onclick="alert('Workshop is planned next!')">⌁ &nbsp; Workshop</button>
+    <button onclick="alert('Settings is planned next!')">⚙ &nbsp; Settings</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    READ SLOWLY.<br>
+    REMEMBER MORE.
+  </div>
+</aside>
+
+<main>
+  <div class="topline">
+    <span class="eyebrow">Reading Coach &amp; Book Guide</span>
+    <button class="status-pill" onclick="toggleApiDrawer()" id="mode-indicator">
+      ● Built-in Litly Coach (Click to add API key)
+    </button>
+  </div>
+
+  <h1>Chat with Litly.</h1>
+  <p class="subtitle">
+    No fluff, no false praise, and no fake shortcuts. Paste a sentence that lost you, ask why a book feels impossible, or tell me what you're trying to read next.
+  </p>
+
+  <!-- Optional Live AI Key Drawer -->
+  <div class="api-drawer" id="api-drawer">
+    <span style="font-size:13px; color:var(--muted);">Optional OpenAI API Key (saved only in your browser):</span>
+    <input type="password" id="api-key-input" placeholder="sk-...">
+    <button class="secondary" onclick="saveApiKey()">Save Key</button>
+    <button class="secondary" onclick="clearApiKey()">Use Built-in Mode</button>
+  </div>
+
+  <div class="chat-layout">
+    <!-- Left: Chat Window -->
+    <div class="chat-box">
+      <div class="messages" id="chat-messages">
+        <div class="msg bot">
+          <div class="msg-label">Litly</div>
+          <div class="msg-body">
+            <p>Let’s be honest about reading: if you skim a dense page and forget it ten minutes later, you didn’t read it—you just moved your eyes across ink.</p>
+            <p>I won’t summarize a whole book so you can skip the work. Instead, I’ll help you untangle hard sentences, build real stamina, and find books worth your time with free links to read them. What are we working on?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <textarea id="user-input" placeholder="Paste a difficult passage, ask how to fix your focus, or ask for a book..." onkeydown="handleKey(event)"></textarea>
+        <button class="primary" onclick="sendMessage()">Send →</button>
+      </div>
+    </div>
+
+    <!-- Right: Starters & Free Reading Links -->
+    <div class="side-panel">
+      <div class="card">
+        <span class="eyebrow">Ask Litly</span>
+        <h3>Honest prompts</h3>
+        <button class="prompt-btn" onclick="usePrompt('Why do I keep rereading the same paragraph without absorbing anything?')">
+          “Why do I keep rereading the same paragraph without absorbing anything?”
+        </button>
+        <button class="prompt-btn" onclick="usePrompt('Break down how to read a dense classic like Crime and Punishment without quitting.')">
+          “How do I read a dense classic like Crime and Punishment without quitting?”
+        </button>
+        <button class="prompt-btn" onclick="usePrompt('Recommend a sharp, thought-provoking book with a free link to read it.')">
+          “Recommend a sharp book with a free link to read it.”
+        </button>
+        <button class="prompt-btn" onclick="usePrompt('Here is a sentence I do not understand: ')">
+          “Help me untangle a specific sentence…”
+        </button>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">Direct Reading Sources</span>
+        <h3>Free full-text libraries</h3>
+        <div class="link-item">
+          <a href="https://standardebooks.org/" target="_blank">Standard Ebooks ↗</a>
+          <span>Cleanly formatted, typo-free public domain classics.</span>
+        </div>
+        <div class="link-item">
+          <a href="https://www.gutenberg.org/" target="_blank">Project Gutenberg ↗</a>
+          <span>Over 70,000 free classic books and essays.</span>
+        </div>
+        <div class="link-item">
+          <a href="https://aeon.co/essays" target="_blank">Aeon Essays ↗</a>
+          <span>Long-form philosophy, science, and culture essays for stamina.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SYSTEM_PROMPT = `You are Litly, an honest, direct, no-sugarcoating reading coach inside the Litly AI app. 
+Your job:
+1. Never sugarcoat reading. Tell the user the truth: comprehension requires friction, slowing down, and active recall—not skimming or relying on AI summaries.
+2. Help users understand the *process* of reading complex texts (finding the main clause, spotting hinge words like "however" or "yet", summarizing in 3 plain sentences, reading out loud).
+3. When recommending books or essays, always include real, clickable links to free legal sources like Standard Ebooks (standardebooks.org), Project Gutenberg (gutenberg.org), or Aeon (aeon.co).
+4. Keep responses concise, sharp, and practical—like a strict but deeply invested mentor.`;
+
+let apiKey = localStorage.getItem("litly-openai-key") || "";
+updateModeIndicator();
+
+function toggleApiDrawer() {
+  document.getElementById("api-drawer").classList.toggle("open");
+  document.getElementById("api-key-input").value = apiKey;
+}
+
+function saveApiKey() {
+  const val = document.getElementById("api-key-input").value.trim();
+  if (!val) return;
+  apiKey = val;
+  localStorage.setItem("litly-openai-key", apiKey);
+  updateModeIndicator();
+  toggleApiDrawer();
+}
+
+function clearApiKey() {
+  apiKey = "";
+  localStorage.removeItem("litly-openai-key");
+  document.getElementById("api-key-input").value = "";
+  updateModeIndicator();
+  toggleApiDrawer();
+}
+
+function updateModeIndicator() {
+  const pill = document.getElementById("mode-indicator");
+  if (apiKey) {
+    pill.textContent = "● Live AI Mode Active (Click to edit key)";
+    pill.style.borderColor = "var(--green)";
+    pill.style.color = "var(--green)";
+  } else {
+    pill.textContent = "● Built-in Litly Coach (Click to add API key)";
+    pill.style.borderColor = "var(--line)";
+    pill.style.color = "var(--muted)";
+  }
+}
+
+function usePrompt(text) {
+  const input = document.getElementById("user-input");
+  input.value = text;
+  input.focus();
+  if (!text.endsWith(": ")) {
+    sendMessage();
+  }
+}
+
+function handleKey(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function appendMessage(sender, htmlContent) {
+  const container = document.getElementById("chat-messages");
+  const msgDiv = document.createElement("div");
+  msgDiv.className = `msg ${sender}`;
+  msgDiv.innerHTML = `
+    <div class="msg-label">${sender === "user" ? "You" : "Litly"}</div>
+    <div class="msg-body">${htmlContent}</div>
+  `;
+  container.appendChild(msgDiv);
+  container.scrollTop = container.scrollHeight;
+  return msgDiv;
+}
+
+async function sendMessage() {
+  const input = document.getElementById("user-input");
+  const text = input.value.trim();
+  if (!text) return;
+
+  appendMessage("user", escapeHtml(text));
+  input.value = "";
+
+  if (apiKey) {
+    const loadingMsg = appendMessage("bot", "<p><em>Thinking carefully...</em></p>");
+    try {
+      const response = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            { role: "user", content: text }
+          ],
+          temperature: 0.7
+        })
+      });
+
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message);
+      const reply = data.choices[0].message.content;
+      loadingMsg.querySelector(".msg-body").innerHTML = formatBotText(reply);
+    } catch (err) {
+      loadingMsg.querySelector(".msg-body").innerHTML =
+        `<p>API connection failed (${escapeHtml(err.message)}). Falling back to Litly's built-in coach:</p>` +
+        generateBuiltInReply(text);
+    }
+  } else {
+    setTimeout(() => {
+      appendMessage("bot", generateBuiltInReply(text));
+    }, 350);
+  }
+}
+
+// Built-in blunt Litly Coach (works 100% offline / on GitHub Pages with zero setup)
+function generateBuiltInReply(input) {
+  const q = input.toLowerCase();
+
+  if (q.includes("reread") || q.includes("focus") || q.includes("absorb") || q.includes("distract")) {
+    return `
+      <p>You keep rereading the same paragraph because your brain is trying to read passively—like watching TV—while tackling text that requires active assembly.</p>
+      <p><strong>Do this on your next page:</strong></p>
+      <p>1. Put your phone in another room. Not face-down—out of reach.<br>
+      2. Read with a physical pen or your Litly Journal open. After every three paragraphs, write <em>one plain sentence</em> saying what the author just argued.<br>
+      3. Stop aiming for speed. Ten pages understood beats fifty pages skimmed.</p>
+    `;
+  }
+
+  if (q.includes("crime and punishment") || q.includes("classic") || q.includes("dense") || q.includes("quit")) {
+    return `
+      <p>People quit classics like <em>Crime and Punishment</em> because they treat them like plot-driven thrillers instead of psychological arguments.</p>
+      <p>Dostoevsky introduces multiple nicknames for the same character and lets characters argue for ten pages straight. Don't panic when you lose a thread—write down the main character names in your <a href="journal.html">Journal</a>, track who wants what, and read just 15 minutes a day at the exact same hour.</p>
+      <div class="book-chip">
+        📖 Read free: <a href="https://www.gutenberg.org/ebooks/2554" target="_blank">Crime and Punishment on Project Gutenberg ↗</a>
+      </div>
+    `;
+  }
+
+  if (q.includes("recommend") || q.includes("book") || q.includes("link") || q.includes("read next")) {
+    return `
+      <p>If you want to build real comprehension without wasting time on padded bestsellers, start with tight, surgical writing:</p>
+      <p>• <strong>Short &amp; sharp fiction:</strong> <em>Notes from Underground</em> by Fyodor Dostoevsky — a brutal, unforgettable monologue about human stubbornness. <a href="https://standardebooks.org/ebooks/fyodor-dostoevsky/notes-from-underground/constance-garnett" target="_blank">Read free on Standard Ebooks ↗</a></p>
+      <p>• <strong>Clear thinking &amp; essays:</strong> <em>Self-Reliance</em> by Ralph Waldo Emerson — dense, rhythmic sentences that punish skimming. <a href="https://www.gutenberg.org/ebooks/16643" target="_blank">Read free on Project Gutenberg ↗</a></p>
+      <p>• <strong>Modern long-form stamina:</strong> Browse <a href="https://aeon.co/essays" target="_blank">Aeon Essays ↗</a> and finish one 3,000-word essay without opening another tab.</p>
+    `;
+  }
+
+  if (q.includes("sentence") || q.includes("understand") || input.length > 90) {
+    return `
+      <p>When a sentence locks you out, don't stare at the whole block of words. Strip it down mechanically:</p>
+      <p>1. <strong>Find the main subject and verb</strong>—ignore everything inside commas or dashes first.<br>
+      2. <strong>Circle the hinge word</strong> (<em>but, yet, although, however, therefore</em>). The author’s real point almost always sits right after the hinge.<br>
+      3. <strong>Translate it into blunt everyday speech.</strong> If you can't say it simply, you haven't unpacked it yet. Paste the exact sentence here if you want to dissect it together.</p>
+    `;
+  }
+
+  return `
+    <p>Here is the blunt truth: reading gets easier only when you stop trying to make it effortless.</p>
+    <p>Tell me specifically what you're stuck on—paste a confusing paragraph, tell me where your focus breaks down, or ask for a book recommendation with a direct link to start reading.</p>
+  `;
+}
+
+function formatBotText(text) {
+  return escapeHtml(text)
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.*?)\*/g, "<em>$1</em>")
+    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank">$1 ↗</a>')
+    .split("\n\n")
+    .map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+</script>
+
+</body>
+</html>
