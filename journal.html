@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litly AI - Journal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Lora (Serif), and Caveat (Handwriting font) -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fbf9f5; color: #2c2926; }
+        .font-serif-custom { font-family: 'Lora', serif; }
+        .font-hand { font-family: 'Caveat', cursive; font-size: 1.25rem; }
+        
+        /* Highlighter washes */
+        .wash-yellow { background-color: #fef08a; padding: 0 3px; }
+        .wash-green { background-color: #bbf7d0; padding: 0 3px; }
+        .wash-pink { background-color: #fbcfe8; padding: 0 3px; }
+        .wash-blue { background-color: #bfdbfe; padding: 0 3px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-full md:w-64 bg-[#fbf9f5] border-r border-stone-200 p-6 flex flex-col justify-between shrink-0">
+        <div>
+            <!-- Logo -->
+            <div class="flex items-center space-x-2 mb-10">
+                <span class="text-stone-800 text-lg">🪶</span>
+                <h1 class="font-serif-custom text-xl font-medium tracking-tight text-stone-900">Litly AI</h1>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="space-y-1 text-sm">
+                <a href="index.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>📖</span><span>Today</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>📚</span><span>Library</span>
+                </a>
+                <a href="journal.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-stone-200/80 font-medium text-stone-900 shadow-sm">
+                    <span>📓</span><span>Journal</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>🎓</span><span>Hand in</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>💬</span><span>Chat with Litly</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>⏱️</span><span>Focus room</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>🔄</span><span>Review</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>✨</span><span>Vocabulary</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>☕</span><span>Reading room</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>🔧</span><span>Workshop</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-200/50 transition">
+                    <span>⚙️</span><span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer Quote -->
+        <div class="pt-8 text-[11px] uppercase tracking-widest text-stone-400 font-medium leading-relaxed">
+            Read slowly.<br>Remember more.
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow p-8 md:p-12 overflow-y-auto max-w-6xl">
+        
+        <!-- Header Title Section -->
+        <div class="mb-10 border-b border-stone-200 pb-8">
+            <span class="text-xs font-semibold uppercase tracking-widest text-stone-400">Journal</span>
+            <h2 class="font-serif-custom text-4xl font-normal text-stone-900 mt-1 mb-3">The reading you keep.</h2>
+            <p class="text-stone-600 text-sm max-w-2xl leading-relaxed">
+                Keep notebooks for book notes, quotations and half-formed ideas. Wash a paragraph in colour, switch to a hand font, draw the shape of an argument, and link the passage you were reading so you can go back to it.
+            </p>
+        </div>
+
+        <!-- Notebooks & Active Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+            
+            <!-- Left Column: Notebooks Drawer -->
+            <div class="lg:col-span-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-stone-400">Notebooks</span>
+                    <button onclick="createNewNotebook()" class="w-6 h-6 rounded-full bg-stone-200 text-stone-700 hover:bg-stone-300 flex items-center justify-center font-bold transition">+</button>
+                </div>
+                
+                <!-- Notebooks List Container -->
+                <div id="notebooksList" class="space-y-2">
+                    <!-- Dynamic Notebook Cards injected via JS -->
+                </div>
+            </div>
+
+            <!-- Right Column: Active Notebook Entries & Creator -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+                <div class="flex items-center justify-between border-b border-stone-100 pb-4 mb-6">
+                    <div>
+                        <h3 id="activeNotebookTitle" class="font-serif-custom text-2xl font-medium text-stone-900">Select a Notebook</h3>
+                        <span id="entryCountLabel" class="text-xs text-stone-400">0 entries</span>
+                    </div>
+                    <button onclick="openNewEntryModal()" id="newEntryBtn" class="hidden text-xs bg-stone-900 text-white px-4 py-2 rounded-xl hover:bg-stone-800 transition font-medium shadow-sm">+ New entry</button>
+                </div>
+
+                <!-- Entries Feed Container -->
+                <div id="entriesContainer">
+                    <div class="border border-dashed border-stone-200 rounded-2xl p-12 text-center">
+                        <p class="text-stone-400 text-sm font-serif-custom italic">Nothing written here yet.</p>
+                        <p class="text-xs text-stone-400 mt-1">Open an entry, copy the line that stopped you, and mark it with a wash.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHAT TO WRITE SECTION (8 Ways Into A Blank Page) -->
+        <section class="bg-[#f5f2eb] border border-stone-200 rounded-3xl p-8 md:p-10 mb-12">
+            <span class="text-xs font-semibold uppercase tracking-widest text-stone-500">What to Write</span>
+            <h3 class="font-serif-custom text-2xl font-normal text-stone-900 mt-1 mb-2">Eight ways into a blank page.</h3>
+            <p class="text-stone-600 text-sm mb-8">You do not have to summarise. One honest line beats a page of retelling.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-sm">
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">1</span>
+                        <h4 class="font-medium text-stone-900">Copy the sentence that stopped you</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Not the whole paragraph — the one sentence you had to read twice. Write it out, then one line on why it caught.</p>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">2</span>
+                        <h4 class="font-medium text-stone-900">Ask the passage a question</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Write the question you would put to the author if they were across the table. Leave it unanswered if you must.</p>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">3</span>
+                        <h4 class="font-medium text-stone-900">Say it plainly</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Explain the argument to yourself in your own words, in three sentences. If you reach for jargon, the idea is not yours yet.</p>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">4</span>
+                        <h4 class="font-medium text-stone-900">Mark the turn</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Find where the writer changes direction — "but", "yet", "however". That hinge is usually the whole argument.</p>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">5</span>
+                        <h4 class="font-medium text-stone-900">Disagree on paper</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Write the strongest objection you can. It is easier to remember a text you argued with than one you merely agreed with.</p>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">6</span>
+                        <h4 class="font-medium text-stone-900">One word, one line</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Take the hardest word in the passage and write what it would feel like to lose it — what meaning would disappear.</p>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">7</span>
+                        <h4 class="font-medium text-stone-900">Draw the shape</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Use the drawing pad for a diagram of the argument: two boxes and an arrow beats a paragraph of summary.</p>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-serif-custom text-stone-400 font-semibold">8</span>
+                        <h4 class="font-medium text-stone-900">Close the session</h4>
+                    </div>
+                    <p class="text-stone-600 pl-5 text-xs leading-relaxed">Before you stand up, write one sentence you want to remember tomorrow. That is the whole point of the notebook.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- NEW ENTRY MODAL -->
+    <div id="entryModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-200">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-serif-custom text-xl font-medium text-stone-900">New Journal Entry</h3>
+                <button onclick="closeNewEntryModal()" class="text-stone-400 hover:text-stone-700 font-bold">✕</button>
+            </div>
+            <form id="entryForm" onsubmit="saveEntry(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Entry Title / Section</label>
+                    <input type="text" id="entryTitleInput" required placeholder="e.g., Part 1, Chapter 2 Reflections" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Direct Link to Reading</label>
+                    <input type="url" id="entryLinkInput" required placeholder="https://gutenberg.org/files/... or article link" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900">
+                </div>
+                <div class="flex items-center justify-between py-2 border-t border-b border-stone-100">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs font-semibold text-stone-500 uppercase">Font:</span>
+                        <select id="fontStyleSelect" class="text-xs bg-stone-50 border border-stone-300 rounded-lg px-2 py-1">
+                            <option value="font-sans">Sans-Serif</option>
+                            <option value="font-serif-custom">Serif</option>
+                            <option value="font-hand">Handwriting</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="text-xs font-semibold text-stone-500 uppercase">Wash:</span>
+                        <button type="button" onclick="applyWash('wash-yellow')" class="w-4 h-4 rounded-full bg-yellow-200 border border-yellow-300" title="Yellow"></button>
+                        <button type="button" onclick="applyWash('wash-green')" class="w-4 h-4 rounded-full bg-green-200 border border-green-300" title="Green"></button>
+                        <button type="button" onclick="applyWash('wash-pink')" class="w-4 h-4 rounded-full bg-pink-200 border border-pink-300" title="Pink"></button>
+                        <button type="button" onclick="applyWash('wash-blue')" class="w-4 h-4 rounded-full bg-blue-200 border border-blue-300" title="Blue"></button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Your Thoughts / Copied Line</label>
+                    <textarea id="entryContentInput" rows="5" required placeholder="Paste the sentence that stopped you and write your thought here..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900 font-sans"></textarea>
+                </div>
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeNewEntryModal()" class="px-4 py-2 rounded-xl text-stone-600 text-sm hover:bg-stone-100 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-stone-900 text-white rounded-xl text-sm hover:bg-stone-800 transition font-medium">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT STATE & PERSISTENCE -->
+    <script>
+        let notebooks = JSON.parse(localStorage.getItem('litly_notebooks')) || [
+            { id: 1, title: "Crime and Punishment", entries: [] }
+        ];
+        let activeNotebookId = notebooks[0]?.id || null;
+
+        function renderNotebooks() {
+            const list = document.getElementById('notebooksList');
+            list.innerHTML = notebooks.map(nb => `
+                <div onclick="selectNotebook(${nb.id})" class="p-3.5 rounded-2xl border cursor-pointer transition flex items-center justify-between ${nb.id === activeNotebookId ? 'bg-white border-stone-300 shadow-sm' : 'bg-transparent border-stone-200/60 hover:bg-white/50 text-stone-600'}">
+                    <div class="flex items-center space-x-3 truncate">
+                        <span class="w-7 h-7 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center text-xs shrink-0 font-serif-custom">📖</span>
+                        <span class="font-medium text-sm truncate ${nb.id === activeNotebookId ? 'text-stone-900' : 'text-stone-600'}">${escapeHtml(nb.title)}</span>
+                    </div>
+                    <span class="text-xs text-stone-400">${nb.entries.length}</span>
+                </div>
+            `).join('');
+            
+            if (activeNotebookId) {
+                const active = notebooks.find(n => n.id === activeNotebookId);
+                if (active) {
+                    document.getElementById('activeNotebookTitle').innerText = active.title;
+                    document.getElementById('entryCountLabel').innerText = `${active.entries.length} ${active.entries.length === 1 ? 'entry' : 'entries'}`;
+                    document.getElementById('newEntryBtn').classList.remove('hidden');
+                    renderEntries(active.entries);
+                }
+            }
+        }
+
+        function selectNotebook(id) {
+            activeNotebookId = id;
+            renderNotebooks();
+        }
+
+        function createNewNotebook() {
+            const title = prompt("Enter notebook name (e.g., Book Title):");
+            if (!title) return;
+            const newNb = { id: Date.now(), title, entries: [] };
+            notebooks.push(newNb);
+            activeNotebookId = newNb.id;
+            saveAndRender();
+        }
+
+        function renderEntries(entries) {
+            const container = document.getElementById('entriesContainer');
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="border border-dashed border-stone-200 rounded-2xl p-12 text-center">
+                        <p class="text-stone-400 text-sm font-serif-custom italic">Nothing written here yet.</p>
+                        <p class="text-xs text-stone-400 mt-1">Open an entry, copy the line that stopped you, and mark it with a wash.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = entries.map(e => `
+                <div class="bg-stone-50/70 border border-stone-200/80 rounded-2xl p-5 mb-4 shadow-sm">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-serif-custom text-lg font-medium text-stone-900">${escapeHtml(e.title)}</h4>
+                        <span class="text-xs text-stone-400">${e.date}</span>
+                    </div>
+                    <div class="mb-3">
+                        <a href="${escapeHtml(e.link)}" target="_blank" class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg hover:underline inline-flex items-center gap-1">
+                            🔗 View reading source
+                        </a>
+                    </div>
+                    <div class="text-sm text-stone-800 ${e.fontStyle} bg-white p-4 rounded-xl border border-stone-100 whitespace-pre-wrap">${e.content}</div>
+                </div>
+            `).join('');
+        }
+
+        function openNewEntryModal() {
+            document.getElementById('entryModal').classList.remove('hidden');
+        }
+
+        function closeNewEntryModal() {
+            document.getElementById('entryModal').classList.add('hidden');
+            document.getElementById('entryForm').reset();
+        }
+
+        function applyWash(washClass) {
+            const ta = document.getElementById('entryContentInput');
+            const start = ta.selectionStart;
+            const end = ta.selectionEnd;
+            if (start === end) return;
+            const val = ta.value;
+            ta.value = val.substring(0, start) + `<span class="${washClass}">${val.substring(start, end)}</span>` + val.substring(end);
+        }
+
+        function saveEntry(event) {
+            event.preventDefault();
+            const title = document.getElementById('entryTitleInput').value;
+            const link = document.getElementById('entryLinkInput').value;
+            const fontStyle = document.getElementById('fontStyleSelect').value;
+            const content = document.getElementById('entryContentInput').value;
+
+            const entry = {
+                id: Date.now(),
+                title,
+                link,
+                fontStyle,
+                content,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+
+            const nb = notebooks.find(n => n.id === activeNotebookId);
+            if (nb) {
+                nb.entries.unshift(entry);
+                saveAndRender();
+                closeNewEntryModal();
+            }
+        }
+
+        function saveAndRender() {
+            localStorage.setItem('litly_notebooks', JSON.stringify(notebooks));
+            renderNotebooks();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // Initial load
+        renderNotebooks();
+    </script>
+</body>
+</html>
