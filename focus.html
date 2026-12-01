@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | Focus Room</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #81796f;
+  --line: #e1dbd2;
+  --accent: #8d4235;
+  --soft: #ede9e2;
+  --green: #526c59;
+  
+  /* Dynamic Focus Room Theme Overrides */
+  --room-bg: #f8f6f1;
+  --room-card: #fdfcf9;
+  --room-ink: #29251f;
+  --room-muted: #81796f;
+  --room-line: #e1dbd2;
+  --room-accent: #8d4235;
+}
+
+/* AESTHETIC ROOM THEMES */
+body.theme-paper {
+  --room-bg: #f8f6f1;
+  --room-card: #fdfcf9;
+  --room-ink: #29251f;
+  --room-muted: #81796f;
+  --room-line: #e1dbd2;
+  --room-accent: #8d4235;
+}
+
+body.theme-forest {
+  --room-bg: #1e2922;
+  --room-card: #25332a;
+  --room-ink: #eef2ee;
+  --room-muted: #9eb0a3;
+  --room-line: #364a3d;
+  --room-accent: #8ab896;
+  background-image: radial-gradient(circle at 80% 15%, rgba(82, 108, 89, 0.35), transparent 55%),
+                    radial-gradient(circle at 20% 85%, rgba(45, 74, 56, 0.4), transparent 50%);
+}
+
+body.theme-rain {
+  --room-bg: #222930;
+  --room-card: #2a333d;
+  --room-ink: #edf1f5;
+  --room-muted: #9aa7b5;
+  --room-line: #3c4856;
+  --room-accent: #89abc9;
+  background-image: repeating-linear-gradient(115deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 14px),
+                    radial-gradient(circle at 50% 0%, rgba(105, 138, 168, 0.25), transparent 65%);
+}
+
+body.theme-fire {
+  --room-bg: #291d19;
+  --room-card: #342520;
+  --room-ink: #f7efe9;
+  --room-muted: #bfa89b;
+  --room-line: #4d372f;
+  --room-accent: #e08358;
+  background-image: radial-gradient(circle at 50% 90%, rgba(214, 96, 45, 0.28), transparent 60%),
+                    radial-gradient(circle at 85% 20%, rgba(141, 66, 53, 0.25), transparent 50%);
+}
+
+body.theme-sage {
+  --room-bg: #eef2ec;
+  --room-card: #f7faf6;
+  --room-ink: #232d25;
+  --room-muted: #69786c;
+  --room-line: #d4ded2;
+  --room-accent: #4c6b53;
+}
+
+body.theme-dusk {
+  --room-bg: #f1ecf2;
+  --room-card: #faf7fb;
+  --room-ink: #2b232e;
+  --room-muted: #7a6d80;
+  --room-line: #dfd5e3;
+  --room-accent: #7a4e7d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--room-bg);
+  color: var(--room-ink);
+  font-family: 'DM Sans', sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+button, input, select, textarea { font: inherit; }
+
+/* SIDEBAR (Consistent across Litly) */
+.sidebar {
+  width: 279px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 36px 29px 25px;
+  border-right: 1px solid var(--room-line);
+  display: flex;
+  flex-direction: column;
+  background: var(--room-bg);
+  z-index: 5;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.logo {
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 62px;
+}
+
+.logo-icon {
+  color: var(--room-accent);
+  margin-right: 8px;
+}
+
+nav { display: grid; gap: 6px; }
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--room-muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--room-ink);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: var(--room-muted);
+  opacity: 0.7;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+/* MAIN LAYOUT */
+main {
+  margin-left: 279px;
+  padding: 35px 50px 65px;
+  max-width: 1400px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  color: var(--room-muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 9px 0 14px;
+  letter-spacing: -.8px;
+}
+
+h2 { font-size: 26px; margin: 0; }
+h3 { font-size: 19px; margin: 0; }
+
+.subtitle {
+  color: var(--room-muted);
+  line-height: 1.7;
+  max-width: 690px;
+  font-size: 16px;
+  margin: 0 0 32px;
+}
+
+/* FOCUS GRID */
+.focus-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: var(--room-card);
+  border: 1px solid var(--room-line);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* TIMER DISPLAY */
+.timer-card {
+  text-align: center;
+  padding: 42px 32px;
+}
+
+.mode-tabs {
+  display: inline-flex;
+  background: rgba(128, 128, 128, 0.12);
+  padding: 4px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+}
+
+.mode-tab {
+  border: 0;
+  background: transparent;
+  color: var(--room-muted);
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.mode-tab.active {
+  background: var(--room-card);
+  color: var(--room-ink);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.clock-display {
+  font-family: 'Playfair Display', serif;
+  font-size: 86px;
+  line-height: 1;
+  margin: 12px 0 14px;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-status {
+  font-size: 14px;
+  color: var(--room-muted);
+  margin-bottom: 28px;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary {
+  background: var(--room-accent);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 26px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.primary:hover { opacity: .88; }
+
+.secondary {
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--room-ink);
+  border: 1px solid var(--room-line);
+  border-radius: 8px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.secondary:hover {
+  border-color: var(--room-accent);
+}
+
+/* CUSTOM TIME & THEME CONTROLS */
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--room-muted);
+  margin-bottom: 6px;
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--room-line);
+  border-radius: 8px;
+  background: var(--room-bg);
+  color: var(--room-ink);
+  font-size: 14px;
+}
+
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.swatch {
+  border: 1px solid var(--room-line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  background: var(--room-bg);
+  color: var(--room-ink);
+  transition: .2s;
+}
+
+.swatch.active {
+  border-color: var(--room-accent);
+  box-shadow: 0 0 0 1px var(--room-accent);
+  font-weight: 600;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(128,128,128,0.3);
+}
+
+/* LINKED JOURNAL SECTION */
+.journal-area textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.journal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.link-anchor {
+  color: var(--room-accent);
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link-anchor:hover { text-decoration: underline; }
+
+/* TOAST REMINDER BANNER */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  background: var(--ink);
+  color: #fdfcf9;
+  border: 1px solid var(--accent);
+  padding: 16px 22px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+  z-index: 99;
+  max-width: 360px;
+  display: none;
+  animation: slideUp 0.3s ease;
+}
+
+.toast.show { display: block; }
+.toast strong { display: block; font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 4px; }
+.toast p { margin: 0 0 10px; font-size: 13px; color: #d8d2c9; line-height: 1.5; }
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media(max-width: 1000px) {
+  main { padding: 30px 25px; }
+  .focus-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 650px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--room-line);
+  }
+  .logo { margin: 0 0 12px; }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  .sidebar-footer { display: none; }
+  main { margin: 0; padding: 25px 17px; }
+  h1 { font-size: 32px; }
+  .clock-display { font-size: 64px; }
+  .theme-swatches { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body class="theme-paper">
+
+<aside class="sidebar">
+  <div class="logo"><span class="logo-icon">♧</span>Litly AI</div>
+
+  <nav>
+    <button onclick="window.location.href='index.html'">▣ &nbsp; Today</button>
+    <button onclick="window.location.href='library.html'">Ⅲ &nbsp; Library</button>
+    <button onclick="window.location.href='journal.html'">▤ &nbsp; Journal</button>
+    <button onclick="alert('Hand in is planned next!')">◇ &nbsp; Hand in</button>
+    <button onclick="window.location.href='chat.html'">◌ &nbsp; Chat with Litly</button>
+    <button class="active">◷ &nbsp; Focus room</button>
+    <button onclick="alert('Review is planned next!')">▱ &nbsp; Review</button>
+    <button onclick="alert('Vocabulary is planned next!')">✧ &nbsp; Vocabulary</button>
+    <button onclick="alert('Reading room is planned next!')">♧ &nbsp; Reading room</button>
+    <button onclick="alert('Workshop is planned next!')">⌁ &nbsp; Workshop</button>
+    <button onclick="alert('Settings is planned next!')">⚙ &nbsp; Settings</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    READ SLOWLY.<br>
+    REMEMBER MORE.
+  </div>
+</aside>
+
+<main>
+  <div class="topline">
+    <span class="eyebrow">Deep Reading Pomodoro</span>
+    <span class="eyebrow" id="background-badge">Runs in background across Library &amp; Today</span>
+  </div>
+
+  <h1>Focus room.</h1>
+  <p class="subtitle">
+    Set your reading block, choose an atmosphere that quiets the room, and leave the clock running while you read in your Library. You’ll get a gentle reminder at 3 minutes left and when your break begins.
+  </p>
+
+  <div class="focus-grid">
+    <!-- LEFT: CLOCK & LINKED JOURNAL -->
+    <div>
+      <div class="card timer-card">
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="tab-work" onclick="switchMode('work')">Reading Session</button>
+          <button class="mode-tab" id="tab-break" onclick="switchMode('break')">Rest &amp; Recall Break</button>
+        </div>
+
+        <div class="clock-display" id="clock-display">25:00</div>
+        <div class="clock-status" id="clock-status">Ready for uninterrupted reading.</div>
+
+        <div class="timer-controls">
+          <button class="primary" id="start-pause-btn" onclick="toggleTimer()">Start Session</button>
+          <button class="secondary" onclick="resetTimer()">Reset</button>
+          <button class="secondary" onclick="window.location.href='library.html'">Open Library →</button>
+        </div>
+      </div>
+
+      <!-- LINKED JOURNAL AREA -->
+      <div class="card journal-area">
+        <div class="topline">
+          <div>
+            <span class="eyebrow">Session Scratchpad</span>
+            <h2 style="margin-top:4px;">Jot down what catches you</h2>
+          </div>
+          <a href="journal.html" class="link-anchor">Open full Journal ↗</a>
+        </div>
+
+        <div class="settings-row" style="margin-top:16px;">
+          <div class="field">
+            <label>Save directly to Notebook</label>
+            <select id="notebook-select"></select>
+          </div>
+          <div class="field">
+            <label>Entry Heading</label>
+            <input type="text" id="quick-title" placeholder="e.g., Focus block reflection">
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <textarea id="quick-note" placeholder="Copy a sentence that made you pause, or write one plain line before your break ends..."></textarea>
+        </div>
+
+        <div class="journal-footer">
+          <span style="font-size:12px; color:var(--room-muted);" id="save-feedback">Entries sync automatically with your Journal page.</span>
+          <button class="primary" onclick="saveToJournal()">Save to Journal →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CUSTOM CLOCKS & ATMOSPHERE -->
+    <div>
+      <div class="card">
+        <span class="eyebrow">Custom Clocks</span>
+        <h2 style="margin-top:6px;">Pace your stamina</h2>
+        <p style="font-size:14px; color:var(--room-muted); line-height:1.6;">
+          Adjust your work and break lengths to match the density of what you're reading.
+        </p>
+
+        <div class="settings-row">
+          <div class="field">
+            <label>Work (minutes)</label>
+            <input type="number" id="work-mins" min="1" max="180" value="25" onchange="updateCustomDurations()">
+          </div>
+          <div class="field">
+            <label>Break (minutes)</label>
+            <input type="number" id="break-mins" min="1" max="60" value="5" onchange="updateCustomDurations()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">Atmosphere &amp; Palette</span>
+        <h2 style="margin-top:6px;">Room environment</h2>
+        <p style="font-size:14px; color:var(--room-muted); line-height:1.6;">
+          Choose a visual mood for your session.
+        </p>
+
+        <div class="theme-swatches">
+          <button class="swatch active" data-theme="theme-paper" onclick="setTheme('theme-paper')">
+            <span class="dot" style="background:#f8f6f1;"></span> Warm Paper
+          </button>
+          <button class="swatch" data-theme="theme-forest" onclick="setTheme('theme-forest')">
+            <span class="dot" style="background:#25332a;"></span> Forest
+          </button>
+          <button class="swatch" data-theme="theme-rain" onclick="setTheme('theme-rain')">
+            <span class="dot" style="background:#2a333d;"></span> Rain
+          </button>
+          <button class="swatch" data-theme="theme-fire" onclick="setTheme('theme-fire')">
+            <span class="dot" style="background:#342520;"></span> Fire
+          </button>
+          <button class="swatch" data-theme="theme-sage" onclick="setTheme('theme-sage')">
+            <span class="dot" style="background:#eef2ec;"></span> Soft Sage
+          </button>
+          <button class="swatch" data-theme="theme-dusk" onclick="setTheme('theme-dusk')">
+            <span class="dot" style="background:#f1ecf2;"></span> Quiet Dusk
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- REMINDER TOAST -->
+<div class="toast" id="litly-toast">
+  <strong id="toast-title">3 minutes left</strong>
+  <p id="toast-msg">Wrap up your current paragraph and prepare to summarize one takeaway.</p>
+  <button class="secondary" style="padding:6px 12px;font-size:12px;color:#fff;border-color:rgba(255,255,255,0.25);" onclick="dismissToast()">Got it</button>
+</div>
+
+<script>
+// -----------------------------------
+// PERSISTENT TIMER STATE (Works across pages)
+// -----------------------------------
+const STATE_KEY = "litly-focus-state";
+
+let state = JSON.parse(localStorage.getItem(STATE_KEY)) || {
+  mode: "work",            // "work" | "break"
+  workMins: 25,
+  breakMins: 5,
+  remainingSecs: 25 * 60,
+  isRunning: false,
+  endTime: null,           // Timestamp when current timer finishes
+  warned3Min: false,
+  theme: "theme-paper"
+};
+
+function saveState() {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+// Apply saved theme & inputs on load
+document.getElementById("work-mins").value = state.workMins;
+document.getElementById("break-mins").value = state.breakMins;
+setTheme(state.theme, false);
+
+function setTheme(themeClass, persist = true) {
+  document.body.className = themeClass;
+  document.querySelectorAll(".swatch").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.theme === themeClass);
+  });
+  state.theme = themeClass;
+  if (persist) saveState();
+}
+
+function updateCustomDurations() {
+  const w = Math.max(1, Math.min(180, parseInt(document.getElementById("work-mins").value) || 25));
+  const b = Math.max(1, Math.min(60, parseInt(document.getElementById("break-mins").value) || 5));
+  state.workMins = w;
+  state.breakMins = b;
+
+  if (!state.isRunning) {
+    state.remainingSecs = (state.mode === "work" ? w : b) * 60;
+    state.warned3Min = false;
+  }
+  saveState();
+  renderClock();
+}
+
+function switchMode(newMode) {
+  state.mode = newMode;
+  state.isRunning = false;
+  state.endTime = null;
+  state.warned3Min = false;
+  state.remainingSecs = (newMode === "work" ? state.workMins : state.breakMins) * 60;
+  saveState();
+  renderClock();
+}
+
+function toggleTimer() {
+  if (state.isRunning) {
+    // Pause
+    const secsLeft = Math.max(0, Math.round((state.endTime - Date.now()) / 1000));
+    state.remainingSecs = secsLeft;
+    state.isRunning = false;
+    state.endTime = null;
+  } else {
+    // Request browser notification permission gently
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+    state.isRunning = true;
+    state.endTime = Date.now() + state.remainingSecs * 1000;
+  }
+  saveState();
+  renderClock();
+}
+
+function resetTimer() {
+  state.isRunning = false;
+  state.endTime = null;
+  state.warned3Min = false;
+  state.remainingSecs = (state.mode === "work" ? state.workMins : state.breakMins) * 60;
+  saveState();
+  renderClock();
+}
+
+function triggerAlert(title, message) {
+  const toast = document.getElementById("litly-toast");
+  document.getElementById("toast-title").textContent = title;
+  document.getElementById("toast-msg").textContent = message;
+  toast.classList.add("show");
+
+  // Soft chime via Web Audio API (no external mp3 required)
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(528, ctx.currentTime);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 1.2);
+  } catch (e) {}
+
+  if ("Notification" in window && Notification.permission === "granted") {
+    new Notification("Litly AI — " + title, { body: message });
+  }
+}
+
+function dismissToast() {
+  document.getElementById("litly-toast").classList.remove("show");
+}
+
+function tick() {
+  if (state.isRunning && state.endTime) {
+    const secsLeft = Math.max(0, Math.round((state.endTime - Date.now()) / 1000));
+    state.remainingSecs = secsLeft;
+
+    // 3-minute warning (triggers when crossing <= 180s if session started longer than 3 mins)
+    if (secsLeft <= 180 && secsLeft > 0 && !state.warned3Min) {
+      const totalInitial = (state.mode === "work" ? state.workMins : state.breakMins) * 60;
+      if (totalInitial > 180) {
+        state.warned3Min = true;
+        saveState();
+        triggerAlert(
+          "3 minutes left",
+          state.mode === "work"
+            ? "3 minutes remaining in your reading block. Finish your paragraph and jot down a note."
+            : "3 minutes left on your break. Get ready to return to your text."
+        );
+      }
+    }
+
+    // Finished timer -> auto-switch between Work and Break
+    if (secsLeft === 0) {
+      if (state.mode === "work") {
+        state.mode = "break";
+        state.remainingSecs = state.breakMins * 60;
+        state.endTime = Date.now() + state.remainingSecs * 1000;
+        state.warned3Min = false;
+        saveState();
+        triggerAlert(
+          "You've finished, break starts now.",
+          `Great work. Your ${state.breakMins}-minute break has started—step away from the screen or jot a quick reflection.`
+        );
+      } else {
+        state.mode = "work";
+        state.isRunning = false;
+        state.endTime = null;
+        state.remainingSecs = state.workMins * 60;
+        state.warned3Min = false;
+        saveState();
+        triggerAlert(
+          "Break complete",
+          "Your break is over. Start your next reading block whenever you're ready."
+        );
+      }
+    }
+  }
+  renderClock();
+}
+
+function renderClock() {
+  const mins = Math.floor(state.remainingSecs / 60);
+  const secs = state.remainingSecs % 60;
+  const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+  document.getElementById("clock-display").textContent = formatted;
+  document.title = state.isRunning ? `(${formatted}) Litly Focus Room` : "Litly AI | Focus Room";
+
+  document.getElementById("tab-work").classList.toggle("active", state.mode === "work");
+  document.getElementById("tab-break").classList.toggle("active", state.mode === "break");
+
+  const btn = document.getElementById("start-pause-btn");
+  btn.textContent = state.isRunning ? "Pause Session" : "Start Session";
+
+  const status = document.getElementById("clock-status");
+  if (state.isRunning) {
+    status.textContent = state.mode === "work"
+      ? "Reading session active — running in the background while you explore Library."
+      : "Break active — rest your eyes and let what you read settle.";
+  } else {
+    status.textContent = state.mode === "work"
+      ? "Ready for uninterrupted reading."
+      : "Break timer paused.";
+  }
+}
+
+setInterval(tick, 1000);
+tick();
+
+// -----------------------------------
+// LINKED JOURNAL INTEGRATION
+// -----------------------------------
+function loadNotebookDropdown() {
+  const notebooks = JSON.parse(localStorage.getItem("litly-notebooks")) || [
+    { id: 1, title: "Crime and Punishment", entries: [] }
+  ];
+  const select = document.getElementById("notebook-select");
+  select.innerHTML = notebooks.map(nb =>
+    `<option value="${nb.id}">${nb.title}</option>`
+  ).join("");
+}
+
+function saveToJournal() {
+  const noteText = document.getElementById("quick-note").value.trim();
+  const titleText = document.getElementById("quick-title").value.trim() || "Focus Room Note";
+  const nbId = Number(document.getElementById("notebook-select").value);
+
+  if (!noteText) {
+    alert("Write a thought or quote before saving to your Journal.");
+    return;
+  }
+
+  let notebooks = JSON.parse(localStorage.getItem("litly-notebooks")) || [
+    { id: 1, title: "Crime and Punishment", entries: [] }
+  ];
+
+  const target = notebooks.find(n => n.id === nbId) || notebooks[0];
+  target.entries.unshift({
+    title: titleText,
+    link: "",
+    font: "font-serif",
+    html: noteText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"),
+    sketch: null,
+    date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+  });
+
+  localStorage.setItem("litly-notebooks", JSON.stringify(notebooks));
+  document.getElementById("quick-note").value = "";
+  document.getElementById("quick-title").value = "";
+
+  const fb = document.getElementById("save-feedback");
+  fb.textContent = `✓ Saved to "${target.title}" in your Journal.`;
+  setTimeout(() => {
+    fb.textContent = "Entries sync automatically with your Journal page.";
+  }, 4000);
+}
+
+loadNotebookDropdown();
+</script>
+
+</body>
+</html>
