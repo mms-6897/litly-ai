@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | The Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:#f8f6f1;
+  --card:#fdfcf9;
+  --ink:#29251f;
+  --muted:#81796f;
+  --line:#e1dbd2;
+  --accent:#8d4235;
+  --soft:#ede9e2;
+  --green:#526c59;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,select {font:inherit}
+.sidebar {
+  width:255px;position:fixed;inset:0 auto 0 0;padding:36px 25px;
+  border-right:1px solid var(--line);display:flex;flex-direction:column;
+  background:var(--paper);z-index:5
+}
+.logo {font:25px 'Playfair Display',serif;margin-bottom:55px}
+.logo-icon {color:var(--accent);margin-right:8px}
+nav {display:grid;gap:6px}
+nav a {
+  display:block;text-decoration:none;color:var(--muted);padding:13px 14px;
+  border-radius:8px;font-size:14px;transition:.2s
+}
+nav a:hover,nav a.active {background:var(--soft);color:var(--ink)}
+.sidebar-footer {margin-top:auto;color:#a49b90;font-size:11px;letter-spacing:2px;line-height:2}
+main {margin-left:255px;padding:40px 55px 80px;max-width:1550px}
+.eyebrow {font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3 {font-family:'Playfair Display',serif;font-weight:400}
+h1 {font-size:45px;margin:12px 0}
+h2 {font-size:27px}
+.subtitle {color:var(--muted);line-height:1.8;max-width:680px;font-size:15px}
+.topline {display:flex;justify-content:space-between;align-items:center;gap:15px}
+.saved-count {border:1px solid var(--line);border-radius:30px;padding:10px 15px;font-size:12px;white-space:nowrap}
+.hero {padding:12px 0 28px;border-bottom:1px solid var(--line)}
+.search-area {margin:27px 0 18px;display:grid;grid-template-columns:minmax(200px,1fr) 210px 170px;gap:12px}
+.search-area input,.search-area select {
+  width:100%;padding:14px 15px;border:1px solid var(--line);
+  border-radius:8px;background:var(--card);color:var(--ink);outline:none
+}
+.search-area input:focus,.search-area select:focus {border-color:var(--accent)}
+.category-strip {display:flex;gap:8px;overflow-x:auto;padding:5px 0 18px}
+.category-chip {
+  border:1px solid var(--line);border-radius:30px;background:transparent;
+  padding:9px 14px;color:var(--muted);white-space:nowrap;cursor:pointer;font-size:12px
+}
+.category-chip.active,.category-chip:hover {background:var(--soft);color:var(--ink)}
+.results-line {display:flex;justify-content:space-between;align-items:center;margin:15px 0 20px;gap:12px}
+.results-line p {font-size:12px;color:var(--muted)}
+.book-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.book-card {
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:22px;min-height:235px;display:flex;flex-direction:column;transition:.2s
+}
+.book-card:hover {border-color:#b9a99a;transform:translateY(-2px)}
+.book-top {display:flex;justify-content:space-between;gap:10px;align-items:start}
+.category-label {font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.difficulty {font-size:10px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.book-card h3 {font-size:21px;line-height:1.35;margin:19px 0 5px}
+.author {font-size:12px;color:var(--muted)}
+.book-description {font-size:12px;line-height:1.7;color:var(--muted);margin:14px 0 20px}
+.book-actions {display:flex;gap:9px;margin-top:auto;align-items:center}
+.open-button {
+  background:var(--ink);color:white;border:0;border-radius:7px;
+  padding:10px 13px;font-size:11px;cursor:pointer
+}
+.save-button {
+  background:transparent;border:1px solid var(--line);border-radius:7px;
+  padding:9px 11px;cursor:pointer;color:var(--muted);font-size:12px
+}
+.save-button.saved {color:var(--accent);border-color:var(--accent)}
+.empty {grid-column:1/-1;padding:55px 20px;text-align:center;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.modal-backdrop {
+  position:fixed;inset:0;background:#211d19a6;z-index:10;
+  display:none;align-items:center;justify-content:center;padding:20px
+}
+.modal-backdrop.show {display:flex}
+.modal {
+  width:min(590px,100%);max-height:85vh;overflow:auto;background:var(--card);
+  border-radius:12px;padding:32px;border:1px solid var(--line)
+}
+.modal h2 {font-size:32px;margin:13px 0 5px}
+.modal-description {color:var(--muted);line-height:1.8;font-size:14px;margin:22px 0}
+.modal-close {float:right;border:0;background:var(--soft);padding:8px 12px;border-radius:6px;cursor:pointer}
+.modal-link {display:inline-block;color:var(--accent);margin-top:18px;font-size:13px}
+.footer-note {font-size:11px;color:var(--muted);line-height:1.8;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.hidden {display:none!important}
+@media(max-width:1100px) {.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:35px}}
+@media(max-width:750px) {
+ .sidebar{width:100%;height:auto;position:relative;padding:17px;border-right:0;border-bottom:1px solid var(--line)}
+ .logo{margin:0 0 12px}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap;padding:10px}
+ .sidebar-footer{display:none}main{margin:0;padding:25px 17px}
+ h1{font-size:35px}.search-area{grid-template-columns:1fr 1fr}
+ .search-area input{grid-column:1/-1}.book-grid{grid-template-columns:1fr}
+ .topline{align-items:start}.saved-count{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo"><span class="logo-icon">♧</span>Litly AI</div>
+  <nav>
+    <a href="index.html">▣ &nbsp; Today</a>
+    <a class="active" href="library.html">Ⅲ &nbsp; Library</a>
+    <a href="index.html">▤ &nbsp; Journal</a>
+    <a href="index.html">◇ &nbsp; Hand in</a>
+    <a href="index.html">◌ &nbsp; Chat with Litly</a>
+    <a href="index.html">◷ &nbsp; Focus room</a>
+    <a href="index.html">▱ &nbsp; Review</a>
+    <a href="index.html">✧ &nbsp; Vocabulary</a>
+    <a href="index.html">♧ &nbsp; Reading room</a>
+    <a href="index.html">⌁ &nbsp; Workshop</a>
+    <a href="index.html">⚙ &nbsp; Settings</a>
+  </nav>
+  <div class="sidebar-footer">READ SLOWLY.<br>REMEMBER MORE.</div>
+</aside>
+
+<main>
+  <section class="hero">
+    <div class="topline">
+      <span class="eyebrow">A collection of ideas</span>
+      <span class="saved-count" id="saved-count">♡ 0 saved works</span>
+    </div>
+    <h1>The Library</h1>
+    <p class="subtitle">
+      A place to wander through literature, science, philosophy, and the
+      questions that shape how we understand the world. Choose something
+      unfamiliar. Stay with it for a while.
+    </p>
+  </section>
+
+  <section>
+    <div class="search-area">
+      <input id="search" type="search" placeholder="Search titles, authors, or ideas...">
+      <select id="difficulty">
+        <option value="">All difficulty levels</option>
+        <option value="Introductory">Introductory</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+      <select id="sort">
+        <option value="default">Recommended order</option>
+        <option value="title">Title A–Z</option>
+        <option value="author">Author A–Z</option>
+      </select>
+    </div>
+
+    <div class="category-strip" id="category-strip"></div>
+
+    <div class="results-line">
+      <span class="eyebrow" id="category-heading">The collection</span>
+      <p id="result-count">108 works</p>
+    </div>
+
+    <div class="book-grid" id="book-grid"></div>
+  </section>
+
+  <div class="footer-note">
+    Litly's catalog is a starting point for independent reading.
+    Availability and access conditions vary by work and source.
+    Copyrighted works are listed for discovery, not reproduced here.
+  </div>
+</main>
+
+<div class="modal-backdrop" id="modal-backdrop" onclick="closeModal(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" onclick="closeModal()">Close ✕</button>
+    <p class="eyebrow" id="modal-category"></p>
+    <h2 id="modal-title"></h2>
+    <p class="author" id="modal-author"></p>
+    <p id="modal-difficulty" class="difficulty" style="display:inline-block;margin-top:15px"></p>
+    <p class="modal-description" id="modal-description"></p>
+    <p class="eyebrow">Find a reading copy</p>
+    <a class="modal-link" id="source-link" target="_blank" rel="noopener noreferrer">Search available reading sources ↗</a>
+    <p class="footer-note">
+      The search link helps locate library and publisher records.
+      Check the source's access and copyright terms before reading or sharing.
+    </p>
+  </div>
+</div>
+
+<script>
+// Each catalog entry contains: title, author, difficulty, description.
+const catalog = [
+["Classics",[
+["The Odyssey","Homer","Advanced","An epic journey exploring homecoming, loyalty, identity, and the consequences of human choices."],
+["The Iliad","Homer","Advanced","An epic poem examining honor, conflict, grief, and the complicated nature of heroism."],
+["The Republic","Plato","Advanced","A philosophical dialogue exploring justice, education, political organization, and the ideal society."],
+["Meditations","Marcus Aurelius","Intermediate","Personal reflections on discipline, perspective, responsibility, and living thoughtfully."],
+["The Art of War","Sun Tzu","Intermediate","A classical text on strategy, preparation, leadership, and understanding conflict."],
+["The Prince","Niccolò Machiavelli","Advanced","A political treatise examining power, leadership, reputation, and practical government."],
+["Candide","Voltaire","Intermediate","A satirical novel questioning optimism, philosophical certainty, and the world people inhabit."],
+["Pride and Prejudice","Jane Austen","Intermediate","A novel about judgment, social expectations, relationships, and changing first impressions."],
+["Frankenstein","Mary Shelley","Intermediate","A novel exploring ambition, responsibility, isolation, and the ethics of creation."]
+]],
+["World Literature",[
+["The Tale of Genji","Murasaki Shikibu","Advanced","A landmark Japanese literary work exploring court life, relationships, memory, and social expectations."],
+["The Analects","Confucius","Intermediate","Collected teachings on ethics, relationships, learning, and responsible leadership."],
+["The Ramayana","Valmiki","Advanced","An influential Sanskrit epic exploring duty, loyalty, moral choices, and the meaning of virtue."],
+["The Mahabharata","Traditionally attributed to Vyasa","Advanced","An expansive Indian epic concerned with family, duty, power, and moral complexity."],
+["Things Fall Apart","Chinua Achebe","Intermediate","A novel exploring community, cultural change, identity, and colonial disruption."],
+["The Metamorphosis","Franz Kafka","Intermediate","A surreal story about alienation, family relationships, and social identity."],
+["One Hundred Years of Solitude","Gabriel García Márquez","Advanced","A multigenerational novel blending history, memory, myth, and political change."],
+["The Stranger","Albert Camus","Advanced","A philosophical novel examining social expectations, meaning, and emotional distance."],
+["The Book of Songs","Various authors","Intermediate","An ancient Chinese collection of poems about daily life, nature, relationships, and society."]
+]],
+["Psychology",[
+["The Interpretation of Dreams","Sigmund Freud","Advanced","A historically influential work proposing theories about dreams and unconscious mental life."],
+["The Principles of Psychology","William James","Advanced","A foundational exploration of attention, habit, consciousness, and human experience."],
+["The Expression of the Emotions in Man and Animals","Charles Darwin","Intermediate","A study of emotional expression and its relationship to human and animal behavior."],
+["The Crowd: A Study of the Popular Mind","Gustave Le Bon","Advanced","A historical account of crowd behavior and social influence that should be read critically."],
+["The Psychology of Intelligence","Jean Piaget","Advanced","An introduction to developmental theories about reasoning and the growth of knowledge."],
+["The Social Animal","Elliot Aronson","Intermediate","An accessible exploration of social psychology, influence, attitudes, and group behavior."],
+["Thinking, Fast and Slow","Daniel Kahneman","Advanced","An influential account of judgment, decision-making, cognitive shortcuts, and bias."],
+["The Man Who Mistook His Wife for a Hat","Oliver Sacks","Intermediate","Clinical narratives exploring perception, memory, identity, and neurological differences."],
+["Influence","Robert B. Cialdini","Intermediate","An exploration of persuasion and the psychological principles that shape decisions."]
+]],
+["Research",[
+["On the Origin of Species","Charles Darwin","Advanced","A foundational scientific work explaining natural selection and evolutionary change."],
+["The Structure of Scientific Revolutions","Thomas S. Kuhn","Advanced","An influential account of how scientific fields change their central frameworks."],
+["The Double Helix","James D. Watson","Intermediate","A personal historical account of the discovery of DNA's structure; read alongside other perspectives."],
+["Silent Spring","Rachel Carson","Intermediate","An influential environmental work examining pesticide use and ecological consequences."],
+["The Immortal Life of Henrietta Lacks","Rebecca Skloot","Intermediate","An account of medical research, cell biology, consent, and the ethics of scientific discovery."],
+["The Selfish Gene","Richard Dawkins","Advanced","An influential account of evolution centered on gene-level explanations."],
+["The Emperor of All Maladies","Siddhartha Mukherjee","Advanced","A history of cancer research, treatment, and the people involved in its study."],
+["The Gene","Siddhartha Mukherjee","Advanced","A history of genetics and the changing scientific understanding of heredity."],
+["The Demon-Haunted World","Carl Sagan","Intermediate","A defense of scientific reasoning, skepticism, and evidence-based thinking."]
+]],
+["Economics",[
+["The Wealth of Nations","Adam Smith","Advanced","A foundational work on markets, specialization, labor, and economic systems."],
+["The Theory of Moral Sentiments","Adam Smith","Advanced","An exploration of sympathy, moral judgment, and human social behavior."],
+["The General Theory of Employment, Interest and Money","John Maynard Keynes","Advanced","A major work on employment, economic output, and the role of government policy."],
+["Capital","Karl Marx","Advanced","A critical analysis of capitalism, labor, production, and economic relationships."],
+["Freakonomics","Steven D. Levitt and Stephen J. Dubner","Intermediate","An accessible collection of economic questions applied to unexpected areas of daily life."],
+["Nudge","Richard H. Thaler and Cass R. Sunstein","Intermediate","An introduction to choice architecture and how environments influence decisions."],
+["Misbehaving","Richard H. Thaler","Intermediate","A history of behavioral economics and challenges to traditional economic assumptions."],
+["The Undercover Economist","Tim Harford","Intermediate","An accessible introduction to incentives, markets, and economic reasoning."],
+["Poor Economics","Abhijit V. Banerjee and Esther Duflo","Advanced","A research-based examination of poverty and the decisions shaping economic outcomes."]
+]],
+["Science",[
+["A Brief History of Time","Stephen Hawking","Advanced","An introduction to cosmology, black holes, time, and the structure of the universe."],
+["The Origin of Species","Charles Darwin","Advanced","Darwin's account of evolution through natural selection."],
+["The Elegant Universe","Brian Greene","Advanced","An introduction to modern physics, relativity, and string theory."],
+["The Selfish Gene","Richard Dawkins","Advanced","An evolutionary perspective on genes, behavior, and natural selection."],
+["The Sixth Extinction","Elizabeth Kolbert","Intermediate","An examination of biodiversity loss and human influence on ecosystems."],
+["Cosmos","Carl Sagan","Intermediate","A broad exploration of astronomy, scientific discovery, and humanity's place in the universe."],
+["The Body","Bill Bryson","Intermediate","A guided tour of human anatomy, physiology, and the history of medical understanding."],
+["The Gene: An Intimate History","Siddhartha Mukherjee","Advanced","A history of heredity, genetics, and the implications of genetic research."],
+["The Disappearing Spoon","Sam Kean","Intermediate","Stories about the periodic table and the people and discoveries behind chemistry."]
+]],
+["Philosophy",[
+["Apology","Plato","Intermediate","Socrates' defense of philosophical inquiry, questioning, and intellectual integrity."],
+["Nicomachean Ethics","Aristotle","Advanced","An exploration of virtue, character, happiness, and the good life."],
+["Beyond Good and Evil","Friedrich Nietzsche","Advanced","A challenging critique of conventional morality and philosophical assumptions."],
+["The Myth of Sisyphus","Albert Camus","Advanced","An essay exploring absurdity, meaning, and the human response to uncertainty."],
+["Discourse on the Method","René Descartes","Intermediate","A reflection on doubt, reason, and the search for reliable knowledge."],
+["A Treatise of Human Nature","David Hume","Advanced","An influential examination of perception, emotion, causation, and human understanding."],
+["The Second Sex","Simone de Beauvoir","Advanced","A major philosophical work examining gender, society, and the construction of identity."],
+["On Liberty","John Stuart Mill","Intermediate","An argument about individual freedom, social authority, and the limits of power."],
+["The Problems of Philosophy","Bertrand Russell","Intermediate","An introduction to knowledge, appearance, reality, and philosophical questions."]
+]],
+["Essays",[
+["Self-Reliance","Ralph Waldo Emerson","Intermediate","An essay advocating independent thought and resistance to unexamined conformity."],
+["Civil Disobedience","Henry David Thoreau","Intermediate","A reflection on conscience, government, and individual responsibility."],
+["A Room of One's Own","Virginia Woolf","Advanced","An essay on literature, material independence, education, and women's writing."],
+["Politics and the English Language","George Orwell","Intermediate","An examination of vague language and its relationship to clear thinking."],
+["The Death of the Moth","Virginia Woolf","Intermediate","A short meditation on life, mortality, and the natural world."],
+["On Keeping a Notebook","Joan Didion","Intermediate","An essay exploring memory, observation, and the personal purpose of writing."],
+["Shooting an Elephant","George Orwell","Intermediate","A personal essay about authority, social pressure, and moral conflict."],
+["The Decay of Lying","Oscar Wilde","Advanced","A dialogue exploring art, imitation, and the relationship between art and life."],
+["Consider the Lobster","David Foster Wallace","Advanced","An essay using a food festival to explore ethics, culture, and moral attention."]
+]],
+["Speeches",[
+["Gettysburg Address","Abraham Lincoln","Intermediate","A concise speech reflecting on democracy, sacrifice, and national purpose."],
+["I Have a Dream","Martin Luther King Jr.","Intermediate","A landmark address calling for racial equality and the fulfillment of democratic ideals."],
+["Ain't I a Woman?","Sojourner Truth","Intermediate","A historic address challenging assumptions about gender, race, and equality."],
+["The Perils of Indifference","Elie Wiesel","Intermediate","A speech about memory, responsibility, and the moral consequences of indifference."],
+["We Shall Fight on the Beaches","Winston Churchill","Intermediate","A wartime address emphasizing resolve and national resistance."],
+["The Ballot or the Bullet","Malcolm X","Advanced","An address examining political participation, civil rights, and self-determination."],
+["Address to the United Nations","Malala Yousafzai","Intermediate","A speech advocating education and the rights of children."],
+["The Man in the Arena","Theodore Roosevelt","Intermediate","An excerpt from a speech reflecting on effort, courage, and participation."],
+["A More Perfect Union","Barack Obama","Advanced","An address examining race, history, political division, and national identity."]
+]],
+["Novels",[
+["Jane Eyre","Charlotte Brontë","Intermediate","A coming-of-age novel exploring independence, morality, love, and social position."],
+["Great Expectations","Charles Dickens","Intermediate","A novel about ambition, class, personal growth, and changing ideas of success."],
+["Wuthering Heights","Emily Brontë","Advanced","A complex story of memory, relationships, social position, and destructive passions."],
+["The Great Gatsby","F. Scott Fitzgerald","Intermediate","A novel examining wealth, aspiration, identity, and the American Dream."],
+["Little Women","Louisa May Alcott","Introductory","A family novel about growing up, creativity, ambition, and sisterhood."],
+["Dracula","Bram Stoker","Intermediate","An epistolary novel exploring fear, secrecy, science, and the supernatural."],
+["The Picture of Dorian Gray","Oscar Wilde","Advanced","A novel about beauty, morality, influence, and the consequences of vanity."],
+["The Count of Monte Cristo","Alexandre Dumas","Advanced","An adventure novel exploring injustice, patience, revenge, and transformation."],
+["Middlemarch","George Eliot","Advanced","A detailed portrait of community, ambition, relationships, and social change."]
+]],
+["Drama",[
+["Hamlet","William Shakespeare","Advanced","A tragedy exploring uncertainty, duty, grief, power, and the difficulty of action."],
+["Macbeth","William Shakespeare","Intermediate","A tragedy about ambition, political power, guilt, and moral collapse."],
+["A Midsummer Night's Dream","William Shakespeare","Introductory","A comedy about love, mistaken identity, imagination, and transformation."],
+["The Importance of Being Earnest","Oscar Wilde","Intermediate","A comedy satirizing social conventions, identity, and respectability."],
+["A Doll's House","Henrik Ibsen","Advanced","A drama questioning marriage, independence, social expectations, and personal freedom."],
+["Antigone","Sophocles","Advanced","A tragedy exploring law, conscience, family loyalty, and political authority."],
+["Oedipus Rex","Sophocles","Advanced","A tragedy about fate, knowledge, identity, and the limits of human understanding."],
+["The Crucible","Arthur Miller","Intermediate","A drama examining fear, accusation, reputation, and group pressure."],
+["Pygmalion","George Bernard Shaw","Intermediate","A play exploring language, class, identity, and social expectations."]
+]],
+["Poetry",[
+["The Raven","Edgar Allan Poe","Intermediate","A narrative poem exploring grief, memory, repetition, and atmosphere."],
+["Because I Could Not Stop for Death","Emily Dickinson","Advanced","A poem considering mortality through an unusual encounter and extended metaphor."],
+["Ozymandias","Percy Bysshe Shelley","Intermediate","A sonnet about power, pride, time, and the impermanence of human achievement."],
+["The Waste Land","T. S. Eliot","Advanced","A modernist poem combining cultural references, fragmented voices, and images of disconnection."],
+["I Wandered Lonely as a Cloud","William Wordsworth","Introductory","A poem about memory, nature, and the lasting effect of beauty."],
+["Still I Rise","Maya Angelou","Intermediate","A poem of resilience, dignity, and resistance to oppression."],
+["The Love Song of J. Alfred Prufrock","T. S. Eliot","Advanced","A modernist poem exploring hesitation, self-consciousness, and social anxiety."],
+["Sonnet 18","William Shakespeare","Intermediate","A sonnet exploring beauty, time, and the endurance of poetry."],
+["The New Colossus","Emma Lazarus","Intermediate","A sonnet reflecting on welcome, immigration, and national ideals."]
+]]
+];
+
+const categories = ["All works", ...catalog.map(group => group[0])];
+let selectedCategory = "All works";
+let selectedWork = null;
+
+function getSaved() {
+  try { return JSON.parse(localStorage.getItem("litly-library-saved")) || []; }
+  catch { return []; }
+}
+let saved = getSaved();
+
+function saveSaved() {
+  localStorage.setItem("litly-library-saved", JSON.stringify(saved));
+  document.getElementById("saved-count").textContent =
+    "♡ " + saved.length + " saved works";
+}
+
+function allWorks() {
+  return catalog.flatMap(([category, entries]) =>
+    entries.map((entry, index) => ({
+      id: category + "-" + index,
+      category,
+      title: entry[0],
+      author: entry[1],
+      difficulty: entry[2],
+      description: entry[3]
+    }))
+  );
+}
+
+const works = allWorks();
+
+function renderCategories() {
+  const strip = document.getElementById("category-strip");
+  strip.innerHTML = categories.map(category => `
+    <button class="category-chip ${selectedCategory === category ? "active" : ""}"
+      onclick="chooseCategory('${category.replace(/'/g,"\\'")}')">
+      ${category}
+    </button>
+  `).join("");
+}
+
+function chooseCategory(category) {
+  selectedCategory = category;
+  renderCategories();
+  renderBooks();
+}
+
+function renderBooks() {
+  const query = document.getElementById("search").value.toLowerCase().trim();
+  const difficulty = document.getElementById("difficulty").value;
+  const sort = document.getElementById("sort").value;
+
+  let filtered = works.filter(work => {
+    const matchesCategory = selectedCategory === "All works" || work.category === selectedCategory;
+    const matchesDifficulty = !difficulty || work.difficulty === difficulty;
+    const searchable = (work.title + " " + work.author + " " + work.description + " " + work.category).toLowerCase();
+    return matchesCategory && matchesDifficulty && searchable.includes(query);
+  });
+
+  if (sort === "title") filtered.sort((a,b) => a.title.localeCompare(b.title));
+  if (sort === "author") filtered.sort((a,b) => a.author.localeCompare(b.author));
+
+  document.getElementById("category-heading").textContent =
+    selectedCategory === "All works" ? "The collection" : selectedCategory;
+
+  document.getElementById("result-count").textContent =
+    filtered.length + (filtered.length === 1 ? " work" : " works");
+
+  const grid = document.getElementById("book-grid");
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty">
+      <h2>Nothing found just yet.</h2>
+      <p>Try another title, author, category, or difficulty level.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(work => {
+    const isSaved = saved.includes(work.id);
+    return `
+      <article class="book-card">
+        <div class="book-top">
+          <span class="category-label">${work.category}</span>
+          <span class="difficulty">${work.difficulty}</span>
+        </div>
+        <h3>${work.title}</h3>
+        <div class="author">${work.author}</div>
+        <p class="book-description">${work.description}</p>
+        <div class="book-actions">
+          <button class="open-button" onclick="openWork('${work.id}')">Explore work →</button>
+          <button class="save-button ${isSaved ? "saved" : ""}"
+            onclick="toggleSaved('${work.id}')">
+            ${isSaved ? "♥ Saved" : "♡ Save"}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function toggleSaved(id) {
+  if (saved.includes(id)) saved = saved.filter(item => item !== id);
+  else saved.push(id);
+  saveSaved();
+  renderBooks();
+}
+
+function openWork(id) {
+  const work = works.find(item => item.id === id);
+  if (!work) return;
+  selectedWork = work;
+
+  document.getElementById("modal-category").textContent = work.category;
+  document.getElementById("modal-title").textContent = work.title;
+  document.getElementById("modal-author").textContent = work.author;
+  document.getElementById("modal-difficulty").textContent = work.difficulty;
+  document.getElementById("modal-description").textContent = work.description;
+
+  const searchUrl = "https://openlibrary.org/search?q=" + encodeURIComponent(work.title + " " + work.author);
+  document.getElementById("source-link").href = searchUrl;
+
+  document.getElementById("modal-backdrop").classList.add("show");
+}
+
+function closeModal(event) {
+  if (event && event.target !== document.getElementById("modal-backdrop")) return;
+  document.getElementById("modal-backdrop").classList.remove("show");
+}
+
+document.getElementById("search").addEventListener("input", renderBooks);
+document.getElementById("difficulty").addEventListener("change", renderBooks);
+document.getElementById("sort").addEventListener("change", renderBooks);
+
+renderCategories();
+saveSaved();
+renderBooks();
+</script>
+</body>
+</html>
