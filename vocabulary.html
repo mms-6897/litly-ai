@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | Vocabulary & Review</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #81796f;
+  --line: #e1dbd2;
+  --accent: #8d4235;
+  --soft: #ede9e2;
+  --green: #526c59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { font: inherit; }
+
+.sidebar {
+  width: 279px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 36px 29px 25px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  z-index: 5;
+}
+
+.logo {
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 62px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+nav { display: grid; gap: 6px; }
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #a49b90;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+main {
+  margin-left: 279px;
+  padding: 35px 50px 65px;
+  max-width: 1400px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 9px 0 14px;
+  letter-spacing: -.8px;
+}
+
+h2 { font-size: 24px; margin-top: 0; }
+h3 { font-size: 19px; }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 690px;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 26px 28px;
+  margin-bottom: 23px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.flashcard {
+  background: var(--soft);
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  padding: 35px;
+  text-align: center;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.flashcard:hover {
+  background: #e4dfd6;
+}
+
+.flashcard h3 {
+  font-size: 28px;
+  margin: 0 0 10px;
+  font-style: italic;
+}
+
+.flashcard p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary:hover { opacity: .85; }
+
+.secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.vocab-list {
+  display: grid;
+  gap: 12px;
+}
+
+.vocab-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.vocab-item strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 5px 10px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: var(--card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+th {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+td code {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+@media(max-width: 900px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  main { margin-left: 0; padding: 25px 17px; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  .sidebar-footer { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo" onclick="window.location.href='index.html'"><span class="logo-icon">♧</span>Litly AI</div>
+
+  <nav>
+    <button onclick="window.location.href='index.html'">▣ &nbsp; Today</button>
+    <button onclick="window.location.href='library.html'">Ⅲ &nbsp; Library</button>
+    <button onclick="window.location.href='journal.html'">▤ &nbsp; Journal</button>
+    <button onclick="window.location.href='chat.html'">◌ &nbsp; Chat with Litly</button>
+    <button onclick="window.location.href='focus.html'">◷ &nbsp; Focus room</button>
+    <button class="active" onclick="window.location.href='vocabulary.html'">✧ &nbsp; Vocabulary</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    READ SLOWLY.<br>
+    REMEMBER MORE.
+  </div>
+</aside>
+
+<main>
+  <div class="topline">
+    <span class="eyebrow">LEXICON & MEMORY</span>
+    <span class="tag">ACTIVE RETRIEVAL</span>
+  </div>
+
+  <h1>Vocabulary & Roots</h1>
+  <p class="subtitle">
+    Review words discovered through your readings, preview terms you will soon encounter, and master structural prefixes and suffixes to decode unknown text.
+  </p>
+
+  <div class="grid-2">
+    <!-- REVIEW & MEMORIZATION FLASHCARDS -->
+    <div class="card">
+      <div class="topline" style="margin-bottom: 15px;">
+        <span class="eyebrow">Review & Memorization</span>
+        <span id="card-counter" class="tag">1 of 4</span>
+      </div>
+      
+      <div class="flashcard" onclick="flipCard()">
+        <h3 id="card-term">Perseverance</h3>
+        <p id="card-definition">Click to reveal definition</p>
+      </div>
+
+      <div class="controls">
+        <button class="secondary" style="flex: 1;" onclick="prevCard()">← Prev</button>
+        <button class="primary" style="flex: 1;" onclick="nextCard()">Next word →</button>
+      </div>
+    </div>
+
+    <!-- UPCOMING VOCABULARY -->
+    <div class="card">
+      <span class="eyebrow">Upcoming & Important Words</span>
+      <h2 style="margin: 10px 0 15px;">Words in your near path</h2>
+      
+      <div class="vocab-list">
+        <div class="vocab-item">
+          <div>
+            <strong>Correlation</strong>
+            <div style="font-size: 13px; color: var(--muted);">A mutual relationship or connection between two things.</div>
+          </div>
+          <span class="tag">Level 3</span>
+        </div>
+
+        <div class="vocab-item">
+          <div>
+            <strong>Causation</strong>
+            <div style="font-size: 13px; color: var(--muted);">The action of causing something; direct relationship of cause and effect.</div>
+          </div>
+          <span class="tag">Level 3</span>
+        </div>
+
+        <div class="vocab-item">
+          <div>
+            <strong>Deliberate</strong>
+            <div style="font-size: 13px; color: var(--muted);">Done consciously and intentionally; unhurried and careful.</div>
+          </div>
+          <span class="tag">Level 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREFIXES AND SUFFIXES BUILDER SECTION -->
+  <div class="card" style="margin-top: 10px;">
+    <span class="eyebrow">Structural Building Blocks</span>
+    <h2 style="margin: 10px 0 5px;">Common Prefixes & Suffixes</h2>
+    <p class="subtitle" style="margin-bottom: 20px;">Mastering these roots lets you deconstruct complex words instantly without needing a dictionary.</p>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom: 8px;">Key Prefixes (Front roots)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Prefix</th>
+              <th>Meaning</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Co- / Con-</code></td>
+              <td>With, together</td>
+              <td>Correlation, Collaborate</td>
+            </tr>
+            <tr>
+              <td><code>De-</code></td>
+              <td>Down, away from, undo</td>
+              <td>Decrease, Demote</td>
+            </tr>
+            <tr>
+              <td><code>Inter-</code></td>
+              <td>Between, among</td>
+              <td>Interaction, Interstate</td>
+            </tr>
+            <tr>
+              <td><code>Re-</code></td>
+              <td>Back, again</td>
+              <td>Revisit, Review</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom: 8px;">Key Suffixes (End roots)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Suffix</th>
+              <th>Meaning / Function</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>-tion / -sion</code></td>
+              <td>State, quality, or action</td>
+              <td>Attention, Comprehension</td>
+            </tr>
+            <tr>
+              <td><code>-able / -ible</code></td>
+              <td>Capable of being</td>
+              <td>Approachable, Visible</td>
+            </tr>
+            <tr>
+              <td><code>-logy</code></td>
+              <td>Study of, science of</td>
+              <td>Biology, Technology</td>
+            </tr>
+            <tr>
+              <td><code>-ate</code></td>
+              <td>To become, or cause to be</td>
+              <td>Validate, Create</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// Flashcard interactive logic
+const reviewCards = [
+  { term: "Perseverance", definition: "Continuing steadily in a course of action despite difficulty or delay in achieving success." },
+  { term: "Correlation", definition: "A mutual relationship or connection between two or more things or events." },
+  { term: "Causation", definition: "The capacity of one variable to influence another; cause and effect." },
+  { term: "Deliberate", definition: "Done consciously and intentionally, or acting with careful consideration." }
+];
+
+let currentCardIndex = 0;
+let isFlipped = false;
+
+function flipCard() {
+  const defEl = document.getElementById("card-definition");
+  const termEl = document.getElementById("card-term");
+  
+  isFlipped = !isFlipped;
+  if (isFlipped) {
+    defEl.textContent = reviewCards[currentCardIndex].definition;
+    defEl.style.color = "var(--ink)";
+    defEl.style.fontWeight = "500";
+  } else {
+    defEl.textContent = "Click to reveal definition";
+    defEl.style.color = "var(--muted)";
+    defEl.style.fontWeight = "normal";
+  }
+}
+
+function nextCard() {
+  currentCardIndex = (currentCardIndex + 1) % reviewCards.length;
+  updateCardDisplay();
+}
+
+function prevCard() {
+  currentCardIndex = (currentCardIndex - 1 + reviewCards.length) % reviewCards.length;
+  updateCardDisplay();
+}
+
+function updateCardDisplay() {
+  isFlipped = false;
+  document.getElementById("card-term").textContent = reviewCards[currentCardIndex].term;
+  document.getElementById("card-definition").textContent = "Click to reveal definition";
+  document.getElementById("card-definition").style.color = "var(--muted)";
+  document.getElementById("card-definition").style.fontWeight = "normal";
+  document.getElementById("card-counter").textContent = (currentCardIndex + 1) + " of " + reviewCards.length;
+}
+</script>
+
+</body>
+</html>
