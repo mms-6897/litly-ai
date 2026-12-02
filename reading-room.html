@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | Reading Room</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #81796f;
+  --line: #e1dbd2;
+  --accent: #8d4235;
+  --soft: #ede9e2;
+  --green: #526c59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { font: inherit; }
+
+.sidebar {
+  width: 279px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 36px 29px 25px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  z-index: 5;
+}
+
+.logo {
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 62px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+nav { display: grid; gap: 6px; }
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #a49b90;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+main {
+  margin-left: 279px;
+  padding: 35px 50px 65px;
+  max-width: 1450px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 9px 0 14px;
+  letter-spacing: -.8px;
+}
+
+h2 { font-size: 25px; margin: 6px 0 10px; }
+h3 { font-size: 19px; margin: 0 0 4px; }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 690px;
+  font-size: 16px;
+  margin-bottom: 34px;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: var(--card);
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 28px 30px;
+  margin-bottom: 24px;
+}
+
+.mood-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 20px;
+}
+
+.mood-btn {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.mood-btn.active,
+.mood-btn:hover {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.pairing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.pairing-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 20px;
+}
+
+.pairing-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.pairing-box p {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+
+.rec-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.rec-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.rec-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+
+.rec-note {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+}
+
+.habit-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.habit-item:hover {
+  background: var(--soft);
+}
+
+.habit-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.habit-item.checked strong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.habit-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 3px;
+}
+
+.tip-banner {
+  background: #f1eee7;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.tip-banner blockquote {
+  margin: 8px 0 10px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.secondary:hover {
+  background: #e4dfd6;
+}
+
+@media(max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 700px) {
+  main { margin-left: 0; padding: 25px 17px; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  .sidebar-footer { display: none; }
+  .pairing-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo" onclick="window.location.href='index.html'"><span class="logo-icon">♧</span>Litly AI</div>
+
+  <nav>
+    <button onclick="window.location.href='index.html'">▣ &nbsp; Today</button>
+    <button onclick="window.location.href='library.html'">Ⅲ &nbsp; Library</button>
+    <button onclick="window.location.href='journal.html'">▤ &nbsp; Journal</button>
+    <button onclick="window.location.href='chat.html'">◌ &nbsp; Chat with Litly</button>
+    <button onclick="window.location.href='focus.html'">◷ &nbsp; Focus room</button>
+    <button onclick="window.location.href='review.html'">▱ &nbsp; Review</button>
+    <button onclick="window.location.href='vocabulary.html'">✧ &nbsp; Vocabulary</button>
+    <button class="active" onclick="window.location.href='reading-room.html'">♧ &nbsp; Reading room</button>
+    <button onclick="window.location.href='workshop.html'">⌁ &nbsp; Workshop</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    READ SLOWLY.<br>
+    REMEMBER MORE.
+  </div>
+</aside>
+
+<main>
+  <div class="topline">
+    <span class="eyebrow">ATMOSPHERE & CRAFT</span>
+    <span class="tag">SLOW READING SANCTUARY</span>
+  </div>
+
+  <h1>Reading Room</h1>
+  <p class="subtitle">
+    Settle in with clean, page-safe refreshments, thoughtful book recommendations, and quiet habits that deepen your comprehension while you read.
+  </p>
+
+  <div class="layout">
+    <div>
+      <!-- DRINK & SNACK PAIRINGS -->
+      <div class="card">
+        <div class="topline">
+          <span class="eyebrow">Table Companions</span>
+          <button class="secondary" onclick="shufflePairing()">Shuffle pairing ↻</button>
+        </div>
+        <h2>Drink &amp; Snack Ideas</h2>
+        <p style="color: var(--muted); font-size: 14px; margin: 0;">
+          Choose your current reading mood for clean, crumb-free pairings that keep your pages and focus spotless.
+        </p>
+
+        <div class="mood-tabs">
+          <button class="mood-btn active" onclick="setMood('morning', this)">☀ Morning Clarity</button>
+          <button class="mood-btn" onclick="setMood('afternoon', this)">☁ Rainy Afternoon</button>
+          <button class="mood-btn" onclick="setMood('evening', this)">☾ Evening Wind-Down</button>
+        </div>
+
+        <div class="pairing-grid">
+          <div class="pairing-box">
+            <span class="pairing-label">In Your Cup</span>
+            <h3 id="drink-name">Jasmine Green Tea</h3>
+            <p id="drink-desc">Light, floral, and gently caffeinated—keeps your mind alert without jitteriness during dense essays.</p>
+          </div>
+
+          <div class="pairing-box">
+            <span class="pairing-label">On Your Plate</span>
+            <h3 id="snack-name">Sliced Honeycrisp Apple &amp; Almonds</h3>
+            <p id="snack-desc">Crisp, non-greasy finger food that won't leave smudges on paper or your screen.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK RECOMMENDATIONS -->
+      <div class="card">
+        <div class="topline">
+          <span class="eyebrow">Curated Suggestions</span>
+          <span class="tag" id="rec-source-tag">LITLY PICKS</span>
+        </div>
+        <h2>What to Read Next</h2>
+        <p style="color: var(--muted); font-size: 14px; margin: 0;">
+          Selected for depth, clarity, and reward when read at an unhurried pace.
+        </p>
+
+        <div class="rec-list" id="rec-list"></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- HABITS OF COMPREHENSION -->
+      <div class="card">
+        <div class="topline">
+          <span class="eyebrow">Active Craft</span>
+          <span class="tag" id="habit-progress">0 / 5 ACTIVE</span>
+        </div>
+        <h2>Habits of Comprehension</h2>
+        <p style="color: var(--muted); font-size: 14px; margin: 0;">
+          Check off the habits you are practicing in today's session.
+        </p>
+
+        <div class="habit-list" id="habit-list"></div>
+
+        <div class="tip-banner">
+          <div class="topline">
+            <span class="eyebrow">Reading Tip</span>
+            <button class="secondary" style="padding: 5px 10px; font-size: 11px;" onclick="nextTip()">Next tip →</button>
+          </div>
+          <blockquote id="tip-quote">
+            "When a paragraph feels dense, pause at the period and restate its single main claim in ten words or fewer."
+          </blockquote>
+          <div style="font-size: 12.5px; color: var(--muted);" id="tip-caption">
+            Technique: The Ten-Word Pause
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const pairings = {
+  morning: [
+    {
+      drink: "Jasmine Green Tea",
+      drinkDesc: "Light, floral, and gently caffeinated—keeps your mind alert without jitteriness during dense essays.",
+      snack: "Sliced Apple & Raw Almonds",
+      snackDesc: "Crisp, clean finger food with steady energy and zero grease or crumbs on your pages."
+    },
+    {
+      drink: "Pour-Over Coffee with a Splash of Oat Milk",
+      drinkDesc: "Warm and aromatic, best sipped slowly between chapters of classic fiction.",
+      snack: "Oatmeal Raisin Biscotti",
+      snackDesc: "Firm enough not to crumble easily, pairing naturally with warm coffee."
+    }
+  ],
+  afternoon: [
+    {
+      drink: "Earl Grey with Honey",
+      drinkDesc: "Bergamot citrus and a touch of sweetness suited for overcast skies and long narratives.",
+      snack: "Dark Chocolate Squares & Walnuts",
+      snackDesc: "Rich, bite-sized pieces that melt cleanly without messy residue."
+    },
+    {
+      drink: "Spiced Apple Cider (Warm)",
+      drinkDesc: "Comforting cinnamon aroma that turns an ordinary chair into a study nook.",
+      snack: "Sharp Cheddar Cubes & Seedless Grapes",
+      snackDesc: "Savory and refreshing, easy to pick up without looking away from the page."
+    }
+  ],
+  evening: [
+    {
+      drink: "Chamomile & Peppermint Infusion",
+      drinkDesc: "Caffeine-free and soothing, ideal for poetry or reflective philosophy before sleep.",
+      snack: "Dried Apricots & Pistachios",
+      snackDesc: "Naturally sweet and light on the stomach late in the evening."
+    },
+    {
+      drink: "Warm Cinnamon Rooibos",
+      drinkDesc: "Naturally sweet, earthy, and completely free of caffeine.",
+      snack: "Pretzel Thins & Pear Slices",
+      snackDesc: "Subtle crunch without heavy seasoning or crumbs."
+    }
+  ]
+};
+
+const defaultRecommendations = [
+  {
+    title: "The Old Man and the Sea",
+    author: "Ernest Hemingway",
+    category: "Classics · Novella",
+    difficulty: "Level 1",
+    note: "Spare, rhythmic sentences where every concrete detail carries quiet emotional weight."
+  },
+  {
+    title: "Letters from a Stoic",
+    author: "Seneca",
+    category: "Philosophy · Letters",
+    difficulty: "Level 2",
+    note: "Short, conversational letters on time, friendship, and focus—ideal for reading one letter per sitting."
+  },
+  {
+    title: "Walden (Where I Lived, and What I Lived For)",
+    author: "Henry David Thoreau",
+    category: "Essays · Nature",
+    difficulty: "Level 3",
+    note: "Rewards slow, deliberate reading; rich in metaphor and observations on attention."
+  }
+];
+
+const comprehensionHabits = [
+  {
+    id: "preview",
+    title: "Preview before diving in",
+    desc: "Read the title, chapter heading, and first paragraph slowly to orient your expectations."
+  },
+  {
+    id: "question",
+    title: "Ask 'Why did the author include this?'",
+    desc: "Notice how examples, metaphors, or counterarguments support the main idea."
+  },
+  {
+    id: "context-vocab",
+    title: "Infer unfamiliar words from context first",
+    desc: "Read to the end of the sentence and use prefixes or roots before checking a definition."
+  },
+  {
+    id: "margin-note",
+    title: "Summarize each section in one sentence",
+    desc: "Briefly articulate the takeaway in your own words before turning to the next section."
+  },
+  {
+    id: "reread",
+    title: "Re-read pivotal sentences without guilt",
+    desc: "Slowing down for a difficult passage is a sign of deep engagement, not slowness."
+  }
+];
+
+const readingTips = [
+  {
+    quote: "When a paragraph feels dense, pause at the period and restate its single main claim in ten words or fewer.",
+    caption: "Technique: The Ten-Word Pause"
+  },
+  {
+    quote: "Pay special attention to transition words like 'however,' 'yet,' and 'therefore'—they reveal the exact architecture of an argument.",
+    caption: "Technique: Signpost Tracking"
+  },
+  {
+    quote: "Keep your phone in another room for just fifteen minutes. Unbroken attention turns passive eye movement into lasting memory.",
+    caption: "Technique: Protected Quarter-Hour"
+  },
+  {
+    quote: "Notice how a story or essay ends compared to how it began—the shift between the two is usually the heart of the piece.",
+    caption: "Technique: Beginning-to-End Arc"
+  }
+];
+
+let currentMood = "morning";
+let pairingIndex = 0;
+let tipIndex = 0;
+
+function setMood(mood, btn) {
+  currentMood = mood;
+  pairingIndex = 0;
+  document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderPairing();
+}
+
+function shufflePairing() {
+  const options = pairings[currentMood];
+  pairingIndex = (pairingIndex + 1) % options.length;
+  renderPairing();
+}
+
+function renderPairing() {
+  const item = pairings[currentMood][pairingIndex];
+  document.getElementById("drink-name").textContent = item.drink;
+  document.getElementById("drink-desc").textContent = item.drinkDesc;
+  document.getElementById("snack-name").textContent = item.snack;
+  document.getElementById("snack-desc").textContent = item.snackDesc;
+}
+
+function renderRecommendations() {
+  let shelfBooks = [];
+  try {
+    shelfBooks = JSON.parse(localStorage.getItem("litly-bookshelf")) || [];
+  } catch {}
+
+  const listEl = document.getElementById("rec-list");
+  const sourceTag = document.getElementById("rec-source-tag");
+
+  const combined = [
+    ...shelfBooks.slice(0, 2).map(b => ({
+      title: b.title,
+      author: b.author,
+      category: b.category,
+      difficulty: b.difficulty.split("·")[0].trim(),
+      note: b.description
+    })),
+    ...defaultRecommendations
+  ].slice(0, 4);
+
+  sourceTag.textContent = shelfBooks.length > 0 ? "SHELF + LITLY PICKS" : "LITLY PICKS";
+
+  listEl.innerHTML = combined.map(book => `
+    <div class="rec-item">
+      <div>
+        <h3>${book.title}</h3>
+        <div class="rec-meta">${book.author} · ${book.category}</div>
+        <p class="rec-note">${book.note}</p>
+      </div>
+      <span class="tag">${book.difficulty}</span>
+    </div>
+  `).join("");
+}
+
+function getCheckedHabits() {
+  try {
+    return JSON.parse(localStorage.getItem("litly-reading-habits")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleHabit(id) {
+  let checked = getCheckedHabits();
+  if (checked.includes(id)) {
+    checked = checked.filter(item => item !== id);
+  } else {
+    checked.push(id);
+  }
+  localStorage.setItem("litly-reading-habits", JSON.stringify(checked));
+  renderHabits();
+}
+
+function renderHabits() {
+  const checked = getCheckedHabits();
+  const listEl = document.getElementById("habit-list");
+  document.getElementById("habit-progress").textContent =
+    checked.length + " / " + comprehensionHabits.length + " ACTIVE";
+
+  listEl.innerHTML = comprehensionHabits.map(h => {
+    const isChecked = checked.includes(h.id);
+    return `
+      <label class="habit-item ${isChecked ? 'checked' : ''}">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHabit('${h.id}')">
+        <div>
+          <strong>${h.title}</strong>
+          <div class="habit-desc">${h.desc}</div>
+        </div>
+      </label>
+    `;
+  }).join("");
+}
+
+function nextTip() {
+  tipIndex = (tipIndex + 1) % readingTips.length;
+  document.getElementById("tip-quote").textContent = `"${readingTips[tipIndex].quote}"`;
+  document.getElementById("tip-caption").textContent = readingTips[tipIndex].caption;
+}
+
+renderPairing();
+renderRecommendations();
+renderHabits();
+</script>
+
+</body>
+</html>
