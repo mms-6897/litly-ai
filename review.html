@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | Revision & Flashcards</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #81796f;
+  --line: #e1dbd2;
+  --accent: #8d4235;
+  --soft: #ede9e2;
+  --green: #526c59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { font: inherit; }
+
+.sidebar {
+  width: 279px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 36px 29px 25px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  z-index: 5;
+}
+
+.logo {
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 62px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+nav { display: grid; gap: 6px; }
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #a49b90;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+main {
+  margin-left: 279px;
+  padding: 35px 50px 65px;
+  max-width: 1100px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 9px 0 14px;
+  letter-spacing: -.8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 660px;
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: var(--card);
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 32px 34px;
+  margin-bottom: 24px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.progress {
+  height: 6px;
+  background: #ebe6df;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 30px;
+  transition: width .35s ease;
+}
+
+.flashcard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 44px 36px;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.flashcard:hover {
+  border-color: #c9c0b3;
+}
+
+.flashcard-source {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.flashcard-question {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  line-height: 1.45;
+  max-width: 620px;
+  margin: 0 0 18px;
+}
+
+.flashcard-answer {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 600px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.flashcard-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.rating-group {
+  display: flex;
+  gap: 10px;
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary:hover { opacity: .85; }
+
+.secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.btn-again {
+  background: #f5eee8;
+  color: var(--accent);
+  border: 1px solid #dfc8be;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-got-it {
+  background: #edf2eb;
+  color: var(--green);
+  border: 1px solid #c9d8c5;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deck-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+
+@media(max-width: 900px) {
+  main { margin-left: 0; padding: 25px 17px; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  .sidebar-footer { display: none; }
+  .flashcard { padding: 30px 20px; }
+  .flashcard-question { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo" onclick="window.location.href='index.html'"><span class="logo-icon">♧</span>Litly AI</div>
+
+  <nav>
+    <button onclick="window.location.href='index.html'">▣ &nbsp; Today</button>
+    <button onclick="window.location.href='library.html'">Ⅲ &nbsp; Library</button>
+    <button onclick="window.location.href='journal.html'">▤ &nbsp; Journal</button>
+    <button onclick="window.location.href='chat.html'">◌ &nbsp; Chat with Litly</button>
+    <button onclick="window.location.href='focus.html'">◷ &nbsp; Focus room</button>
+    <button class="active" onclick="window.location.href='review.html'">▱ &nbsp; Review</button>
+    <button onclick="window.location.href='vocabulary.html'">✧ &nbsp; Vocabulary</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    READ SLOWLY.<br>
+    REMEMBER MORE.
+  </div>
+</aside>
+
+<main>
+  <div class="topline">
+    <span class="eyebrow">SPACED REVISION</span>
+    <span class="tag" id="mastered-tag">0 MASTERED</span>
+  </div>
+
+  <h1>Reading Revision</h1>
+  <p class="subtitle">
+    Revisit key ideas and comprehension questions from the passages you have read. Test your memory before flipping each card.
+  </p>
+
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All cards</button>
+    <button class="filter-btn" onclick="setFilter('due', this)">Needs review</button>
+    <button class="filter-btn" onclick="setFilter('mastered', this)">Mastered</button>
+  </div>
+
+  <div class="card">
+    <div class="topline" style="margin-bottom: 12px;">
+      <span class="eyebrow" id="deck-status">Passage recall deck</span>
+      <span class="tag" id="card-counter">1 of 1</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="deck-progress"></div>
+    </div>
+
+    <div class="flashcard" onclick="flipCard()">
+      <div class="flashcard-source" id="card-source">THE ANTS AND THE GRASSHOPPER</div>
+      <div class="flashcard-question" id="card-question">Loading question...</div>
+      <p class="flashcard-hint" id="card-hint">Click card to reveal answer</p>
+      <div class="flashcard-answer" id="card-answer" style="display: none;"></div>
+    </div>
+
+    <div class="controls">
+      <button class="secondary" onclick="prevCard()">← Previous</button>
+
+      <div class="rating-group" id="rating-group" style="display: none;">
+        <button class="btn-again" onclick="rateCard(false)">Still hazy</button>
+        <button class="btn-got-it" onclick="rateCard(true)">Got it ✓</button>
+      </div>
+
+      <button class="primary" onclick="nextCard()">Next card →</button>
+    </div>
+
+    <div class="deck-summary">
+      <span id="deck-note">Showing questions from your reading collection.</span>
+      <button class="secondary" style="padding: 6px 12px; font-size: 12px;" onclick="resetMastery()">Reset progress</button>
+    </div>
+  </div>
+</main>
+
+<script>
+const allPassageCards = [
+  {
+    id: "ants-1",
+    passage: "The Ants and the Grasshopper",
+    question: "What central contrast drives Aesop's fable of the ants and the grasshopper?",
+    answer: "Preparation for future difficulty versus prioritizing immediate comfort and enjoyment."
+  },
+  {
+    id: "ants-2",
+    passage: "The Ants and the Grasshopper",
+    question: "Why do the ants keep working during the warm summer months?",
+    answer: "They understand that favorable conditions will not last forever and winter will make food scarce."
+  },
+  {
+    id: "wind-1",
+    passage: "Who Has Seen the Wind?",
+    question: "How does Christina Rossetti show that the wind is present even though it is invisible?",
+    answer: "Through its physical effects on nature—trembling leaves and trees bowing down their heads."
+  },
+  {
+    id: "attention-1",
+    passage: "The Value of Attention",
+    question: "How does the essay distinguish simply looking at something from true attention?",
+    answer: "Attention is the deliberate decision to stay with something long enough for its details and relationships to connect."
+  },
+  {
+    id: "attention-2",
+    passage: "The Value of Attention",
+    question: "Why might a sentence seem confusing during a hurried first reading?",
+    answer: "Because its meaning often depends on context and connections established earlier in the text."
+  },
+  {
+    id: "evidence-1",
+    passage: "The Nature of Evidence",
+    question: "Why does repeated correlation between two events not establish causation?",
+    answer: "Other hidden variables may be responsible, or the repeated pattern may be coincidental."
+  },
+  {
+    id: "evidence-2",
+    passage: "The Nature of Evidence",
+    question: "What makes a scientific explanation stronger over time?",
+    answer: "Remaining open to revision and withstanding careful examination, rather than merely sounding persuasive at first."
+  }
+];
+
+function getSavedProgress() {
+  try {
+    return JSON.parse(localStorage.getItem("litly-progress")) || { completed: [] };
+  } catch {
+    return { completed: [] };
+  }
+}
+
+function getMasteredIds() {
+  try {
+    return JSON.parse(localStorage.getItem("litly-review-mastered")) || [];
+  } catch {
+    return [];
+  }
+}
+
+let masteredIds = getMasteredIds();
+let activeFilter = "all";
+let currentIndex = 0;
+let isFlipped = false;
+
+function getAvailableCards() {
+  const progress = getSavedProgress();
+  const completedTitles = progress.completed || [];
+
+  // Prioritize cards from passages the user finished; fall back to full starter deck if none finished yet
+  const matched = allPassageCards.filter(c => completedTitles.includes(c.passage));
+  const baseDeck = matched.length > 0 ? matched : allPassageCards;
+
+  if (activeFilter === "due") {
+    return baseDeck.filter(c => !masteredIds.includes(c.id));
+  }
+  if (activeFilter === "mastered") {
+    return baseDeck.filter(c => masteredIds.includes(c.id));
+  }
+  return baseDeck;
+}
+
+function setFilter(filter, btn) {
+  activeFilter = filter;
+  currentIndex = 0;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCard();
+}
+
+function flipCard() {
+  const deck = getAvailableCards();
+  if (!deck.length) return;
+
+  isFlipped = !isFlipped;
+  const answerEl = document.getElementById("card-answer");
+  const hintEl = document.getElementById("card-hint");
+  const ratingEl = document.getElementById("rating-group");
+
+  if (isFlipped) {
+    answerEl.style.display = "block";
+    hintEl.style.display = "none";
+    ratingEl.style.display = "flex";
+  } else {
+    answerEl.style.display = "none";
+    hintEl.style.display = "block";
+    ratingEl.style.display = "none";
+  }
+}
+
+function rateCard(mastered) {
+  const deck = getAvailableCards();
+  if (!deck.length) return;
+
+  const cardId = deck[currentIndex].id;
+
+  if (mastered && !masteredIds.includes(cardId)) {
+    masteredIds.push(cardId);
+  } else if (!mastered) {
+    masteredIds = masteredIds.filter(id => id !== cardId);
+  }
+
+  localStorage.setItem("litly-review-mastered", JSON.stringify(masteredIds));
+  nextCard();
+}
+
+function nextCard() {
+  const deck = getAvailableCards();
+  if (!deck.length) {
+    renderCard();
+    return;
+  }
+  currentIndex = (currentIndex + 1) % deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  const deck = getAvailableCards();
+  if (!deck.length) return;
+  currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+  renderCard();
+}
+
+function resetMastery() {
+  masteredIds = [];
+  localStorage.removeItem("litly-review-mastered");
+  currentIndex = 0;
+  renderCard();
+}
+
+function renderCard() {
+  const progress = getSavedProgress();
+  const hasCompleted = (progress.completed || []).length > 0;
+  const deck = getAvailableCards();
+
+  document.getElementById("mastered-tag").textContent = masteredIds.length + " MASTERED";
+  document.getElementById("deck-note").textContent = hasCompleted
+    ? "Synced with passages you have completed."
+    : "Showing starter passages — complete readings in Today to unlock personalized cards.";
+
+  const sourceEl = document.getElementById("card-source");
+  const questionEl = document.getElementById("card-question");
+  const answerEl = document.getElementById("card-answer");
+  const hintEl = document.getElementById("card-hint");
+  const ratingEl = document.getElementById("rating-group");
+  const counterEl = document.getElementById("card-counter");
+  const progressBar = document.getElementById("deck-progress");
+
+  isFlipped = false;
+  answerEl.style.display = "none";
+  ratingEl.style.display = "none";
+
+  if (!deck.length) {
+    sourceEl.textContent = "ALL CAUGHT UP";
+    questionEl.textContent = "No cards in this filter right now.";
+    hintEl.style.display = "none";
+    counterEl.textContent = "0 of 0";
+    progressBar.style.width = "100%";
+    return;
+  }
+
+  if (currentIndex >= deck.length) currentIndex = 0;
+  const card = deck[currentIndex];
+  const isMastered = masteredIds.includes(card.id);
+
+  sourceEl.textContent = card.passage + (isMastered ? "  ·  ✓ MASTERED" : "");
+  questionEl.textContent = card.question;
+  answerEl.textContent = card.answer;
+  hintEl.style.display = "block";
+  counterEl.textContent = (currentIndex + 1) + " of " + deck.length;
+  progressBar.style.width = (((currentIndex + 1) / deck.length) * 100) + "%";
+}
+
+renderCard();
+</script>
+
+</body>
+</html>
