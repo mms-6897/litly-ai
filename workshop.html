@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly AI | Bookshelf Workshop</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #81796f;
+  --line: #e1dbd2;
+  --accent: #8d4235;
+  --soft: #ede9e2;
+  --green: #526c59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input, select, textarea { font: inherit; }
+
+.sidebar {
+  width: 279px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 36px 29px 25px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  z-index: 5;
+}
+
+.logo {
+  font: 25px 'Playfair Display', serif;
+  margin-bottom: 62px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+nav { display: grid; gap: 6px; }
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #a49b90;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+main {
+  margin-left: 279px;
+  padding: 35px 50px 65px;
+  max-width: 1450px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 9px 0 14px;
+  letter-spacing: -.8px;
+}
+
+h2 { font-size: 25px; margin: 6px 0 10px; }
+h3 { font-size: 19px; margin: 0 0 4px; }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 680px;
+  font-size: 16px;
+  margin-bottom: 34px;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: var(--card);
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 28px 30px;
+  margin-bottom: 23px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: .3px;
+}
+
+label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 13px;
+  color: var(--ink);
+  font-size: 14px;
+  transition: border-color .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.6;
+}
+
+.check-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--soft);
+  padding: 13px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.check-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary:hover { opacity: .85; }
+
+.secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.status-banner {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: none;
+}
+
+.status-banner.show { display: block; }
+.status-banner.ok { background: #edf2eb; color: #405a45; border: 1px solid #c9d8c5; }
+.status-banner.err { background: #f5eee8; color: #8d4235; border: 1px solid #dfc8be; }
+
+.shelf-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.book-entry {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 16px 18px;
+}
+
+.book-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.book-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 4px 0 10px;
+}
+
+.book-desc {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.book-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gutenberg-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.gutenberg-link:hover { text-decoration: underline; }
+
+.delete-btn {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-btn:hover { color: var(--accent); }
+
+@media(max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 700px) {
+  main { margin-left: 0; padding: 25px 17px; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  .sidebar-footer { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo" onclick="window.location.href='index.html'"><span class="logo-icon">♧</span>Litly AI</div>
+
+  <nav>
+    <button onclick="window.location.href='index.html'">▣ &nbsp; Today</button>
+    <button onclick="window.location.href='library.html'">Ⅲ &nbsp; Library</button>
+    <button onclick="window.location.href='journal.html'">▤ &nbsp; Journal</button>
+    <button onclick="window.location.href='chat.html'">◌ &nbsp; Chat with Litly</button>
+    <button onclick="window.location.href='focus.html'">◷ &nbsp; Focus room</button>
+    <button onclick="window.location.href='review.html'">▱ &nbsp; Review</button>
+    <button onclick="window.location.href='vocabulary.html'">✧ &nbsp; Vocabulary</button>
+    <button class="active" onclick="window.location.href='workshop.html'">⌁ &nbsp; Workshop</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    READ SLOWLY.<br>
+    REMEMBER MORE.
+  </div>
+</aside>
+
+<main>
+  <div class="topline">
+    <span class="eyebrow">CURATION & CATALOG</span>
+    <span class="tag" id="shelf-count">0 BOOKS ON SHELF</span>
+  </div>
+
+  <h1>Bookshelf Workshop</h1>
+  <p class="subtitle">
+    Feed the Litly bookshelves with thoughtful, public-domain works from Project Gutenberg. Every submission is screened to keep the collection welcoming and appropriate for all readers.
+  </p>
+
+  <div class="layout">
+    <!-- UPLOAD FORM -->
+    <div class="card">
+      <span class="eyebrow">New Shelf Entry</span>
+      <h2>Add a book to the shelves</h2>
+
+      <form id="book-form" class="form-grid" onsubmit="handleBookUpload(event)">
+        <div class="field full">
+          <label for="book-title">Book Title</label>
+          <input type="text" id="book-title" placeholder="e.g., Pride and Prejudice" required maxlength="120">
+        </div>
+
+        <div class="field">
+          <label for="book-author">Author</label>
+          <input type="text" id="book-author" placeholder="e.g., Jane Austen" required maxlength="90">
+        </div>
+
+        <div class="field">
+          <label for="book-year">Publication Year</label>
+          <input type="number" id="book-year" placeholder="e.g., 1813" min="-2000" max="2026" required>
+        </div>
+
+        <div class="field">
+          <label for="book-gutenberg">Project Gutenberg # <span>(eBook ID)</span></label>
+          <input type="number" id="book-gutenberg" placeholder="e.g., 1342" min="1" max="999999" required>
+        </div>
+
+        <div class="field">
+          <label for="book-category">Category</label>
+          <select id="book-category" required>
+            <option value="">Select category...</option>
+            <option value="Classics · Fiction">Classics · Fiction</option>
+            <option value="Poetry">Poetry</option>
+            <option value="Essays · Reflection">Essays · Reflection</option>
+            <option value="Philosophy · Ethics">Philosophy · Ethics</option>
+            <option value="Science · Nature">Science · Nature</option>
+            <option value="History · Biography">History · Biography</option>
+            <option value="Short Stories · Fables">Short Stories · Fables</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="book-difficulty">Reading Difficulty</label>
+          <select id="book-difficulty" required>
+            <option value="Level 1 · Approachable">Level 1 · Approachable (Clear prose, shorter chapters)</option>
+            <option value="Level 2 · Developing">Level 2 · Developing (Richer vocabulary, layered ideas)</option>
+            <option value="Level 3 · Challenging">Level 3 · Challenging (Complex syntax, dense philosophy or classic style)</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="book-description">Small Description <span>(Why is it worth reading slowly?)</span></label>
+          <textarea id="book-description" placeholder="Write 1–3 sentences describing the book's central theme or style..." required maxlength="360"></textarea>
+        </div>
+
+        <label class="check-row" for="book-appropriate">
+          <input type="checkbox" id="book-appropriate" required>
+          <span>I confirm this work is appropriate for student readers and free of explicit, hateful, or harmful content.</span>
+        </label>
+
+        <div class="field full" style="margin-top: 4px;">
+          <button type="submit" class="primary">Add to Bookshelves →</button>
+        </div>
+      </form>
+
+      <div id="upload-status" class="status-banner"></div>
+    </div>
+
+    <!-- LIVE SHELF PREVIEW -->
+    <div class="card">
+      <div class="topline">
+        <span class="eyebrow">Curated Shelf Feed</span>
+        <button class="secondary" onclick="restoreStarterShelf()">Restore defaults</button>
+      </div>
+      <h2>Recently Added Books</h2>
+      <p style="color: var(--muted); font-size: 13.5px; margin: 0 0 12px;">
+        Books added here are saved locally and ready for your Library and Reading Room.
+      </p>
+
+      <div class="shelf-list" id="shelf-list"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const starterBooks = [
+  {
+    id: "pg-1342",
+    title: "Pride and Prejudice",
+    author: "Jane Austen",
+    year: 1813,
+    gutenberg: 1342,
+    category: "Classics · Fiction",
+    difficulty: "Level 2 · Developing",
+    description: "A sharp, witty observation of manners, first impressions, and moral growth in Regency England."
+  },
+  {
+    id: "pg-19942",
+    title: "Aesop's Fables",
+    author: "Aesop",
+    year: -550,
+    gutenberg: 19942,
+    category: "Short Stories · Fables",
+    difficulty: "Level 1 · Approachable",
+    description: "Brief animal parables distilled into timeless lessons on foresight, humility, and human nature."
+  },
+  {
+    id: "pg-2680",
+    title: "Meditations",
+    author: "Marcus Aurelius",
+    year: 180,
+    gutenberg: 2680,
+    category: "Philosophy · Ethics",
+    difficulty: "Level 3 · Challenging",
+    description: "Private Stoic reflections on duty, self-command, and maintaining calm amidst uncertainty."
+  }
+];
+
+// Basic client-side appropriateness filter
+const blockedTerms = [
+  "erotica", "porn", "xxx", "nsfw", "explicit", "hentai",
+  "gore", "slaughter", "suicide", "self-harm", "slur", "hate speech"
+];
+
+function containsInappropriateText(text) {
+  const lower = text.toLowerCase();
+  return blockedTerms.some(term => {
+    const pattern = new RegExp("\\b" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+    return pattern.test(lower);
+  });
+}
+
+function getBookshelf() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("litly-bookshelf"));
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+  } catch {}
+  localStorage.setItem("litly-bookshelf", JSON.stringify(starterBooks));
+  return [...starterBooks];
+}
+
+function saveBookshelf(books) {
+  localStorage.setItem("litly-bookshelf", JSON.stringify(books));
+  renderShelf();
+}
+
+function showStatus(message, isSuccess) {
+  const banner = document.getElementById("upload-status");
+  banner.textContent = message;
+  banner.className = "status-banner show " + (isSuccess ? "ok" : "err");
+}
+
+function handleBookUpload(event) {
+  event.preventDefault();
+
+  const title = document.getElementById("book-title").value.trim();
+  const author = document.getElementById("book-author").value.trim();
+  const year = Number(document.getElementById("book-year").value);
+  const gutenberg = Number(document.getElementById("book-gutenberg").value);
+  const category = document.getElementById("book-category").value;
+  const difficulty = document.getElementById("book-difficulty").value;
+  const description = document.getElementById("book-description").value.trim();
+  const appropriateChecked = document.getElementById("book-appropriate").checked;
+
+  if (!appropriateChecked) {
+    showStatus("Please confirm the content appropriateness pledge before adding a book.", false);
+    return;
+  }
+
+  const combinedText = `${title} ${author} ${description}`;
+  if (containsInappropriateText(combinedText)) {
+    showStatus("Submission blocked: Please ensure the title and description remain appropriate for all readers.", false);
+    return;
+  }
+
+  if (description.length < 15) {
+    showStatus("Please write a slightly longer description (at least 15 characters) so readers know what to expect.", false);
+    return;
+  }
+
+  const books = getBookshelf();
+  const duplicate = books.some(b => Number(b.gutenberg) === gutenberg);
+  if (duplicate) {
+    showStatus(`Project Gutenberg #${gutenberg} is already on the bookshelf.`, false);
+    return;
+  }
+
+  const newBook = {
+    id: "pg-" + gutenberg + "-" + Date.now(),
+    title,
+    author,
+    year,
+    gutenberg,
+    category,
+    difficulty,
+    description
+  };
+
+  books.unshift(newBook);
+  saveBookshelf(books);
+
+  document.getElementById("book-form").reset();
+  showStatus(`"${title}" by ${author} (Gutenberg #${gutenberg}) has been added to the bookshelves.`, true);
+}
+
+function removeBook(id) {
+  const updated = getBookshelf().filter(b => b.id !== id);
+  localStorage.setItem("litly-bookshelf", JSON.stringify(updated));
+  renderShelf();
+}
+
+function restoreStarterShelf() {
+  localStorage.setItem("litly-bookshelf", JSON.stringify(starterBooks));
+  renderShelf();
+  showStatus("Starter bookshelf collection restored.", true);
+}
+
+function formatYear(y) {
+  return y < 0 ? Math.abs(y) + " BCE" : y;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderShelf() {
+  const books = getBookshelf();
+  const list = document.getElementById("shelf-list");
+  document.getElementById("shelf-count").textContent =
+    books.length + (books.length === 1 ? " BOOK ON SHELF" : " BOOKS ON SHELF");
+
+  if (!books.length) {
+    list.innerHTML = `<p style="color: var(--muted); font-size: 14px;">The shelf is currently empty. Use the form on the left to add a book.</p>`;
+    return;
+  }
+
+  list.innerHTML = books.map(book => `
+    <div class="book-entry">
+      <div class="book-head">
+        <div>
+          <h3>${escapeHtml(book.title)}</h3>
+          <div class="book-meta">${escapeHtml(book.author)} · ${formatYear(book.year)} · ${escapeHtml(book.category)}</div>
+        </div>
+        <span class="tag">${escapeHtml(book.difficulty.split("·")[0].trim())}</span>
+      </div>
+      <p class="book-desc">${escapeHtml(book.description)}</p>
+      <div class="book-foot">
+        <a class="gutenberg-link" href="https://www.gutenberg.org/ebooks/${encodeURIComponent(book.gutenberg)}" target="_blank" rel="noopener">
+          Gutenberg #${escapeHtml(book.gutenberg)} ↗
+        </a>
+        <button class="delete-btn" onclick="removeBook('${escapeHtml(book.id)}')">Remove</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+renderShelf();
+</script>
+
+</body>
+</html>
