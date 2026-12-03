@@ -1,0 +1,2036 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Study | Litly</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f6f1;
+  --card: #fdfcf9;
+  --ink: #29251f;
+  --muted: #817a70;
+  --line: #e8e2d8;
+  --red: #8d4235;
+  --red-light: #f3e8e3;
+  --green: #526c59;
+  --green-light: #e9eee8;
+  --gold: #aa8750;
+  --gold-light: #f4efe4;
+  --shadow: 0 8px 28px rgba(55,43,30,.045);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 238px;
+  background: #f2efe8;
+  border-right: 1px solid var(--line);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+}
+
+.logo span { color: var(--red); }
+
+.tagline {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.nav-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.7px;
+  color: #a19a8e;
+  margin: 23px 0 10px 10px;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: #6f685e;
+  padding: 11px 12px;
+  border-radius: 8px;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 4px;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: #e8e2d8;
+  color: var(--ink);
+}
+
+.nav-btn.active {
+  font-weight: 700;
+  box-shadow: inset 2px 0 var(--red);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* MAIN LAYOUT */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px 5%;
+  max-width: 1500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.course-select {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--ink);
+  min-width: 220px;
+  outline: none;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.eyebrow {
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(34px, 4vw, 49px);
+  margin: 0 0 12px;
+  letter-spacing: -1.2px;
+}
+
+h2 {
+  font-size: 27px;
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 680px;
+  font-size: 14px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin: 34px 0 16px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: var(--shadow);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.stat {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  margin: 8px 0 2px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.icon-label {
+  color: var(--red);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 15px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  transition: .2s;
+}
+
+.btn:hover { background: #f0ece5; }
+
+.btn.primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+.btn.primary:hover { background: #74362c; }
+
+.btn.green {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.btn.small {
+  padding: 7px 11px;
+  font-size: 11px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.text-btn {
+  border: none;
+  background: none;
+  color: var(--red);
+  font-size: 12px;
+  padding: 5px 0;
+}
+
+/* PROGRESS */
+
+.progress-track {
+  height: 7px;
+  border-radius: 20px;
+  background: #eee9e0;
+  overflow: hidden;
+  margin: 13px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 20px;
+  width: 0%;
+  transition: .3s;
+}
+
+.pill {
+  display: inline-block;
+  background: var(--red-light);
+  color: var(--red);
+  border-radius: 30px;
+  padding: 5px 9px;
+  font-size: 10px;
+  margin: 3px 3px 3px 0;
+}
+
+.pill.green {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.pill.gold {
+  background: var(--gold-light);
+  color: #8b6c39;
+}
+
+/* STUDY CONTENT */
+
+.content-block {
+  border-left: 2px solid var(--red);
+  padding: 4px 0 4px 17px;
+  margin: 19px 0;
+}
+
+.content-block p {
+  margin: 6px 0;
+  line-height: 1.75;
+}
+
+.definition {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.example {
+  background: #f4f0e8;
+  padding: 14px 17px;
+  border-radius: 8px;
+  margin: 12px 0;
+  color: #554d42;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.example strong { color: var(--red); }
+
+.term-card {
+  cursor: pointer;
+  transition: .2s;
+}
+
+.term-card:hover {
+  border-color: #c9b7a7;
+  transform: translateY(-2px);
+}
+
+.term-card .term {
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.term-card .category {
+  color: var(--red);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* INPUTS */
+
+.field {
+  margin: 14px 0;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+
+.field input, .field textarea, .field select,
+.search-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fffefa;
+  padding: 11px 12px;
+  border-radius: 7px;
+  color: var(--ink);
+  outline: none;
+  font-size: 13px;
+}
+
+.field input:focus, .field textarea:focus,
+.field select:focus, .search-input:focus {
+  border-color: #b78b7e;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.field textarea.large { min-height: 180px; }
+
+.two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+/* FLASHCARDS */
+
+.flashcard {
+  min-height: 265px;
+  background: #f1ece3;
+  border: 1px solid #e2d9cc;
+  border-radius: 14px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  margin: 20px 0;
+}
+
+.flashcard .front-word {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.flashcard .back-text {
+  max-width: 600px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.flashcard .hint {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* QUIZ */
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px 15px;
+  margin: 9px 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.option:hover { border-color: #b78b7e; }
+.option.correct { background: var(--green-light); border-color: var(--green); }
+.option.incorrect { background: var(--red-light); border-color: var(--red); }
+
+.feedback {
+  padding: 13px;
+  border-radius: 8px;
+  background: var(--gold-light);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 13px;
+}
+
+/* ESSAY WORKSPACE */
+
+.prompt-box {
+  background: #f2eee6;
+  border-radius: 10px;
+  padding: 20px;
+  line-height: 1.8;
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+}
+
+.checklist {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5e574d;
+}
+
+.checklist input { margin-top: 3px; accent-color: var(--green); }
+
+/* EMPTY STATE + FOOTER */
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 23px 0;
+}
+
+.hidden { display: none !important; }
+
+footer {
+  margin-top: 55px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+  .sidebar {
+    width: 190px;
+    padding: 23px 13px;
+  }
+  .main { padding: 25px 22px; }
+  .grid.three { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 650px) {
+  .app { display: block; }
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-size: 24px; }
+  .tagline { margin-bottom: 12px; }
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+  .nav-label, .sidebar-bottom { display: none; }
+  .nav-btn {
+    width: auto;
+    white-space: nowrap;
+    padding: 9px 12px;
+  }
+  .main { padding: 22px 16px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .grid, .grid.three, .two-fields { grid-template-columns: 1fr; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .course-select { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">litly<span>.</span></div>
+  <div class="tagline">Read slowly. Remember more.</div>
+
+  <nav>
+    <div class="nav-label">Your workspace</div>
+    <button class="nav-btn" onclick="goTo('dashboard')">⌂ &nbsp; Study overview</button>
+    <button class="nav-btn active" onclick="goTo('concepts')">▤ &nbsp; Concepts & devices</button>
+    <button class="nav-btn" onclick="goTo('vocabulary')">Aa &nbsp; Vocabulary</button>
+    <button class="nav-btn" onclick="goTo('examples')">✎ &nbsp; Example bank</button>
+    <button class="nav-btn" onclick="goTo('flashcards')">▣ &nbsp; Flashcards</button>
+    <button class="nav-btn" onclick="goTo('practice')">◉ &nbsp; Practice</button>
+
+    <div class="nav-label">Writing studio</div>
+    <button class="nav-btn" onclick="goTo('essay')">¶ &nbsp; Essay workshop</button>
+    <button class="nav-btn" onclick="goTo('notes')">▧ &nbsp; My study notes</button>
+
+    <div class="nav-label">Litly</div>
+    <button class="nav-btn" onclick="window.location.href='index.html'">← &nbsp; Today</button>
+    <button class="nav-btn" onclick="window.location.href='library.html'">▤ &nbsp; Library</button>
+    <button class="nav-btn" onclick="window.location.href='journal.html'">✎ &nbsp; Journal</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    Your AP English study room.<br>
+    Built for understanding, not just memorizing.
+  </div>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+  <div class="breadcrumb">Litly / Academic study / AP English</div>
+  <select class="course-select" id="courseSelect" onchange="changeCourse()">
+    <option value="lang">AP English Language & Composition</option>
+    <option value="lit">AP English Literature & Composition</option>
+  </select>
+</div>
+
+<!-- DASHBOARD -->
+
+<section class="page" id="dashboard">
+  <div class="eyebrow">Your study room</div>
+  <h1 id="dashTitle">A more thoughtful way to study.</h1>
+  <p class="subtitle" id="dashSubtitle">
+    Build your understanding of rhetoric, strengthen your vocabulary, and develop a bank of ideas you can actually use in your writing.
+  </p>
+
+  <div class="grid three" style="margin-top:27px">
+    <div class="card">
+      <div class="stat-label">Vocabulary saved</div>
+      <div class="stat" id="statWords">0</div>
+      <p>Words in your personal collection.</p>
+    </div>
+    <div class="card">
+      <div class="stat-label">Study concepts</div>
+      <div class="stat" id="statConcepts">0</div>
+      <p>Concepts marked as understood.</p>
+    </div>
+    <div class="card">
+      <div class="stat-label">Examples collected</div>
+      <div class="stat" id="statExamples">0</div>
+      <p>Ideas and references for your essays.</p>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Continue learning</h2>
+    <p>Your next steps</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon-label">01 / Concepts</div>
+      <h3 id="continueConcept">Explore rhetorical choices</h3>
+      <p>Understand the techniques, why writers use them, and how to explain their effects.</p>
+      <button class="btn primary" onclick="goTo('concepts')">Study concepts →</button>
+    </div>
+    <div class="card">
+      <div class="icon-label">02 / Vocabulary</div>
+      <h3>Build a stronger word bank</h3>
+      <p>Collect precise words, practice their meanings, and learn to use them in context.</p>
+      <button class="btn" onclick="goTo('vocabulary')">Open vocabulary →</button>
+    </div>
+    <div class="card">
+      <div class="icon-label">03 / Evidence</div>
+      <h3>Collect ideas worth remembering</h3>
+      <p>Save historical events, literary works, people, and examples you can draw on in essays.</p>
+      <button class="btn" onclick="goTo('examples')">Open example bank →</button>
+    </div>
+    <div class="card">
+      <div class="icon-label">04 / Writing</div>
+      <h3>Turn knowledge into writing</h3>
+      <p>Organize claims, evidence, commentary, and analysis before writing your response.</p>
+      <button class="btn" onclick="goTo('essay')">Open essay workshop →</button>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Your study progress</h2>
+    <p>Saved on this browser</p>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:12px">
+      <strong style="font-size:13px">Concept mastery</strong>
+      <span id="progressText" class="note">0% completed</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div>
+    <p class="note">Mark a concept as understood when you can explain it in your own words and recognize it in a passage.</p>
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+
+<section class="page active" id="concepts">
+  <div class="eyebrow">Study guide / Concepts</div>
+  <h1 id="conceptTitle">The language of persuasion.</h1>
+  <p class="subtitle" id="conceptSubtitle">
+    Learn the choices writers make, the effects they create, and how to explain those effects with precision.
+  </p>
+
+  <div class="section-heading">
+    <h2 id="conceptGroupTitle">Rhetorical concepts</h2>
+    <p>Click a concept to study it</p>
+  </div>
+
+  <div class="grid" id="conceptGrid"></div>
+</section>
+
+<!-- VOCABULARY -->
+
+<section class="page" id="vocabulary">
+  <div class="eyebrow">Your personal word bank</div>
+  <h1>Words worth keeping.</h1>
+  <p class="subtitle">Build a vocabulary that helps you read more closely, write more precisely, and express complex ideas with confidence.</p>
+
+  <div class="grid three" style="margin-top:25px">
+    <div class="card"><div class="stat-label">Total words</div><div class="stat" id="wordCount">0</div></div>
+    <div class="card"><div class="stat-label">Practiced</div><div class="stat" id="wordPracticed">0</div></div>
+    <div class="card"><div class="stat-label">Your additions</div><div class="stat" id="wordCustom">0</div></div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Add a word</h2>
+    <p>Make the word yours</p>
+  </div>
+
+  <div class="card">
+    <div class="two-fields">
+      <div class="field"><label>Word or phrase</label><input id="newWord" placeholder="e.g. ambivalent"></div>
+      <div class="field"><label>Part of speech</label>
+        <select id="newPart">
+          <option>Noun</option><option>Verb</option><option>Adjective</option><option>Adverb</option><option>Phrase</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Definition</label><textarea id="newDefinition" placeholder="What does it mean? Explain it in your own words."></textarea></div>
+    <div class="two-fields">
+      <div class="field"><label>Example sentence</label><textarea id="newSentence" placeholder="Use it in a sentence."></textarea></div>
+      <div class="field"><label>Synonyms / related words</label><textarea id="newSynonyms" placeholder="Words with similar meanings"></textarea></div>
+    </div>
+    <button class="btn primary" onclick="addWord()">+ Save to vocabulary</button>
+  </div>
+
+  <div class="section-heading">
+    <h2>Your collection</h2>
+    <p>Search and review your words</p>
+  </div>
+  <input class="search-input" id="wordSearch" placeholder="Search words or definitions..." oninput="renderWords()">
+  <div id="wordList" class="grid" style="margin-top:15px"></div>
+</section>
+
+<!-- EXAMPLE BANK -->
+
+<section class="page" id="examples">
+  <div class="eyebrow">Your intellectual toolkit</div>
+  <h1>Ideas make arguments stronger.</h1>
+  <p class="subtitle">Build a personal collection of historical examples, literary works, cultural references, scientific ideas, and observations. The goal is to understand examples well enough to use them thoughtfully.</p>
+
+  <div class="section-heading">
+    <h2>Add to your example bank</h2>
+    <p>Save an idea for later</p>
+  </div>
+
+  <div class="card">
+    <div class="field"><label>Title / example</label><input id="exTitle" placeholder="e.g. The printing press and the spread of knowledge"></div>
+    <div class="two-fields">
+      <div class="field"><label>Category</label>
+        <select id="exCategory">
+          <option>History</option><option>Literature</option><option>Science</option><option>Psychology</option><option>Politics</option><option>Culture</option><option>Philosophy</option><option>Personal observation</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Potential essay themes</label><input id="exThemes" placeholder="education, innovation, power..."></div>
+    </div>
+    <div class="field"><label>What happened / what is it?</label><textarea id="exDescription" placeholder="Explain the example accurately."></textarea></div>
+    <div class="field"><label>Why might it matter?</label><textarea id="exConnection" placeholder="What larger idea, argument, or theme could this help explain?"></textarea></div>
+    <button class="btn primary" onclick="addExample()">+ Save example</button>
+  </div>
+
+  <div class="section-heading">
+    <h2>Collected examples</h2>
+    <p id="exampleTotal">0 saved</p>
+  </div>
+  <input class="search-input" id="exampleSearch" placeholder="Search your examples..." oninput="renderExamples()">
+  <div id="exampleList" class="grid" style="margin-top:15px"></div>
+</section>
+
+<!-- FLASHCARDS -->
+
+<section class="page" id="flashcards">
+  <div class="eyebrow">Active recall</div>
+  <h1>Remember by retrieving.</h1>
+  <p class="subtitle">Try to explain each concept before revealing the answer. Recognizing a definition is not the same as being able to recall and apply it.</p>
+
+  <div class="section-heading">
+    <h2 id="flashTitle">Study cards</h2>
+    <p id="flashCount">Card 1</p>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <span class="pill" id="flashCategory">Concept</span>
+      <span class="note">Click the card to reveal the answer</span>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="hint" id="flashHint">What does this mean?</div>
+      <div class="front-word" id="flashFront">Rhetorical situation</div>
+      <div class="back-text hidden" id="flashBack"></div>
+    </div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" onclick="previousCard()">← Previous</button>
+      <button class="btn" onclick="flipCard()">Reveal / hide</button>
+      <button class="btn primary" onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>How well did you remember?</h3>
+    <p>After revealing the answer, assess your recall honestly.</p>
+    <div class="btn-row">
+      <button class="btn" onclick="rateCard('again')">Need to revisit</button>
+      <button class="btn" onclick="rateCard('hard')">Partially remembered</button>
+      <button class="btn green" onclick="rateCard('good')">I understand it</button>
+    </div>
+    <p class="note" id="ratingMessage">Your ratings help you track which concepts need more practice.</p>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+
+<section class="page" id="practice">
+  <div class="eyebrow">Check your understanding</div>
+  <h1>Practice with purpose.</h1>
+  <p class="subtitle">Short original questions designed to help you identify techniques, interpret meaning, and think about the choices a writer makes.</p>
+
+  <div class="card" style="margin-top:25px">
+    <div class="icon-label">Question <span id="questionNumber">1</span></div>
+    <h3 id="questionPrompt">Loading question...</h3>
+    <div id="questionOptions"></div>
+    <div id="questionFeedback" class="hidden"></div>
+    <div class="btn-row">
+      <button class="btn primary" id="nextQuestion" onclick="nextQuestion()" disabled>Next question →</button>
+      <button class="btn" onclick="restartQuiz()">Restart practice</button>
+    </div>
+    <p class="note" id="quizScore">Score: 0 correct</p>
+  </div>
+</section>
+
+<!-- ESSAY WORKSHOP -->
+
+<section class="page" id="essay">
+  <div class="eyebrow">Writing studio</div>
+  <h1>Build the argument before the essay.</h1>
+  <p class="subtitle">Use this workspace to turn a prompt into a defensible claim, organize evidence, and develop commentary that explains why your reasoning matters.</p>
+
+  <div class="section-heading">
+    <h2>Choose your writing focus</h2>
+  </div>
+
+  <div class="card">
+    <div class="field"><label>Essay type</label>
+      <select id="essayType" onchange="updateEssayGuide()">
+        <option value="analysis">Rhetorical analysis / close reading</option>
+        <option value="argument">Argument essay</option>
+        <option value="synthesis">Synthesis essay</option>
+        <option value="literary">Literary analysis</option>
+      </select>
+    </div>
+    <div class="example" id="essayGuide">
+      Focus on how a writer's choices shape meaning and influence an audience. Do not merely identify devices; explain their purpose and effect.
+    </div>
+    <div class="field"><label>Prompt / question</label><textarea id="essayPrompt" placeholder="Paste or write the prompt you are responding to..."></textarea></div>
+    <div class="field"><label>Working thesis</label><textarea id="essayThesis" placeholder="What is your central interpretation or argument?"></textarea></div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Plan your reasoning</h2>
+    <p>Build the logic of your essay</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon-label">Paragraph 01</div>
+      <h3>First line of reasoning</h3>
+      <div class="field"><label>Main claim</label><textarea id="essayClaim1" placeholder="What is your first supporting point?"></textarea></div>
+      <div class="field"><label>Evidence / example</label><textarea id="essayEvidence1" placeholder="What supports this point?"></textarea></div>
+      <div class="field"><label>Commentary</label><textarea id="essayComment1" placeholder="How does this evidence support your claim? Why does it matter?"></textarea></div>
+    </div>
+    <div class="card">
+      <div class="icon-label">Paragraph 02</div>
+      <h3>Second line of reasoning</h3>
+      <div class="field"><label>Main claim</label><textarea id="essayClaim2" placeholder="What is your second supporting point?"></textarea></div>
+      <div class="field"><label>Evidence / example</label><textarea id="essayEvidence2" placeholder="What supports this point?"></textarea></div>
+      <div class="field"><label>Commentary</label><textarea id="essayComment2" placeholder="Explain the connection and significance."></textarea></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="icon-label">Revision checklist</div>
+    <h3>Before you write or submit</h3>
+    <label class="checklist"><input type="checkbox"> My thesis answers the actual prompt and makes a defensible point.</label>
+    <label class="checklist"><input type="checkbox"> Each paragraph advances a distinct part of my reasoning.</label>
+    <label class="checklist"><input type="checkbox"> My evidence is specific and relevant.</label>
+    <label class="checklist"><input type="checkbox"> My commentary explains the significance of my evidence.</label>
+    <label class="checklist"><input type="checkbox"> I explain how choices create meaning rather than simply naming devices.</label>
+    <label class="checklist"><input type="checkbox"> My conclusion develops the argument instead of merely repeating it.</label>
+    <div class="btn-row">
+      <button class="btn primary" onclick="saveEssay()">Save essay plan</button>
+      <button class="btn" onclick="clearEssay()">Clear workspace</button>
+    </div>
+    <p class="note" id="essayMessage">Your latest plan is saved in this browser when you select Save.</p>
+  </div>
+</section>
+
+<!-- NOTES -->
+
+<section class="page" id="notes">
+  <div class="eyebrow">Your notebook</div>
+  <h1>Think it through.</h1>
+  <p class="subtitle">Keep your own study notes, questions, explanations, and connections. The best notes are not copied definitions; they are explanations you can reconstruct later.</p>
+
+  <div class="card" style="margin-top:25px">
+    <div class="field"><label>Note title</label><input id="noteTitle" placeholder="e.g. How to write stronger commentary"></div>
+    <div class="field"><label>Study notes</label><textarea class="large" id="noteBody" placeholder="Write your explanation, questions, examples, or reminders..."></textarea></div>
+    <button class="btn primary" onclick="addNote()">Save note</button>
+  </div>
+
+  <div class="section-heading">
+    <h2>Saved notes</h2>
+  </div>
+  <div id="noteList" class="grid"></div>
+</section>
+
+<footer>
+  Litly AP Study · A personal study workspace<br>
+  Progress and personal entries are stored locally in your browser. They are not synced across devices.<br>
+  Study materials are original learning aids, not official College Board materials.
+</footer>
+
+</main>
+</div>
+
+<script>
+/* -------------------------------------------------------
+   STORAGE + COURSE SETTINGS
+------------------------------------------------------- */
+
+const STORAGE_KEY = "litly-ap-study-v1";
+
+let data = {
+  course: "lang",
+  words: [],
+  examples: [],
+  notes: [],
+  mastered: [],
+  ratings: {},
+  essay: {}
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if (saved) data = { ...data, ...saved };
+} catch (e) {
+  console.warn("Could not load saved AP study data.");
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function currentCourse() {
+  return data.course === "lit" ? "lit" : "lang";
+}
+
+/* -------------------------------------------------------
+   COURSE CONTENT
+------------------------------------------------------- */
+
+const content = {
+lang: {
+  title: "The language of persuasion.",
+  subtitle: "Study how writers construct arguments, make rhetorical choices, and shape the way audiences understand an idea.",
+  group: "Rhetorical concepts",
+  concepts: [
+    {
+      term: "Rhetorical situation",
+      category: "Foundations",
+      definition: "The context surrounding a piece of communication. It includes the speaker or writer, audience, purpose, message, context, and exigence.",
+      why: "A rhetorical choice only makes sense when you understand the situation in which it occurs.",
+      example: "A scientist writing an editorial for the general public may explain technical ideas differently than when writing for fellow researchers.",
+      apply: "Ask: Who is communicating? To whom? For what purpose? In response to what situation?"
+    },
+    {
+      term: "Exigence",
+      category: "Foundations",
+      definition: "The issue, event, or problem that prompts a writer to communicate.",
+      why: "Identifying exigence helps explain why a text exists and what the writer hopes to address.",
+      example: "A public letter responding to a new education policy may be prompted by concerns about its effects on students.",
+      apply: "Distinguish the immediate reason for writing from the broader topic."
+    },
+    {
+      term: "Audience",
+      category: "Foundations",
+      definition: "The people a writer addresses or hopes to influence.",
+      why: "Writers adapt their language, assumptions, examples, and tone to their intended audience.",
+      example: "An argument about public transportation may emphasize affordability for commuters and environmental benefits for policymakers.",
+      apply: "Explain how a writer's choices are suited to the audience's knowledge, values, or concerns."
+    },
+    {
+      term: "Purpose",
+      category: "Foundations",
+      definition: "The intended result of a text: to persuade, inform, criticize, entertain, reflect, or inspire.",
+      why: "Purpose helps connect individual rhetorical choices to the larger goal of the communication.",
+      example: "A speaker may use a personal anecdote not simply to tell a story, but to make an abstract issue feel immediate.",
+      apply: "Use verbs that identify the writer's goal: challenge, qualify, defend, expose, encourage, or reconsider."
+    },
+    {
+      term: "Ethos",
+      category: "Appeals",
+      definition: "An appeal based on credibility, character, or the audience's trust in the speaker.",
+      why: "A writer may establish expertise, demonstrate fairness, or acknowledge complexity to become more credible.",
+      example: "An experienced physician discussing public health may refer to professional experience while acknowledging the limits of available evidence.",
+      apply: "Explain what makes the speaker appear trustworthy and why that matters to this audience."
+    },
+    {
+      term: "Pathos",
+      category: "Appeals",
+      definition: "An appeal to an audience's emotions, values, or deeply held concerns.",
+      why: "Emotional appeals can make an issue feel personally significant and influence how an audience responds.",
+      example: "A speech about library funding might describe a child's discovery of reading to connect public resources with individual opportunity.",
+      apply: "Name the emotion or value being engaged and explain how it supports the purpose."
+    },
+    {
+      term: "Logos",
+      category: "Appeals",
+      definition: "An appeal to reasoning through evidence, examples, facts, comparisons, or logical relationships.",
+      why: "Reasoning gives an audience grounds to evaluate a claim rather than relying only on assertion.",
+      example: "A writer comparing graduation rates before and after a policy change uses data to support an argument about educational outcomes.",
+      apply: "Explain how the evidence supports the claim. Do not assume that including a statistic automatically makes an argument logical."
+    },
+    {
+      term: "Diction",
+      category: "Style",
+      definition: "A writer's deliberate word choice.",
+      why: "Words carry connotations and can shape tone, emphasis, and the audience's understanding.",
+      example: "Calling a policy 'ambitious' can suggest possibility, while calling it 'reckless' suggests danger.",
+      apply: "Identify a meaningful pattern in word choice and explain its effect in context."
+    },
+    {
+      term: "Syntax",
+      category: "Style",
+      definition: "The arrangement and structure of words, phrases, and clauses in sentences.",
+      why: "Sentence structure can control emphasis, pacing, complexity, and relationships between ideas.",
+      example: "A series of short sentences can create a decisive rhythm after a paragraph of complex qualifications.",
+      apply: "Discuss what the sentence structure emphasizes, delays, connects, or separates."
+    },
+    {
+      term: "Juxtaposition",
+      category: "Style",
+      definition: "Placing contrasting ideas, images, or details near one another to highlight their differences or relationship.",
+      why: "Contrast can reveal contradictions, tensions, or unexpected connections.",
+      example: "A writer places a description of great technological progress beside a description of unequal access to that technology.",
+      apply: "Explain what the contrast reveals that either idea might not communicate alone."
+    },
+    {
+      term: "Anaphora",
+      category: "Structure",
+      definition: "The repetition of a word or phrase at the beginning of successive clauses or sentences.",
+      why: "Repetition can create rhythm, reinforce a central idea, and build emphasis.",
+      example: "A speaker might repeat 'We deserve...' at the beginning of several sentences to build a collective argument.",
+      apply: "Explain how the repeated phrase develops or intensifies the speaker's message."
+    },
+    {
+      term: "Parallelism",
+      category: "Structure",
+      definition: "Using similar grammatical structures to express related ideas.",
+      why: "Parallel structure can make relationships between ideas clearer and give a sentence rhythm.",
+      example: "A speaker might write, 'We must question the policy, examine its consequences, and reconsider its assumptions.'",
+      apply: "Identify the relationship the repeated structure creates among the ideas."
+    },
+    {
+      term: "Concession",
+      category: "Argument",
+      definition: "Acknowledging a reasonable point made by an opposing position or a limitation in one's own argument.",
+      why: "A thoughtful concession can demonstrate fairness and make an argument more nuanced.",
+      example: "A writer arguing for school uniforms might acknowledge that uniforms do not eliminate every source of social pressure.",
+      apply: "Explain how acknowledging a limitation strengthens or qualifies the larger claim."
+    },
+    {
+      term: "Rebuttal",
+      category: "Argument",
+      definition: "A response that challenges, qualifies, or answers an opposing argument.",
+      why: "A rebuttal shows how an argument responds to competing reasoning.",
+      example: "After acknowledging that a policy may be expensive, a writer could argue that its long-term benefits justify the initial investment.",
+      apply: "Address the actual reasoning of the opposing position, not a simplified version of it."
+    },
+    {
+      term: "Qualification",
+      category: "Argument",
+      definition: "Limiting or refining a claim to reflect complexity, exceptions, or conditions.",
+      why: "Qualified arguments are often more defensible because they avoid claiming more than the evidence supports.",
+      example: "Instead of claiming that technology always improves education, a writer might argue that it can improve access when paired with thoughtful instruction.",
+      apply: "Ask: Under what conditions is this claim true? Where might it not apply?"
+    },
+    {
+      term: "Analogy",
+      category: "Reasoning",
+      definition: "A comparison between two situations to clarify an idea or support reasoning.",
+      why: "Analogies help audiences understand unfamiliar or abstract concepts through more familiar ones.",
+      example: "A writer might compare maintaining a democracy to maintaining a garden: both require continuous attention rather than one-time effort.",
+      apply: "Explain which similarities matter and where the comparison has limits."
+    },
+    {
+      term: "Anecdote",
+      category: "Evidence",
+      definition: "A brief narrative about an event or experience used to illustrate a point.",
+      why: "An anecdote can make an abstract issue concrete and memorable.",
+      example: "A writer discussing public libraries might describe a student who relies on the library for internet access.",
+      apply: "Explain how the individual story illustrates a broader issue without treating one experience as universal proof."
+    },
+    {
+      term: "Allusion",
+      category: "Style",
+      definition: "An indirect reference to a recognizable person, event, text, or cultural idea.",
+      why: "An allusion can bring additional associations or shared knowledge into a text.",
+      example: "Calling a difficult journey an 'Icarian ambition' invokes the myth of Icarus and suggests the danger of excessive ambition.",
+      apply: "Identify the reference and explain which associations are relevant to the writer's purpose."
+    }
+  ],
+  vocab: [
+    ["Ambivalent","Adjective","Having mixed or conflicting feelings about something.","She felt ambivalent about abandoning a familiar routine."],
+    ["Pragmatic","Adjective","Focused on practical consequences and workable solutions.","The committee adopted a pragmatic approach to the problem."],
+    ["Ubiquitous","Adjective","Present or found almost everywhere.","Digital communication has become ubiquitous in modern life."],
+    ["Nuance","Noun","A subtle distinction, shade of meaning, or degree of difference.","The essay explores the nuance between privacy and secrecy."],
+    ["Delineate","Verb","To describe, define, or establish the boundaries of something.","The author delineates the responsibilities of each institution."],
+    ["Equivocal","Adjective","Open to more than one interpretation; ambiguous.","The statement remained equivocal despite repeated clarification."],
+    ["Dichotomy","Noun","A division between two contrasting or seemingly opposite things.","The writer challenges the dichotomy between reason and emotion."],
+    ["Mitigate","Verb","To make something less severe, harmful, or serious.","The proposal aims to mitigate the effects of unequal access."],
+    ["Pervasive","Adjective","Spreading widely throughout an area, group, or situation.","The novel examines the pervasive influence of social expectations."],
+    ["Contentious","Adjective","Likely to cause disagreement or argument.","The issue remains contentious among policymakers."],
+    ["Candid","Adjective","Honest, direct, and straightforward.","Her candid reflection reveals uncertainty."],
+    ["Eloquent","Adjective","Fluent, persuasive, or expressive in speaking or writing.","The speech offered an eloquent defense of intellectual freedom."],
+    ["Substantiate","Verb","To support a claim with evidence.","The writer uses historical records to substantiate the argument."],
+    ["Tentative","Adjective","Not certain, fixed, or fully developed.","The conclusion is tentative because the evidence is incomplete."],
+    ["Preclude","Verb","To prevent something from happening or being possible.","A lack of reliable information may preclude a firm conclusion."],
+    ["Arbitrary","Adjective","Based on personal preference or chance rather than a consistent reason.","The author questions the arbitrary nature of the classification."]
+  ],
+  questions: [
+    {
+      q:"A writer describes a proposal as 'a fragile bridge between two generations.' Which choice best explains the comparison?",
+      options:["It provides a precise statistical measurement.","It presents the proposal as a connection that may be unstable.","It establishes the writer's professional credentials.","It proves that the proposal is historically unique."],
+      answer:1,
+      why:"The bridge comparison frames the proposal as a connection, while 'fragile' suggests that the connection may be vulnerable. A strong analysis explains the comparison's meaning in context."
+    },
+    {
+      q:"A speaker repeats 'We cannot wait' at the beginning of several consecutive sentences. Which technique is most directly used?",
+      options:["Anaphora","Understatement","Euphemism","Paradox"],
+      answer:0,
+      why:"Anaphora is repetition at the beginnings of successive clauses or sentences. Its effect depends on the message and context."
+    },
+    {
+      q:"Which thesis is the most qualified?",
+      options:["Technology always makes students smarter.","Technology is bad for education.","Technology can expand educational access, although its benefits depend on how it is implemented.","Every school should use exactly the same technology."],
+      answer:2,
+      why:"The third claim makes a defensible argument while recognizing a condition that affects its validity."
+    },
+    {
+      q:"A writer includes a personal story about struggling to access public transportation. What should an analysis explain?",
+      options:["That one story proves every commuter has the same experience.","That anecdotes are always stronger than statistics.","How the experience makes a broader transportation issue concrete for the audience.","That personal stories cannot support arguments."],
+      answer:2,
+      why:"An anecdote can make an issue concrete, but the writer's analysis should explain how the individual experience connects to the broader claim."
+    },
+    {
+      q:"A writer acknowledges that a proposed solution has financial limitations before defending its long-term value. This is best described as:",
+      options:["Concession","Hyperbole","Allusion","Parody"],
+      answer:0,
+      why:"The writer acknowledges a limitation before developing the larger argument. That is a concession."
+    },
+    {
+      q:"A writer uses short, direct sentences after a long explanation. What is the strongest analytical approach?",
+      options:["Claim that short sentences are always more persuasive.","Explain how the shift in sentence structure changes pacing or emphasis in this context.","Identify the sentences as metaphors.","Assume the writer has made a grammatical error."],
+      answer:1,
+      why:"Syntax analysis should connect sentence structure to a specific effect in context, rather than assigning a universal effect."
+    }
+  ]
+},
+
+lit: {
+  title: "Read beneath the surface.",
+  subtitle: "Explore how authors use language, structure, characterization, and literary form to create meaning.",
+  group: "Literary concepts",
+  concepts: [
+    {
+      term:"Imagery",
+      category:"Language",
+      definition:"Descriptive language that appeals to sensory experience, including sight, sound, touch, taste, and smell.",
+      why:"Imagery makes abstract ideas tangible and can establish atmosphere, mood, and symbolic associations.",
+      example:"A description of frost covering a garden may create a cold atmosphere while suggesting emotional distance or dormancy.",
+      apply:"Explain what the sensory details suggest beyond their literal description."
+    },
+    {
+      term:"Symbolism",
+      category:"Meaning",
+      definition:"The use of an object, character, place, or event to represent or suggest a larger idea.",
+      why:"Symbols can connect concrete details to abstract themes and develop meaning across a work.",
+      example:"A locked door might represent exclusion, secrecy, or a character's desire for privacy, depending on the work.",
+      apply:"Track how the symbol changes or gains meaning throughout the text. Avoid assuming one object has one universal meaning."
+    },
+    {
+      term:"Motif",
+      category:"Meaning",
+      definition:"A recurring image, idea, object, phrase, or pattern that contributes to a work's larger meaning.",
+      why:"Recurring details can connect separate moments and reinforce or complicate themes.",
+      example:"Repeated references to mirrors may develop a novel's interest in identity and self-perception.",
+      apply:"Notice when the motif appears, what changes around it, and how those appearances connect."
+    },
+    {
+      term:"Theme",
+      category:"Meaning",
+      definition:"A central insight or idea a literary work develops about human experience, society, or the world.",
+      why:"A theme is more than a topic. It expresses what a work suggests about that topic.",
+      example:"'Ambition' is a topic; 'unchecked ambition can undermine the relationships that make achievement meaningful' is a thematic statement.",
+      apply:"Write a complete statement about what the work communicates, not a single word."
+    },
+    {
+      term:"Tone",
+      category:"Language",
+      definition:"The speaker's or narrator's attitude toward the subject, audience, or situation.",
+      why:"Tone shapes how readers interpret events and understand the narrator's perspective.",
+      example:"A narrator may describe an extravagant celebration with language that sounds admiring but also subtly critical.",
+      apply:"Support a tone interpretation with specific language and explain whether the tone shifts."
+    },
+    {
+      term:"Mood",
+      category:"Language",
+      definition:"The emotional atmosphere a text creates for its reader.",
+      why:"Mood helps explain the emotional experience created by setting, imagery, pacing, and language.",
+      example:"An isolated setting and uncertain sounds may create a mood of suspense.",
+      apply:"Distinguish the atmosphere experienced by the reader from the attitude expressed by the narrator."
+    },
+    {
+      term:"Diction",
+      category:"Language",
+      definition:"The author's choice of words and the associations those words carry.",
+      why:"Specific word choices can reveal character, establish tone, and shape interpretation.",
+      example:"A character described as 'stubborn' may seem unreasonable, while one described as 'steadfast' may seem principled.",
+      apply:"Analyze connotations and patterns rather than simply labeling words positive or negative."
+    },
+    {
+      term:"Syntax",
+      category:"Language",
+      definition:"The arrangement and structure of words, phrases, and clauses.",
+      why:"Syntax can influence pace, emphasis, clarity, and the relationship between ideas.",
+      example:"A long, winding sentence may reflect a character's racing thoughts or complicated perception.",
+      apply:"Connect the structure to the character's experience or the passage's larger meaning."
+    },
+    {
+      term:"Metaphor",
+      category:"Figurative language",
+      definition:"A comparison that describes one thing in terms of another without using 'like' or 'as.'",
+      why:"Metaphors create connections that help readers understand an idea through a different image or concept.",
+      example:"Describing memory as a room with locked doors may suggest that the past is difficult to access.",
+      apply:"Explain what qualities the comparison transfers and how those qualities shape meaning."
+    },
+    {
+      term:"Personification",
+      category:"Figurative language",
+      definition:"Giving human qualities or actions to something nonhuman or abstract.",
+      why:"Personification can make an environment feel active, expressive, or connected to a character's state of mind.",
+      example:"The wind 'argued with the shutters' makes the setting feel confrontational.",
+      apply:"Explain why the author gives the nonhuman subject human behavior and what that adds."
+    },
+    {
+      term:"Irony",
+      category:"Meaning",
+      definition:"A contrast between expectation and reality, appearance and truth, or stated meaning and intended meaning.",
+      why:"Irony can expose contradictions, challenge assumptions, and create complexity.",
+      example:"A character who constantly lectures others about honesty may be revealed as deceptive.",
+      apply:"Identify the specific contrast and explain what it reveals."
+    },
+    {
+      term:"Dramatic irony",
+      category:"Meaning",
+      definition:"A situation in which the audience knows something important that a character does not.",
+      why:"The gap in knowledge can create tension, anticipation, or a deeper understanding of a character's choices.",
+      example:"Readers know that a visitor is hiding an important identity, while the protagonist welcomes them without suspicion.",
+      apply:"Explain how the audience's knowledge changes the meaning of the character's actions."
+    },
+    {
+      term:"Juxtaposition",
+      category:"Structure",
+      definition:"Placing contrasting details, characters, images, or ideas near each other.",
+      why:"Contrast can reveal tensions, contradictions, and differences in perspective.",
+      example:"A description of a luxurious home beside a neglected neighborhood may emphasize social inequality.",
+      apply:"Explain what the contrast reveals about the work's central concerns."
+    },
+    {
+      term:"Foil",
+      category:"Characterization",
+      definition:"A character whose contrasting qualities highlight particular traits in another character.",
+      why:"A foil can reveal a protagonist's values, flaws, or development through comparison.",
+      example:"A cautious character may highlight the recklessness of a more impulsive companion.",
+      apply:"Identify the meaningful contrast and explain what it reveals about both characters."
+    },
+    {
+      term:"Characterization",
+      category:"Characterization",
+      definition:"The methods an author uses to develop a character's personality, motivations, relationships, and complexity.",
+      why:"Characterization reveals how individuals respond to conflict and how they change or remain the same.",
+      example:"A character's repeated avoidance of difficult conversations may reveal fear beneath an outwardly confident personality.",
+      apply:"Consider dialogue, actions, thoughts, relationships, and other characters' responses."
+    },
+    {
+      term:"Free indirect discourse",
+      category:"Narration",
+      definition:"A narrative technique that blends third-person narration with a character's thoughts, feelings, or language without direct quotation.",
+      why:"It allows readers to experience a character's perspective while retaining a third-person narrative voice.",
+      example:"She had certainly made a foolish decision. What had she been thinking? The narration echoes the character's judgment without using quotation marks.",
+      apply:"Notice shifts in diction or judgment that seem to belong to the character rather than an objective narrator."
+    },
+    {
+      term:"Unreliable narrator",
+      category:"Narration",
+      definition:"A narrator whose account may be incomplete, biased, mistaken, or intentionally misleading.",
+      why:"Readers must evaluate the gap between the narrator's account and what the text suggests.",
+      example:"A narrator insists that every character admires him, while their actions consistently suggest discomfort.",
+      apply:"Compare the narrator's claims with events, contradictions, and other characters' behavior."
+    },
+    {
+      term:"Enjambment",
+      category:"Poetry",
+      definition:"The continuation of a poetic sentence or phrase beyond the end of a line without a full pause.",
+      why:"Enjambment can create momentum, uncertainty, surprise, or tension between line breaks and grammatical meaning.",
+      example:"A sentence that continues across several short lines may encourage the reader to move quickly through the poem.",
+      apply:"Consider what the line break briefly emphasizes or withholds before the sentence continues."
+    },
+    {
+      term:"Caesura",
+      category:"Poetry",
+      definition:"A pause within a line of poetry, often created by punctuation or a natural break in speech.",
+      why:"A caesura can interrupt rhythm, emphasize a phrase, or reflect hesitation and conflict.",
+      example:"A sudden pause in the middle of a line may interrupt an otherwise steady rhythm.",
+      apply:"Explain what the pause interrupts and how it affects the line's movement or meaning."
+    },
+    {
+      term:"Volta",
+      category:"Poetry",
+      definition:"A turn or shift in thought, perspective, tone, or argument within a poem.",
+      why:"A volta can change the direction of a poem and reshape the reader's understanding of what came before.",
+      example:"A poem may shift from describing grief to recognizing the persistence of memory.",
+      apply:"Identify what changes at the turn and how the later section responds to the earlier one."
+    }
+  ],
+  vocab: [
+    ["Lament","Noun / Verb","An expression of grief, sorrow, or regret.","The poem becomes a lament for a lost home."],
+    ["Resignation","Noun","Acceptance of something undesirable as unavoidable.","The character's resignation reveals a loss of hope."],
+    ["Ominous","Adjective","Suggesting that something unpleasant or threatening may happen.","The ominous setting foreshadows conflict."],
+    ["Ephemeral","Adjective","Lasting for a very short time.","The novel contrasts ephemeral beauty with lasting memory."],
+    ["Melancholy","Noun / Adjective","A quiet or reflective sadness.","A melancholy tone shapes the speaker's recollection."],
+    ["Reverence","Noun","Deep respect or admiration.","The narrator describes the landscape with reverence."],
+    ["Disillusionment","Noun","The loss of an idealized belief or impression.","The protagonist's disillusionment marks a turning point."],
+    ["Ambiguity","Noun","The quality of having multiple possible meanings or interpretations.","The poem's ambiguity invites competing readings."],
+    ["Transience","Noun","The state of lasting only a short time.","The imagery emphasizes the transience of youth."],
+    ["Resilient","Adjective","Able to recover or adapt after difficulty.","The character's resilient response complicates the novel's bleak atmosphere."],
+    ["Austere","Adjective","Severe, plain, or without decoration.","The austere setting reflects the character's emotional restraint."],
+    ["Benevolent","Adjective","Kind, generous, or intending to do good.","The supposedly benevolent figure has more complicated motives."],
+    ["Ostensible","Adjective","Appearing or stated to be true, though not necessarily so.","The character's ostensible generosity conceals a desire for recognition."],
+    ["Precarious","Adjective","Unstable or uncertain; involving risk.","The precarious relationship becomes a source of tension."],
+    ["Profound","Adjective","Deep, intense, or intellectually significant.","The final image suggests a profound change in perspective."],
+    ["Restraint","Noun","Control or moderation in expression or behavior.","The narrator's restraint makes the emotional shift more striking."]
+  ],
+  questions: [
+    {
+      q:"A narrator describes a character as generous, but repeatedly shows that the character gives gifts only to receive praise. What might this contrast suggest?",
+      options:["The character's generosity is uncomplicated.","The narrator's account creates a tension between appearance and motivation.","The character is not important to the plot.","The gifts are symbols of nature."],
+      answer:1,
+      why:"The contrast between the label and the character's actions complicates the reader's understanding of motivation. It may suggest irony or unreliable presentation, depending on the wider text."
+    },
+    {
+      q:"A poem shifts from describing a storm to reflecting on the speaker's personal loss. What should a reader investigate?",
+      options:["Whether the shift changes the poem's central meaning.","Whether every storm symbolizes sadness.","Whether the poem has a fixed number of metaphors.","Whether the speaker is necessarily the author."],
+      answer:0,
+      why:"A shift in subject or perspective can change how earlier images are understood. Analyze the relationship between the two sections."
+    },
+    {
+      q:"A recurring image of a cracked mirror appears at several important moments in a novel. This recurring detail is best described as:",
+      options:["A motif","A footnote","A plot summary","A rhyme scheme"],
+      answer:0,
+      why:"A recurring image or idea that contributes to a work's meaning is a motif. It may also become symbolic."
+    },
+    {
+      q:"Which is the strongest thematic statement?",
+      options:["Loneliness.","The ocean.","The novel suggests that isolation can distort a person's understanding of belonging.","A character moves to a new city."],
+      answer:2,
+      why:"A theme is a developed insight about a topic, not merely a subject or plot event."
+    },
+    {
+      q:"A sentence continues beyond the end of a poetic line without punctuation. Which technique is present?",
+      options:["Caesura","Enjambment","Alliteration","Consonance"],
+      answer:1,
+      why:"Enjambment occurs when a grammatical or syntactical unit continues beyond a line break."
+    },
+    {
+      q:"A narrator claims to be calm, but the narration is full of contradictions and defensive explanations. What should a reader consider?",
+      options:["The narrator may be unreliable.","The story has no point of view.","The author has made a spelling error.","The narrator must be omniscient."],
+      answer:0,
+      why:"Contradictions between a narrator's claims and the details of the text can invite readers to question the reliability of the narration."
+    }
+  ]
+}
+};
+
+/* -------------------------------------------------------
+   NAVIGATION
+------------------------------------------------------- */
+
+function goTo(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  const buttons = [...document.querySelectorAll(".nav-btn")];
+  const map = ["dashboard","concepts","vocabulary","examples","flashcards","practice","essay","notes"];
+  const index = map.indexOf(page);
+  if (index >= 0) buttons[index].classList.add("active");
+
+  if (page === "dashboard") renderDashboard();
+  if (page === "concepts") renderConcepts();
+  if (page === "vocabulary") renderWords();
+  if (page === "examples") renderExamples();
+  if (page === "flashcards") renderFlashcards();
+  if (page === "practice") renderQuestion();
+  if (page === "notes") renderNotes();
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function changeCourse() {
+  data.course = document.getElementById("courseSelect").value;
+  saveData();
+  currentFlash = 0;
+  currentQuestion = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  renderAll();
+}
+
+function renderAll() {
+  const c = content[currentCourse()];
+  document.getElementById("conceptTitle").textContent = c.title;
+  document.getElementById("conceptSubtitle").textContent = c.subtitle;
+  document.getElementById("conceptGroupTitle").textContent = c.group;
+  document.getElementById("dashTitle").textContent =
+    currentCourse() === "lang" ? "A more thoughtful way to study." : "Read beneath the surface.";
+  document.getElementById("dashSubtitle").textContent = c.subtitle;
+  document.getElementById("continueConcept").textContent =
+    currentCourse() === "lang" ? "Explore rhetorical choices" : "Explore literary devices";
+
+  renderDashboard();
+  renderConcepts();
+  renderWords();
+  renderExamples();
+  renderFlashcards();
+  renderQuestion();
+  updateEssayGuide();
+}
+
+document.getElementById("courseSelect").value = currentCourse();
+
+/* -------------------------------------------------------
+   CONCEPT LIBRARY
+------------------------------------------------------- */
+
+function renderConcepts() {
+  const c = content[currentCourse()];
+  const grid = document.getElementById("conceptGrid");
+
+  grid.innerHTML = c.concepts.map((item, i) => `
+    <div class="card term-card" onclick="openConcept(${i})">
+      <div class="category">${escapeHTML(item.category)}</div>
+      <div class="term">${escapeHTML(item.term)}</div>
+      <p>${escapeHTML(item.definition)}</p>
+      <span class="text-btn">Study this concept →</span>
+    </div>
+  `).join("");
+}
+
+function openConcept(index) {
+  const item = content[currentCourse()].concepts[index];
+  const isMastered = data.mastered.includes(currentCourse() + ":" + item.term);
+
+  const overlay = document.createElement("div");
+  overlay.id = "conceptOverlay";
+  overlay.style.cssText = `
+    position:fixed;inset:0;background:rgba(35,30,24,.48);
+    z-index:50;display:flex;align-items:center;justify-content:center;
+    padding:18px;overflow:auto;
+  `;
+
+  overlay.innerHTML = `
+    <div style="background:var(--card);border-radius:14px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:30px;position:relative">
+      <button onclick="closeConcept()" style="position:absolute;right:20px;top:17px;border:0;background:none;font-size:22px;color:var(--muted)">×</button>
+      <div class="eyebrow">${escapeHTML(item.category)}</div>
+      <h2>${escapeHTML(item.term)}</h2>
+      <p class="definition">${escapeHTML(item.definition)}</p>
+      <hr class="divider">
+      <h3>Why it matters</h3>
+      <p class="definition">${escapeHTML(item.why)}</p>
+      <h3>Example</h3>
+      <div class="example">${escapeHTML(item.example)}</div>
+      <h3>How to apply it</h3>
+      <p class="definition">${escapeHTML(item.apply)}</p>
+      <hr class="divider">
+      <div class="btn-row">
+        <button class="btn primary" onclick="toggleMastered(${index})">${isMastered ? "Mark for more review" : "I understand this concept"}</button>
+        <button class="btn" onclick="closeConcept()">Close</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+}
+
+function closeConcept() {
+  const overlay = document.getElementById("conceptOverlay");
+  if (overlay) overlay.remove();
+}
+
+function toggleMastered(index) {
+  const term = content[currentCourse()].concepts[index].term;
+  const key = currentCourse() + ":" + term;
+
+  if (data.mastered.includes(key)) {
+    data.mastered = data.mastered.filter(x => x !== key);
+  } else {
+    data.mastered.push(key);
+  }
+
+  saveData();
+  closeConcept();
+  renderDashboard();
+  renderConcepts();
+}
+
+/* -------------------------------------------------------
+   VOCABULARY
+------------------------------------------------------- */
+
+function addWord() {
+  const word = document.getElementById("newWord").value.trim();
+  const definition = document.getElementById("newDefinition").value.trim();
+
+  if (!word || !definition) {
+    alert("Please add a word and its definition.");
+    return;
+  }
+
+  data.words.push({
+    id: Date.now(),
+    course: currentCourse(),
+    word,
+    part: document.getElementById("newPart").value,
+    definition,
+    sentence: document.getElementById("newSentence").value.trim(),
+    synonyms: document.getElementById("newSynonyms").value.trim(),
+    practiced: false,
+    custom: true
+  });
+
+  ["newWord","newDefinition","newSentence","newSynonyms"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  saveData();
+  renderWords();
+  renderDashboard();
+}
+
+function seedWords() {
+  const course = currentCourse();
+  const existing = data.words.filter(w => w.course === course);
+  if (existing.length) return;
+
+  content[course].vocab.forEach((v, i) => {
+    data.words.push({
+      id: course + "-seed-" + i,
+      course,
+      word:v[0],
+      part:v[1],
+      definition:v[2],
+      sentence:v[3],
+      synonyms:"",
+      practiced:false,
+      custom:false
+    });
+  });
+  saveData();
+}
+
+function renderWords() {
+  seedWords();
+
+  const search = (document.getElementById("wordSearch")?.value || "").toLowerCase();
+  const words = data.words.filter(w =>
+    w.course === currentCourse() &&
+    (w.word + " " + w.definition + " " + w.part).toLowerCase().includes(search)
+  );
+
+  const all = data.words.filter(w => w.course === currentCourse());
+  document.getElementById("wordCount").textContent = all.length;
+  document.getElementById("wordPracticed").textContent = all.filter(w => w.practiced).length;
+  document.getElementById("wordCustom").textContent = all.filter(w => w.custom).length;
+
+  const list = document.getElementById("wordList");
+
+  if (!words.length) {
+    list.innerHTML = `<div class="empty">No words match your search yet.</div>`;
+    return;
+  }
+
+  list.innerHTML = words.map(w => `
+    <div class="card">
+      <div class="icon-label">${escapeHTML(w.part)}</div>
+      <h3>${escapeHTML(w.word)}</h3>
+      <p>${escapeHTML(w.definition)}</p>
+      ${w.sentence ? `<div class="example">${escapeHTML(w.sentence)}</div>` : ""}
+      ${w.synonyms ? `<p><strong>Related:</strong> ${escapeHTML(w.synonyms)}</p>` : ""}
+      <div class="btn-row">
+        <button class="btn small ${w.practiced ? "green" : ""}" onclick="toggleWordPracticed('${w.id}')">${w.practiced ? "Practiced ✓" : "Mark practiced"}</button>
+        ${w.custom ? `<button class="btn small" onclick="deleteWord('${w.id}')">Delete</button>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleWordPracticed(id) {
+  const word = data.words.find(w => String(w.id) === String(id));
+  if (word) word.practiced = !word.practiced;
+  saveData();
+  renderWords();
+  renderDashboard();
+}
+
+function deleteWord(id) {
+  if (!confirm("Delete this word from your collection?")) return;
+  data.words = data.words.filter(w => String(w.id) !== String(id));
+  saveData();
+  renderWords();
+  renderDashboard();
+}
+
+/* -------------------------------------------------------
+   EXAMPLE BANK
+------------------------------------------------------- */
+
+function addExample() {
+  const title = document.getElementById("exTitle").value.trim();
+  const description = document.getElementById("exDescription").value.trim();
+
+  if (!title || !description) {
+    alert("Please add a title and description.");
+    return;
+  }
+
+  data.examples.push({
+    id:Date.now(),
+    course:currentCourse(),
+    title,
+    category:document.getElementById("exCategory").value,
+    themes:document.getElementById("exThemes").value.trim(),
+    description,
+    connection:document.getElementById("exConnection").value.trim()
+  });
+
+  ["exTitle","exThemes","exDescription","exConnection"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  saveData();
+  renderExamples();
+  renderDashboard();
+}
+
+function renderExamples() {
+  const search = (document.getElementById("exampleSearch")?.value || "").toLowerCase();
+
+  const examples = data.examples.filter(e =>
+    e.course === currentCourse() &&
+    (e.title + " " + e.category + " " + e.themes + " " + e.description + " " + e.connection).toLowerCase().includes(search)
+  );
+
+  document.getElementById("exampleTotal").textContent =
+    data.examples.filter(e => e.course === currentCourse()).length + " saved";
+
+  const list = document.getElementById("exampleList");
+
+  if (!examples.length) {
+    list.innerHTML = `<div class="empty">Your example bank is ready for its first entry.</div>`;
+    return;
+  }
+
+  list.innerHTML = examples.map(e => `
+    <div class="card">
+      <div class="icon-label">${escapeHTML(e.category)}</div>
+      <h3>${escapeHTML(e.title)}</h3>
+      ${e.themes ? `<span class="pill">${escapeHTML(e.themes)}</span>` : ""}
+      <p>${escapeHTML(e.description)}</p>
+      ${e.connection ? `<div class="example"><strong>Possible connection:</strong><br>${escapeHTML(e.connection)}</div>` : ""}
+      <button class="btn small" onclick="deleteExample('${e.id}')">Delete entry</button>
+    </div>
+  `).join("");
+}
+
+function deleteExample(id) {
+  if (!confirm("Delete this example?")) return;
+  data.examples = data.examples.filter(e => String(e.id) !== String(id));
+  saveData();
+  renderExamples();
+  renderDashboard();
+}
+
+/* -------------------------------------------------------
+   FLASHCARDS
+------------------------------------------------------- */
+
+let currentFlash = 0;
+let cardFlipped = false;
+
+function getFlashcards() {
+  const c = content[currentCourse()];
+  return [
+    ...c.concepts.map(item => ({
+      front:item.term,
+      back:item.definition + "\n\nWhy it matters: " + item.why,
+      category:item.category
+    })),
+    ...data.words.filter(w => w.course === currentCourse()).map(w => ({
+      front:w.word,
+      back:w.definition + (w.sentence ? "\n\nExample: " + w.sentence : ""),
+      category:"Vocabulary"
+    }))
+  ];
+}
+
+function renderFlashcards() {
+  const cards = getFlashcards();
+  if (!cards.length) return;
+
+  currentFlash = Math.min(currentFlash, cards.length - 1);
+  const card = cards[currentFlash];
+
+  document.getElementById("flashCount").textContent =
+    "Card " + (currentFlash + 1) + " of " + cards.length;
+  document.getElementById("flashCategory").textContent = card.category;
+  document.getElementById("flashFront").textContent = card.front;
+  document.getElementById("flashBack").textContent = card.back;
+  document.getElementById("flashBack").classList.add("hidden");
+  document.getElementById("flashHint").textContent = "Try to recall the meaning";
+  document.getElementById("ratingMessage").textContent =
+    "Your ratings help you track which concepts need more practice.";
+  cardFlipped = false;
+}
+
+function flipCard() {
+  cardFlipped = !cardFlipped;
+  document.getElementById("flashBack").classList.toggle("hidden", !cardFlipped);
+  document.getElementById("flashHint").textContent =
+    cardFlipped ? "Answer revealed" : "Try to recall the meaning";
+}
+
+function nextCard() {
+  const cards = getFlashcards();
+  currentFlash = (currentFlash + 1) % cards.length;
+  renderFlashcards();
+}
+
+function previousCard() {
+  const cards = getFlashcards();
+  currentFlash = (currentFlash - 1 + cards.length) % cards.length;
+  renderFlashcards();
+}
+
+function rateCard(rating) {
+  const cards = getFlashcards();
+  const key = currentCourse() + ":" + cards[currentFlash].front;
+  data.ratings[key] = {
+    rating,
+    date:new Date().toISOString()
+  };
+  saveData();
+
+  const messages = {
+    again:"Added to your revisit list. Try explaining it again later.",
+    hard:"Partially remembered. Review the definition and example once more.",
+    good:"Marked as understood. Keep checking that you can apply it, too."
+  };
+
+  document.getElementById("ratingMessage").textContent = messages[rating];
+}
+
+/* -------------------------------------------------------
+   PRACTICE QUESTIONS
+------------------------------------------------------- */
+
+let currentQuestion = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function renderQuestion() {
+  const questions = content[currentCourse()].questions;
+  const q = questions[currentQuestion % questions.length];
+
+  document.getElementById("questionNumber").textContent =
+    (currentQuestion % questions.length) + 1;
+  document.getElementById("questionPrompt").textContent = q.q;
+  document.getElementById("questionFeedback").classList.add("hidden");
+  document.getElementById("questionFeedback").textContent = "";
+  document.getElementById("nextQuestion").disabled = true;
+  document.getElementById("quizScore").textContent = "Score: " + quizScore + " correct";
+  quizAnswered = false;
+
+  document.getElementById("questionOptions").innerHTML = q.options.map((option, i) => `
+    <button class="option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(option)}</button>
+  `).join("");
+}
+
+function answerQuestion(index) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const questions = content[currentCourse()].questions;
+  const q = questions[currentQuestion % questions.length];
+  const buttons = [...document.querySelectorAll("#questionOptions .option")];
+
+  buttons.forEach((button, i) => {
+    if (i === q.answer) button.classList.add("correct");
+    else if (i === index) button.classList.add("incorrect");
+    button.disabled = true;
+  });
+
+  const correct = index === q.answer;
+  if (correct) quizScore++;
+
+  const feedback = document.getElementById("questionFeedback");
+  feedback.classList.remove("hidden");
+  feedback.className = "feedback";
+  feedback.innerHTML = `<strong>${correct ? "Correct." : "Not quite."}</strong><br>${escapeHTML(q.why)}`;
+
+  document.getElementById("nextQuestion").disabled = false;
+  document.getElementById("quizScore").textContent = "Score: " + quizScore + " correct";
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  renderQuestion();
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  quizScore = 0;
+  renderQuestion();
+}
+
+/* -------------------------------------------------------
+   ESSAY WORKSHOP
+------------------------------------------------------- */
+
+const essayGuides = {
+  analysis:"Analyze how specific choices in language, structure, and presentation shape meaning or influence an audience. Identify a choice, use evidence, and explain its effect in context.",
+  argument:"Develop a defensible position, establish a logical line of reasoning, use relevant evidence, and address complexity or limitations where appropriate.",
+  synthesis:"Develop a position in response to the prompt and use sources as evidence. Explain how the sources support your reasoning instead of simply summarizing them.",
+  literary:"Develop an interpretation of the work. Use precise textual details and explain how literary choices contribute to a larger meaning or thematic insight."
+};
+
+function updateEssayGuide() {
+  const type = document.getElementById("essayType").value;
+  document.getElementById("essayGuide").textContent = essayGuides[type];
+}
+
+function saveEssay() {
+  const ids = [
+    "essayType","essayPrompt","essayThesis",
+    "essayClaim1","essayEvidence1","essayComment1",
+    "essayClaim2","essayEvidence2","essayComment2"
+  ];
+
+  const plan = {};
+  ids.forEach(id => plan[id] = document.getElementById(id).value);
+
+  data.essay[currentCourse()] = plan;
+  saveData();
+  document.getElementById("essayMessage").textContent =
+    "Your essay plan has been saved in this browser.";
+}
+
+function loadEssay() {
+  const plan = data.essay[currentCourse()];
+  if (!plan) return;
+
+  Object.entries(plan).forEach(([id,value]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = value;
+  });
+
+  updateEssayGuide();
+}
+
+function clearEssay() {
+  if (!confirm("Clear your current essay workspace? Save it first if you want to keep it.")) return;
+
+  [
+    "essayPrompt","essayThesis","essayClaim1","essayEvidence1",
+    "essayComment1","essayClaim2","essayEvidence2","essayComment2"
+  ].forEach(id => document.getElementById(id).value = "");
+
+  delete data.essay[currentCourse()];
+  saveData();
+  document.getElementById("essayMessage").textContent = "Workspace cleared.";
+}
+
+/* -------------------------------------------------------
+   PERSONAL NOTES
+------------------------------------------------------- */
+
+function addNote() {
+  const title = document.getElementById("noteTitle").value.trim();
+  const body = document.getElementById("noteBody").value.trim();
+
+  if (!title || !body) {
+    alert("Please add a title and some notes.");
+    return;
+  }
+
+  data.notes.push({
+    id:Date.now(),
+    course:currentCourse(),
+    title,
+    body,
+    date:new Date().toLocaleDateString()
+  });
+
+  document.getElementById("noteTitle").value = "";
+  document.getElementById("noteBody").value = "";
+
+  saveData();
+  renderNotes();
+}
+
+function renderNotes() {
+  const notes = data.notes.filter(n => n.course === currentCourse());
+  const list = document.getElementById("noteList");
+
+  if (!notes.length) {
+    list.innerHTML = `<div class="empty">Your notebook is waiting for its first entry.</div>`;
+    return;
+  }
+
+  list.innerHTML = notes.slice().reverse().map(n => `
+    <div class="card">
+      <div class="icon-label">${escapeHTML(n.date)}</div>
+      <h3>${escapeHTML(n.title)}</h3>
+      <p style="white-space:pre-wrap">${escapeHTML(n.body)}</p>
+      <button class="btn small" onclick="deleteNote('${n.id}')">Delete note</button>
+    </div>
+  `).join("");
+}
+
+function deleteNote(id) {
+  if (!confirm("Delete this note?")) return;
+  data.notes = data.notes.filter(n => String(n.id) !== String(id));
+  saveData();
+  renderNotes();
+}
+
+/* -------------------------------------------------------
+   DASHBOARD + UTILITIES
+------------------------------------------------------- */
+
+function renderDashboard() {
+  const c = currentCourse();
+  const words = data.words.filter(w => w.course === c);
+  const examples = data.examples.filter(e => e.course === c);
+  const concepts = content[c].concepts;
+  const mastered = data.mastered.filter(key => key.startsWith(c + ":"));
+
+  document.getElementById("statWords").textContent = words.length;
+  document.getElementById("statConcepts").textContent = mastered.length;
+  document.getElementById("statExamples").textContent = examples.length;
+
+  const percent = Math.round((mastered.length / concepts.length) * 100);
+  document.getElementById("overallProgress").style.width = percent + "%";
+  document.getElementById("progressText").textContent = percent + "% completed";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+/* -------------------------------------------------------
+   INITIALIZE
+------------------------------------------------------- */
+
+seedWords();
+renderAll();
+loadEssay();
+goTo("concepts");
+</script>
+</body>
+</html>
