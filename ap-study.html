@@ -10,6 +10,122 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+/* AP ESSAY GRADER */
+
+.grader-intro {
+  background: #f2eee6;
+  border-left: 3px solid var(--red);
+  padding: 18px 21px;
+  border-radius: 7px;
+  line-height: 1.8;
+  font-size: 13px;
+  margin: 20px 0;
+}
+
+.grader-score-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.grader-score {
+  background: #f2eee6;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.grader-score .number {
+  font-family: "Playfair Display", serif;
+  font-size: 43px;
+  margin: 8px 0;
+}
+
+.grader-row {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 14px 0;
+  background: var(--card);
+}
+
+.grader-row-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.grader-row-header h3 {
+  margin: 0;
+}
+
+.grader-points {
+  font-family: "Playfair Display", serif;
+  color: var(--red);
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.grader-guide {
+  background: #f4f0e8;
+  padding: 14px 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 12px 0;
+  color: #554d42;
+}
+
+.grader-row select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+  border-radius: 7px;
+  margin-top: 8px;
+}
+
+.grader-feedback {
+  background: var(--green-light);
+  border-radius: 9px;
+  padding: 17px;
+  margin-top: 18px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.grader-feedback.warning {
+  background: var(--gold-light);
+}
+
+.grader-essay {
+  min-height: 300px !important;
+  font-family: Georgia, serif !important;
+  line-height: 1.9 !important;
+}
+
+.grader-disclaimer {
+  border-top: 1px solid var(--line);
+  margin-top: 25px;
+  padding-top: 15px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media(max-width:650px) {
+  .grader-score-panel {
+    grid-template-columns: 1fr;
+  }
+  .grader-row-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 <style>
 :root {
   --paper: #f8f6f1;
