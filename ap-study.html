@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<style>
 /* AP ESSAY GRADER */
 
 .grader-intro {
@@ -126,7 +126,7 @@
   }
 }
 
-<style>
+
 :root {
   --paper: #f8f6f1;
   --card: #fdfcf9;
@@ -1575,11 +1575,14 @@ function goTo(page) {
 function changeCourse() {
   data.course = document.getElementById("courseSelect").value;
   saveData();
+
   currentFlash = 0;
   currentQuestion = 0;
   quizScore = 0;
   quizAnswered = false;
+
   renderAll();
+  loadEssay();
 }
 
 function renderAll() {
