@@ -996,7 +996,18 @@ footer {
 
   <div class="card">
     <div class="field"><label>Essay type</label>
-      <select id="essayType" onchange="updateEssayGuide()">
+     <select id="essayType" onchange="updateEssayGuide()">
+  <optgroup label="AP English Language">
+    <option value="synthesis">Synthesis essay</option>
+    <option value="rhetorical">Rhetorical analysis</option>
+    <option value="argument">Argument essay</option>
+  </optgroup>
+  <optgroup label="AP English Literature">
+    <option value="poetry">Poetry analysis</option>
+    <option value="prose">Prose fiction analysis</option>
+    <option value="literaryArgument">Literary argument</option>
+  </optgroup>
+</select>
         <option value="analysis">Rhetorical analysis / close reading</option>
         <option value="argument">Argument essay</option>
         <option value="synthesis">Synthesis essay</option>
@@ -1047,9 +1058,146 @@ footer {
     </div>
     <p class="note" id="essayMessage">Your latest plan is saved in this browser when you select Save.</p>
   </div>
-</section>
+<!-- AP ESSAY GRADER -->
 
-<!-- NOTES -->
+<div class="section-heading">
+  <h2>AP rubric grader</h2>
+  <p>Evaluate your essay against the six-point rubric.</p>
+</div>
+
+<div class="card">
+  <div class="grader-intro">
+    This workspace uses the AP English Language and AP English
+    Literature six-point free-response rubric:
+    Thesis (1 point), Evidence and Commentary (4 points),
+    and Sophistication (1 point).
+
+    Select the rubric levels that best describe your essay.
+    Litly calculates your total; it does not automatically
+    evaluate your writing.
+  </div>
+
+  <div class="field">
+    <label>Your complete essay</label>
+    <textarea
+      id="graderEssay"
+      class="large grader-essay"
+      placeholder="Paste your complete essay here..."
+    ></textarea>
+  </div>
+
+  <div class="grader-row">
+    <div class="grader-row-header">
+      <h3>Row A · Thesis</h3>
+      <span class="grader-points">0–1 point</span>
+    </div>
+
+    <div class="grader-guide">
+      1 point: Presents a defensible thesis that responds to
+      the prompt and establishes a line of reasoning or
+      defensible interpretation.
+
+      0 points: Does not meet the criteria for a defensible thesis.
+    </div>
+
+    <select id="gradeThesis">
+      <option value="0">0 — No defensible thesis</option>
+      <option value="1">1 — Defensible thesis</option>
+    </select>
+  </div>
+
+  <div class="grader-row">
+    <div class="grader-row-header">
+      <h3>Row B · Evidence and Commentary</h3>
+      <span class="grader-points">0–4 points</span>
+    </div>
+
+    <div class="grader-guide">
+      4: Specific evidence supports all claims, with consistent
+      commentary explaining how it advances the reasoning.
+
+      3: Specific evidence supports the argument, with commentary
+      explaining the connections, though not always consistently.
+
+      2: Some specific evidence and explanation, but the line
+      of reasoning is uneven or insufficiently developed.
+
+      1: Evidence is limited or general, and commentary mostly
+      summarizes or repeats.
+
+      0: Does not meet the criteria for the other score levels.
+    </div>
+
+    <select id="gradeEvidence">
+      <option value="0">0 — No qualifying evidence/commentary</option>
+      <option value="1">1 — Limited evidence or mostly summary</option>
+      <option value="2">2 — Some evidence and uneven explanation</option>
+      <option value="3">3 — Specific evidence and developed commentary</option>
+      <option value="4">4 — Consistent, well-developed evidence and commentary</option>
+    </select>
+  </div>
+
+  <div class="grader-row">
+    <div class="grader-row-header">
+      <h3>Row C · Sophistication</h3>
+      <span class="grader-points">0–1 point</span>
+    </div>
+
+    <div class="grader-guide">
+      1 point: Demonstrates sophistication of thought and/or
+      develops a complex understanding of the rhetorical
+      situation, argument, or literary work.
+
+      0 points: Does not demonstrate the sophistication
+      described in the rubric.
+
+      Sophistication is not awarded simply for using advanced
+      vocabulary or complicated sentences.
+    </div>
+
+    <select id="gradeSophistication">
+      <option value="0">0 — Sophistication not demonstrated</option>
+      <option value="1">1 — Sophistication demonstrated</option>
+    </select>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn primary" onclick="scoreEssay()">
+      Calculate rubric score →
+    </button>
+    <button class="btn" onclick="saveGrader()">
+      Save grader workspace
+    </button>
+  </div>
+
+  <div id="graderResults" class="hidden">
+    <div class="grader-score-panel">
+      <div class="grader-score">
+        <div class="icon-label">AP RUBRIC SCORE</div>
+        <div class="number" id="graderTotal">0 / 6</div>
+        <p class="note">Six-point rubric total</p>
+      </div>
+
+      <div class="grader-score">
+        <div class="icon-label">PERCENTAGE EQUIVALENT</div>
+        <div class="number" id="graderPercent">0%</div>
+        <p class="note">Litly's mathematical conversion, not an official AP percentage.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Rubric breakdown</h3>
+      <div id="graderBreakdown"></div>
+    </div>
+  </div>
+
+  <p class="grader-disclaimer">
+    Important: This is a self-assessment tool based on the
+    AP six-point rubric. It does not independently judge your
+    essay, guarantee an AP score, or replace an official reader.
+    AP scoring also depends on the specific prompt and task.
+  </p>
+</div>
 
 <section class="page" id="notes">
   <div class="eyebrow">Your notebook</div>
@@ -1583,9 +1731,10 @@ function changeCourse() {
 
   renderAll();
   loadEssay();
+  loadGrader();
 }
-
-function renderAll() {
+  
+function renderAll() {loadGrader();
   const c = content[currentCourse()];
   document.getElementById("conceptTitle").textContent = c.title;
   document.getElementById("conceptSubtitle").textContent = c.subtitle;
@@ -2006,6 +2155,30 @@ function restartQuiz() {
 ------------------------------------------------------- */
 
 const essayGuides = {
+  synthesis:
+    "AP Lang: Develop a defensible position using evidence from the provided sources. Explain how the sources support your reasoning.",
+
+  rhetorical:
+    "AP Lang: Analyze how the writer uses rhetorical choices to achieve a purpose with a particular audience in a specific rhetorical situation.",
+
+  argument:
+    "AP Lang: Develop a defensible position in response to the prompt. Establish a logical line of reasoning and support it with specific evidence.",
+
+  poetry:
+    "AP Lit: Analyze how poetic choices, such as imagery, structure, diction, and figurative language, contribute to the poem's meaning.",
+
+  prose:
+    "AP Lit: Analyze how literary elements and techniques in a prose passage contribute to a larger interpretation of the work.",
+
+  literaryArgument:
+    "AP Lit: Develop an interpretation of a literary work in response to the prompt. Support your interpretation with specific textual evidence."
+};
+
+function updateEssayGuide() {
+  const type = document.getElementById("essayType").value;
+  document.getElementById("essayGuide").textContent =
+    essayGuides[type] || "";
+}
   analysis:"Analyze how specific choices in language, structure, and presentation shape meaning or influence an audience. Identify a choice, use evidence, and explain its effect in context.",
   argument:"Develop a defensible position, establish a logical line of reasoning, use relevant evidence, and address complexity or limitations where appropriate.",
   synthesis:"Develop a position in response to the prompt and use sources as evidence. Explain how the sources support your reasoning instead of simply summarizing them.",
@@ -2046,16 +2219,94 @@ function loadEssay() {
 }
 
 function clearEssay() {
-  if (!confirm("Clear your current essay workspace? Save it first if you want to keep it.")) return;
+  /* -------------------------------------------------------
+   AP ESSAY GRADER
+------------------------------------------------------- */
 
-  [
-    "essayPrompt","essayThesis","essayClaim1","essayEvidence1",
-    "essayComment1","essayClaim2","essayEvidence2","essayComment2"
-  ].forEach(id => document.getElementById(id).value = "");
+function scoreEssay() {
+  const thesis = Number(
+    document.getElementById("gradeThesis").value
+  );
 
-  delete data.essay[currentCourse()];
+  const evidence = Number(
+    document.getElementById("gradeEvidence").value
+  );
+
+  const sophistication = Number(
+    document.getElementById("gradeSophistication").value
+  );
+
+  const total = thesis + evidence + sophistication;
+  const percentage = Math.round((total / 6) * 100);
+
+  const feedback = {
+    thesis: thesis === 1
+      ? "You identified a defensible thesis."
+      : "Reconsider whether your thesis directly answers the prompt and establishes a defensible interpretation.",
+
+    evidence: [
+      "Your evidence and commentary need substantial development.",
+      "Your evidence or explanation is limited. Move beyond summary.",
+      "You have some relevant support, but develop the connections between evidence and reasoning.",
+      "Your evidence and commentary support a developed line of reasoning. Look for inconsistencies.",
+      "Your evidence and commentary consistently support your argument or interpretation."
+    ][evidence],
+
+    sophistication: sophistication === 1
+      ? "Your assessment indicates a complex understanding or sophisticated development."
+      : "Consider whether your argument explores tensions, qualifications, implications, or complexity."
+  };
+
+  document.getElementById("graderTotal").textContent =
+    total + " / 6";
+
+  document.getElementById("graderPercent").textContent =
+    percentage + "%";
+
+  document.getElementById("graderBreakdown").innerHTML = `
+    <p><strong>Thesis (${thesis}/1)</strong><br>
+    ${feedback.thesis}</p>
+
+    <p><strong>Evidence and Commentary (${evidence}/4)</strong><br>
+    ${feedback.evidence}</p>
+
+    <p><strong>Sophistication (${sophistication}/1)</strong><br>
+    ${feedback.sophistication}</p>
+  `;
+
+  document.getElementById("graderResults").classList.remove("hidden");
+
+  saveGrader();
+}
+
+function saveGrader() {
+  if (!data.grader) data.grader = {};
+
+  data.grader[currentCourse()] = {
+    essay: document.getElementById("graderEssay").value,
+    thesis: document.getElementById("gradeThesis").value,
+    evidence: document.getElementById("gradeEvidence").value,
+    sophistication: document.getElementById("gradeSophistication").value
+  };
+
   saveData();
-  document.getElementById("essayMessage").textContent = "Workspace cleared.";
+}
+
+function loadGrader() {
+  const saved = data.grader?.[currentCourse()];
+  if (!saved) return;
+
+  document.getElementById("graderEssay").value =
+    saved.essay || "";
+
+  document.getElementById("gradeThesis").value =
+    saved.thesis ?? "0";
+
+  document.getElementById("gradeEvidence").value =
+    saved.evidence ?? "0";
+
+  document.getElementById("gradeSophistication").value =
+    saved.sophistication ?? "0";
 }
 
 /* -------------------------------------------------------
