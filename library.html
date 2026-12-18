@@ -394,6 +394,30 @@ function saveSaved() {
 
 function allWorks() {
   return catalog.flatMap(([category, entries]) =>
+    entries.map((entry, index) => {
+      const hasYear = typeof entry[2] === "number";
+
+      const rawDifficulty = hasYear ? entry[3] : entry[2];
+      const description = hasYear ? entry[4] : entry[3];
+
+      const difficulty =
+        rawDifficulty === "Approachable" ? "Introductory" :
+        rawDifficulty === "Challenging" ? "Advanced" :
+        rawDifficulty;
+
+      return {
+        id: category + "-" + index,
+        category,
+        title: entry[0],
+        author: entry[1],
+        year: hasYear ? entry[2] : null,
+        difficulty,
+        description
+      };
+    })
+  );
+}
+  return catalog.flatMap(([category, entries]) =>
     entries.map((entry, index) => ({
       id: category + "-" + index,
       category,
