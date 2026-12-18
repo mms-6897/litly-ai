@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litly — Your Academic Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:#f8f6f1;
+  --surface:#fdfcf9;
+  --ink:#29251f;
+  --muted:#898176;
+  --red:#8d4235;
+  --red-soft:#f1e5df;
+  --green:#526c59;
+  --green-soft:#e9eee8;
+  --line:#e7e1d7;
+  --shadow:0 8px 30px rgba(49,39,27,.055);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  min-height:100vh;
+}
+button,textarea,input,select {font:inherit}
+button {cursor:pointer}
+.app {min-height:100vh;display:flex}
+.sidebar {
+  width:250px;flex-shrink:0;background:#f1eee7;
+  border-right:1px solid var(--line);padding:27px 18px;
+  display:flex;flex-direction:column;
+}
+.brand {padding:0 10px 27px;border-bottom:1px solid var(--line)}
+.brand h1 {
+  font-family:"Playfair Display",serif;font-size:30px;
+  font-weight:600;letter-spacing:-1px;margin:0;
+}
+.brand p {font-size:11px;color:var(--muted);margin:5px 0 0;letter-spacing:1.5px;text-transform:uppercase}
+.nav-label {font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:23px 10px 9px}
+.nav-btn {
+  width:100%;border:0;background:transparent;text-align:left;
+  color:#655e54;padding:11px 12px;border-radius:8px;
+  font-size:13px;margin:2px 0;transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active {background:#e8e1d7;color:var(--red)}
+.sidebar-bottom {margin-top:auto;padding:15px 10px 0;border-top:1px solid var(--line)}
+.local-note {font-size:11px;color:var(--muted);line-height:1.7}
+.main {flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.topbar {
+  min-height:74px;padding:15px 30px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  background:rgba(253,252,249,.72);
+}
+.topbar-title {font-family:"Playfair Display",serif;font-size:20px}
+.topbar-subtitle {font-size:11px;color:var(--muted);margin-top:3px}
+.status {font-size:11px;color:var(--green);display:flex;align-items:center;gap:7px}
+.status-dot {width:7px;height:7px;border-radius:50%;background:var(--green)}
+.content {width:min(100%,1050px);margin:0 auto;padding:28px 30px 35px;flex:1;display:flex;flex-direction:column}
+.view {display:none;flex:1;min-height:0}
+.view.active {display:flex;flex-direction:column}
+.welcome {
+  padding:26px 0 22px;border-bottom:1px solid var(--line);
+  margin-bottom:20px;
+}
+.eyebrow {font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--red);font-weight:700}
+.welcome h2 {
+  font-family:"Playfair Display",serif;font-size:34px;font-weight:500;
+  line-height:1.2;margin:10px 0 9px;letter-spacing:-.6px;
+}
+.welcome p {font-size:13px;color:#71695e;line-height:1.8;max-width:650px;margin:0}
+.course-row {display:flex;align-items:center;gap:10px;margin:17px 0 5px;flex-wrap:wrap}
+.course-row label {font-size:11px;color:var(--muted)}
+select,.text-input {
+  background:var(--surface);border:1px solid var(--line);border-radius:7px;
+  padding:9px 11px;color:var(--ink);font-size:12px;outline:none;
+}
+select:focus,.text-input:focus,textarea:focus {border-color:#b98b7e}
+.suggestions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 19px}
+.suggestion {
+  text-align:left;background:var(--surface);border:1px solid var(--line);
+  padding:14px 15px;border-radius:9px;transition:.2s;
+}
+.suggestion:hover {border-color:#c8a69a;transform:translateY(-1px)}
+.suggestion strong {display:block;font-family:"Playfair Display",serif;font-size:15px;font-weight:500}
+.suggestion span {display:block;font-size:11px;color:var(--muted);line-height:1.6;margin-top:5px}
+.chat-shell {
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  display:flex;flex-direction:column;flex:1;min-height:400px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.chat-head {
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.chat-head strong {font-family:"Playfair Display",serif;font-size:16px;font-weight:500}
+.chat-head small {display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.small-btn {
+  border:1px solid var(--line);background:transparent;border-radius:6px;
+  padding:7px 10px;color:#71695e;font-size:10px;
+}
+.small-btn:hover {background:var(--red-soft);color:var(--red)}
+.messages {
+  flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;
+  gap:17px;min-height:260px;scroll-behavior:smooth;
+}
+.message {display:flex;gap:10px;max-width:88%;align-items:flex-start}
+.message.user {align-self:flex-end;flex-direction:row-reverse}
+.avatar {
+  width:29px;height:29px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;background:#e9e2d7;color:var(--red);
+  font-family:"Playfair Display",serif;font-size:13px;
+}
+.message.user .avatar {background:var(--red);color:white;font-family:"DM Sans",sans-serif;font-size:10px}
+.bubble {
+  padding:12px 15px;border-radius:4px 11px 11px 11px;
+  background:#f3f0e9;font-size:12px;line-height:1.85;color:#39342d;
+  overflow-wrap:anywhere;
+}
+.message.user .bubble {background:var(--red-soft);border-radius:11px 4px 11px 11px}
+.bubble p {margin:0 0 9px}
+.bubble p:last-child {margin-bottom:0}
+.bubble ul,.bubble ol {padding-left:20px;margin:7px 0}
+.bubble li {margin:4px 0}
+.bubble strong {color:#332d26}
+.bubble h4 {font-family:"Playfair Display",serif;font-size:15px;font-weight:600;margin:10px 0 5px}
+.bubble .response-label {font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:6px}
+.chat-compose {border-top:1px solid var(--line);padding:13px 15px 14px;background:#fbfaf6}
+.compose-tools {display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.tool-chip {
+  border:1px solid var(--line);background:transparent;color:#786f63;
+  padding:5px 9px;border-radius:20px;font-size:10px;
+}
+.tool-chip:hover {border-color:#c5a195;color:var(--red)}
+.compose-row {display:flex;gap:9px;align-items:flex-end}
+#messageInput {
+  flex:1;resize:none;min-height:45px;max-height:130px;
+  border:1px solid var(--line);border-radius:8px;padding:12px;
+  background:white;font-size:12px;line-height:1.6;outline:none;color:var(--ink);
+}
+.send-btn {
+  background:var(--red);color:white;border:0;border-radius:8px;
+  padding:0 17px;height:45px;font-size:12px;
+}
+.send-btn:hover {background:#713328}
+.compose-hint {font-size:9px;color:#a0988d;margin:8px 2px 0}
+.panel {
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:20px;margin:14px 0;box-shadow:var(--shadow);
+}
+.panel h3 {font-family:"Playfair Display",serif;font-weight:500;font-size:20px;margin:0 0 7px}
+.panel p {font-size:12px;color:#71695e;line-height:1.8}
+.panel label {display:block;font-size:11px;color:#6f675c;margin:13px 0 6px}
+.panel textarea {
+  width:100%;min-height:100px;border:1px solid var(--line);border-radius:7px;
+  padding:12px;background:#fffefa;font-size:12px;line-height:1.7;resize:vertical;outline:none;
+}
+.primary-btn {border:0;background:var(--red);color:white;border-radius:7px;padding:10px 15px;font-size:11px;margin-top:10px}
+.secondary-btn {border:1px solid var(--line);background:transparent;color:#625b51;border-radius:7px;padding:10px 14px;font-size:11px;margin-top:10px}
+.output {background:#f3f0e9;border-left:3px solid var(--red);border-radius:5px;padding:15px;margin-top:14px;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.flashcard {
+  min-height:180px;background:#f3f0e9;border:1px solid var(--line);
+  border-radius:10px;padding:25px;display:flex;align-items:center;justify-content:center;
+  text-align:center;cursor:pointer;margin:16px 0;
+}
+.flashcard h3 {font-family:"Playfair Display",serif;font-size:24px;font-weight:500}
+.flashcard p {font-size:12px;color:var(--muted)}
+.word-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.word-item {background:#f5f2eb;border:1px solid var(--line);border-radius:8px;padding:12px}
+.word-item strong {font-family:"Playfair Display",serif;font-size:16px;font-weight:500}
+.word-item p {font-size:11px;line-height:1.6;margin:5px 0 0;color:#71695e}
+.footer-note {font-size:10px;color:#a0988d;line-height:1.7;margin-top:18px}
+.mobile-menu {display:none}
+@media(max-width:760px) {
+  .sidebar {width:205px}
+  .content {padding:20px 17px}
+  .topbar {padding:13px 17px}
+}
+@media(max-width:590px) {
+  .app {display:block}
+  .sidebar {width:100%;padding:12px 13px;border-right:0;border-bottom:1px solid var(--line)}
+  .brand {padding:0 6px 10px;border-bottom:0}
+  .brand h1 {font-size:24px}
+  .brand p {font-size:9px}
+  .nav-label,.sidebar-bottom {display:none}
+  .sidebar nav {display:flex;overflow-x:auto;gap:4px}
+  .nav-btn {white-space:nowrap;width:auto;padding:8px 10px;font-size:11px}
+  .main {min-height:calc(100vh - 105px)}
+  .topbar {min-height:58px}
+  .welcome h2 {font-size:28px}
+  .suggestions,.word-list {grid-template-columns:1fr}
+  .message {max-width:96%}
+  .messages {padding:14px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Litly.</h1>
+      <p>Read slowly. Think deeply.</p>
+    </div>
+
+    <div class="nav-label">Your companion</div>
+    <nav>
+      <button class="nav-btn active" data-view="chat">✧ &nbsp; Conversation</button>
+      <button class="nav-btn" data-view="vocabulary">Aa &nbsp; Vocabulary</button>
+      <button class="nav-btn" data-view="flashcards">▤ &nbsp; Flashcards</button>
+      <button class="nav-btn" data-view="essay">¶ &nbsp; Essay thinking</button>
+      <button class="nav-btn" data-view="about">i &nbsp; About Litly</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="local-note">
+        <strong>Private study space</strong><br>
+        Your conversations are stored locally in this browser. They are not synced between devices.
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="pageTitle">A conversation with Litly</div>
+        <div class="topbar-subtitle" id="pageSubtitle">An academic companion for curious minds.</div>
+      </div>
+      <div class="status"><span class="status-dot"></span> Browser prototype</div>
+    </header>
+
+    <div class="content">
+
+      <!-- CONVERSATION -->
+      <section class="view active" id="view-chat">
+        <div class="welcome">
+          <div class="eyebrow">Your academic companion</div>
+          <h2>Good thinking begins<br>with a good question.</h2>
+          <p>
+            Welcome to Litly. Bring a difficult concept, an unfinished argument,
+            a passage you cannot quite interpret, or simply a question you have
+            been carrying around. We can work through it carefully.
+          </p>
+          <div class="course-row">
+            <label for="subjectSelect">Current subject</label>
+            <select id="subjectSelect">
+              <option value="general">General learning</option>
+              <option value="aplang">AP English Language</option>
+              <option value="aplit">AP English Literature</option>
+              <option value="literature">Literature</option>
+              <option value="psychology">Psychology</option>
+              <option value="neuroscience">Neuroscience</option>
+              <option value="science">Science</option>
+              <option value="writing">Creative writing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Explain the difference between rhetorical analysis and argument in AP Lang.">
+            <strong>Understand a concept</strong>
+            <span>Work through a difficult academic idea.</span>
+          </button>
+          <button class="suggestion" data-prompt="Teach me how to analyze a poem beyond identifying literary devices.">
+            <strong>Read more deeply</strong>
+            <span>Explore interpretation, form, and meaning.</span>
+          </button>
+          <button class="suggestion" data-prompt="Help me improve the reasoning and commentary in my essay.">
+            <strong>Strengthen my writing</strong>
+            <span>Build a more defensible argument.</span>
+          </button>
+          <button class="suggestion" data-prompt="Teach me something interesting about neuroplasticity.">
+            <strong>Explore an idea</strong>
+            <span>Follow a question into a new subject.</span>
+          </button>
+        </div>
+
+        <div class="chat-shell">
+          <div class="chat-head">
+            <div>
+              <strong>Litly</strong>
+              <small>Academic tutor · Thoughtful by design</small>
+            </div>
+            <button class="small-btn" id="clearChat">Clear conversation</button>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="chat-compose">
+            <div class="compose-tools">
+              <button class="tool-chip" data-prompt="Give me a short quiz on my current subject.">Quiz me</button>
+              <button class="tool-chip" data-prompt="Give me five useful vocabulary words with definitions and examples.">Vocabulary</button>
+              <button class="tool-chip" data-prompt="Help me make a study plan for this subject.">Study plan</button>
+              <button class="tool-chip" data-prompt="Give me a challenging question to think about.">Challenge me</button>
+            </div>
+            <div class="compose-row">
+              <textarea id="messageInput" placeholder="Ask Litly a question..." rows="1"></textarea>
+              <button class="send-btn" id="sendBtn">Send ↗</button>
+            </div>
+            <div class="compose-hint">Enter to send · Shift + Enter for a new line</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOCABULARY -->
+      <section class="view" id="view-vocabulary">
+        <div class="welcome">
+          <div class="eyebrow">Language and expression</div>
+          <h2>Words worth knowing.</h2>
+          <p>A small vocabulary collection for precise reading, thoughtful writing, and stronger analysis.</p>
+        </div>
+        <div class="panel">
+          <h3>Personal vocabulary notebook</h3>
+          <p>Add a word you encounter and build a collection you can revisit.</p>
+          <label for="newWord">Word</label>
+          <input class="text-input" id="newWord" placeholder="e.g. equivocal" style="width:100%">
+          <label for="newDefinition">Definition and example</label>
+          <textarea id="newDefinition" placeholder="Write the meaning and a sentence using the word..."></textarea>
+          <button class="primary-btn" id="addWord">Add to notebook</button>
+        </div>
+        <div class="panel">
+          <h3>Your collection</h3>
+          <div class="word-list" id="wordList"></div>
+        </div>
+      </section>
+
+      <!-- FLASHCARDS -->
+      <section class="view" id="view-flashcards">
+        <div class="welcome">
+          <div class="eyebrow">Active recall</div>
+          <h2>Remember by retrieving.</h2>
+          <p>Test your understanding rather than simply rereading information.</p>
+        </div>
+        <div class="panel">
+          <div class="eyebrow">Literary and rhetorical concepts</div>
+          <div class="flashcard" id="flashcard">
+            <div>
+              <p id="flashLabel">Select reveal to begin</p>
+              <h3 id="flashFront">What is exigence?</h3>
+              <p id="flashBack" hidden></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="primary-btn" id="revealCard">Reveal answer</button>
+            <button class="secondary-btn" id="nextCard">Next card →</button>
+          </div>
+          <p class="footer-note">These cards are introductory study prompts. Add your own cards in a future version.</p>
+        </div>
+      </section>
+
+      <!-- ESSAY THINKING -->
+      <section class="view" id="view-essay">
+        <div class="welcome">
+          <div class="eyebrow">Writing with intention</div>
+          <h2>Think before you draft.</h2>
+          <p>Use this workspace to clarify your argument, evidence, and commentary before writing a complete essay.</p>
+        </div>
+        <div class="panel">
+          <h3>Essay thinking workspace</h3>
+          <label for="essayType">Essay type</label>
+          <select id="essayType" style="width:100%">
+            <option value="argument">AP Lang — Argument</option>
+            <option value="rhetorical">AP Lang — Rhetorical Analysis</option>
+            <option value="synthesis">AP Lang — Synthesis</option>
+            <option value="poetry">AP Lit — Poetry Analysis</option>
+            <option value="prose">AP Lit — Prose Fiction Analysis</option>
+            <option value="literary">AP Lit — Literary Argument</option>
+          </select>
+          <label for="essayClaim">Your central claim or thesis</label>
+          <textarea id="essayClaim" placeholder="What are you trying to argue?"></textarea>
+          <label for="essayEvidence">Evidence or textual details</label>
+          <textarea id="essayEvidence" placeholder="What specific evidence supports your claim?"></textarea>
+          <label for="essayCommentary">Commentary and reasoning</label>
+          <textarea id="essayCommentary" placeholder="How does the evidence prove your claim? Why does it matter?"></textarea>
+          <button class="primary-btn" id="reviewEssay">Review my thinking</button>
+          <div class="output" id="essayOutput" hidden></div>
+          <p class="footer-note">This is a guided planning aid, not an official AP score or an automated essay grader.</p>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="view" id="view-about">
+        <div class="welcome">
+          <div class="eyebrow">The philosophy</div>
+          <h2>Read slowly.<br>Remember more.</h2>
+          <p>Litly is designed around a simple belief: learning should involve curiosity, reflection, and active thinking—not just collecting information.</p>
+        </div>
+        <div class="panel">
+          <h3>How Litly approaches learning</h3>
+          <p><strong>Precision over performance.</strong> A complicated word is not automatically a sophisticated idea. Understanding matters more than sounding impressive.</p>
+          <p><strong>Reasoning over memorization.</strong> Facts are useful, but being able to explain connections is more powerful.</p>
+          <p><strong>Curiosity across disciplines.</strong> Literature, psychology, science, history, and art can illuminate one another.</p>
+          <p><strong>Honest feedback.</strong> Litly should identify weaknesses clearly and explain how to improve them.</p>
+        </div>
+        <div class="panel">
+          <h3>Your data</h3>
+          <p>Your conversation and vocabulary are saved in this browser using local storage. Clearing browser site data may erase them. They are not automatically backed up or shared across devices.</p>
+          <button class="secondary-btn" id="eraseData">Erase Litly's locally saved data</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   LITLY — FREE BROWSER-BASED ACADEMIC COMPANION
+   No API, no external AI service, no account required.
+   ========================================================= */
+
+const STORAGE = {
+  chat: "litly-assistant-chat-v1",
+  words: "litly-assistant-words-v1",
+  subject: "litly-assistant-subject-v1",
+  essay: "litly-assistant-essay-v1"
+};
+
+const $ = id => document.getElementById(id);
+
+const defaultMessage = {
+  role:"bot",
+  html:`<div class="response-label">A note from Litly</div>
+  <p>Welcome. I am here to help you approach ideas with precision and curiosity.</p>
+  <p>You can ask me about rhetoric, literature, vocabulary, psychology, neuroscience, science, or writing. I will aim to explain the reasoning behind an answer rather than simply provide one.</p>
+  <p>Where would you like to begin?</p>`
+};
+
+let chat = load(STORAGE.chat, []);
+let words = load(STORAGE.words, [
+  {word:"Ambivalent",definition:"Having mixed or conflicting feelings toward something. Example: She felt ambivalent about leaving a familiar place."},
+  {word:"Equivocal",definition:"Open to more than one interpretation; deliberately or unintentionally ambiguous."},
+  {word:"Juxtaposition",definition:"The placement of contrasting ideas or images near one another to highlight a difference."},
+  {word:"Qualify",definition:"To limit or modify a claim by adding conditions or acknowledging exceptions."},
+  {word:"Incongruity",definition:"A mismatch between elements that would ordinarily be expected to fit together."},
+  {word:"Concession",definition:"An acknowledgment that an opposing argument or perspective has some validity."}
+]);
+
+let currentCard = 0;
+let cardRevealed = false;
+
+const cards = [
+  ["Exigence","The issue, event, or circumstance that prompts a speaker or writer to communicate."],
+  ["Diction","A writer's deliberate word choices and the effects those choices create."],
+  ["Syntax","The arrangement of words and phrases into sentences; it can shape pace, emphasis, and tone."],
+  ["Juxtaposition","Placing contrasting elements together so their differences become meaningful."],
+  ["Motif","A recurring image, idea, object, or pattern that contributes to a work's meaning."],
+  ["Irony","A contrast between expectation and reality, or between what is said and what is meant."],
+  ["Concession","Acknowledging a reasonable point from an opposing position."],
+  ["Commentary","The reasoning that explains how evidence supports a claim and why that connection matters."]
+];
+
+function load(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch(error) {
+    return fallback;
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch(error) {
+    console.warn("Litly could not save this item in local storage.", error);
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[character]);
+}
+
+function setView(name) {
+  document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(button => button.classList.remove("active"));
+  $("view-" + name).classList.add("active");
+  document.querySelector(`[data-view="${name}"]`).classList.add("active");
+
+  const titles = {
+    chat:["A conversation with Litly","An academic companion for curious minds."],
+    vocabulary:["Your vocabulary notebook","Build a more precise relationship with language."],
+    flashcards:["Active recall","Retrieve, connect, and remember."],
+    essay:["Essay thinking workspace","Develop the reasoning before the draft."],
+    about:["The philosophy of Litly","A little more about how this companion works."]
+  };
+
+  $("pageTitle").textContent = titles[name][0];
+  $("pageSubtitle").textContent = titles[name][1];
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => setView(button.dataset.view));
+});
+
+function renderChat() {
+  const container = $("messages");
+  container.innerHTML = "";
+
+  const messages = chat.length ? chat : [defaultMessage];
+
+  messages.forEach(message => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "message " + (message.role === "user" ? "user" : "bot");
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = message.role === "user" ? "You" : "L";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = message.html;
+
+    wrapper.append(avatar,bubble);
+    container.appendChild(wrapper);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function addMessage(role, html) {
+  chat.push({role,html});
+  save(STORAGE.chat,chat);
+  renderChat();
+}
+
+function sendMessage(text) {
+  const clean = text.trim();
+  if (!clean) return;
+
+  addMessage("user", `<p>${escapeHTML(clean).replace(/\n/g,"<br>")}</p>`);
+  $("messageInput").value = "";
+
+  const response = respond(clean);
+  addMessage("bot", response);
+}
+
+function getSubject() {
+  return $("subjectSelect").value;
+}
+
+function respond(message) {
+  const text = message.toLowerCase();
+  const subject = getSubject();
+
+  if (/\b(hello|hi|hey|good morning|good afternoon)\b/.test(text)) {
+    return `<div class="response-label">A note from Litly</div>
+      <p>Hello. What are you thinking about today?</p>
+      <p>We can work through a concept, examine a piece of writing, or explore a question from another discipline.</p>`;
+  }
+
+  if (/\b(thank you|thanks|thx)\b/.test(text)) {
+    return `<p>You're welcome. The important thing is that you understand the reasoning well enough to use it independently.</p>`;
+  }
+
+  if (/\b(quiz|test me|practice questions)\b/.test(text)) {
+    return makeQuiz(subject);
+  }
+
+  if (/\b(vocabulary|vocab|words to learn|new words)\b/.test(text)) {
+    return `<div class="response-label">Vocabulary practice</div>
+      <p>Here are five useful words to study:</p>
+      <ol>
+        <li><strong>Nuance:</strong> a subtle distinction in meaning or expression.</li>
+        <li><strong>Qualify:</strong> to limit or refine a statement.</li>
+        <li><strong>Inherent:</strong> existing as a natural or essential part of something.</li>
+        <li><strong>Paradox:</strong> an apparently contradictory idea that may reveal a truth.</li>
+        <li><strong>Substantiate:</strong> to support a claim with evidence.</li>
+      </ol>
+      <p>Try writing one original sentence for each. Using a word accurately is more valuable than memorizing its definition.</p>`;
+  }
+
+  if (/\b(study plan|study schedule|how should i study)\b/.test(text)) {
+    return `<div class="response-label">A practical study structure</div>
+      <ol>
+        <li><strong>Retrieve:</strong> spend five minutes writing down what you already know without notes.</li>
+        <li><strong>Study:</strong> spend fifteen minutes addressing one specific knowledge gap.</li>
+        <li><strong>Apply:</strong> spend fifteen minutes using the concept in a question or written response.</li>
+        <li><strong>Reflect:</strong> spend five minutes identifying what remains unclear.</li>
+      </ol>
+      <p>Keep the session focused. A short period of active practice can be more useful than passively rereading for much longer.</p>`;
+  }
+
+  if (/\b(challenge me|interesting question|thought-provoking)\b/.test(text)) {
+    return `<div class="response-label">A question to consider</div>
+      <p>Can a text be considered persuasive if its audience agrees with its conclusion but rejects the reasoning used to reach it?</p>
+      <p>Consider the difference between persuasion, evidence, credibility, and emotional appeal. There is no need to rush toward an answer; the distinctions are the point.</p>`;
+  }
+
+  if (/\b(rhetorical analysis|rhetorical situation|rhetorical choices|rhetorical device)\b/.test(text)) {
+    return `<div class="response-label">AP English Language · Rhetorical analysis</div>
+      <h4>What rhetorical analysis actually asks you to do</h4>
+      <p>Rhetorical analysis examines how a writer's choices help achieve a purpose with a particular audience in a particular situation.</p>
+      <p>A useful chain of reasoning is:</p>
+      <ol>
+        <li><strong>Choice:</strong> What does the writer do? Consider diction, syntax, imagery, contrast, organization, or appeals.</li>
+        <li><strong>Evidence:</strong> Where can you see that choice in the text?</li>
+        <li><strong>Effect:</strong> What does the choice emphasize, suggest, or cause the audience to consider?</li>
+        <li><strong>Purpose:</strong> How does that effect contribute to the writer's larger purpose?</li>
+      </ol>
+      <p><strong>Common weakness:</strong> naming a device is not the same as analyzing it. Writing that an author uses imagery is only identification. Explain what the imagery makes the audience notice and why that matters to the argument.</p>`;
+  }
+
+  if (/\b(synthesis essay|synthesis)\b/.test(text)) {
+    return `<div class="response-label">AP English Language · Synthesis</div>
+      <p>A synthesis essay asks you to develop a defensible position on a prompt while using evidence from at least three provided sources.</p>
+      <ol>
+        <li>Read the prompt and identify the actual decision or issue it raises.</li>
+        <li>Develop your own position before allowing the sources to dictate your argument.</li>
+        <li>Choose sources that contribute distinct evidence or perspectives.</li>
+        <li>Explain how each source supports your reasoning.</li>
+        <li>Use sources in conversation with one another when that strengthens your argument.</li>
+      </ol>
+      <p><strong>Remember:</strong> synthesis is not a sequence of source summaries. Your argument should remain in control of the essay.</p>`;
+  }
+
+  if (/\b(argument essay|argument prompt|defensible thesis|line of reasoning)\b/.test(text)) {
+    return `<div class="response-label">AP English Language · Argument</div>
+      <p>An argument essay asks you to defend a position on a given issue using evidence and reasoning of your own choosing.</p>
+      <h4>Build a line of reasoning</h4>
+      <ol>
+        <li>Interpret the prompt carefully. Identify the tension or question beneath it.</li>
+        <li>Write a thesis that takes a defensible position.</li>
+        <li>Choose specific examples that genuinely support the claim.</li>
+        <li>Explain the relationship between each example and your argument.</li>
+        <li>Consider limitations or counterarguments when they add meaningful complexity.</li>
+      </ol>
+      <p>A thesis should do more than announce a topic. It should make a claim that a reasonable reader could question.</p>`;
+  }
+
+  if (/\b(ap lang|english language|language and composition)\b/.test(text)) {
+    return `<div class="response-label">AP English Language</div>
+      <p>AP Lang focuses on how arguments are constructed, communicated, and interpreted. Its three free-response tasks are:</p>
+      <ul>
+        <li><strong>Synthesis:</strong> develop an argument using provided sources.</li>
+        <li><strong>Rhetorical analysis:</strong> explain how a writer's rhetorical choices contribute to a purpose.</li>
+        <li><strong>Argument:</strong> defend a position using evidence and reasoning.</li>
+      </ul>
+      <p>Across all three, focus on a defensible thesis, specific evidence, and commentary that explains your reasoning.</p>`;
+  }
+
+  if (/\b(ap lit|literature and composition|literary analysis)\b/.test(text)) {
+    return `<div class="response-label">AP English Literature</div>
+      <p>AP Lit asks you to interpret literary works through close reading and analytical argument. Its three free-response tasks are:</p>
+      <ul>
+        <li><strong>Poetry analysis:</strong> analyze how poetic choices contribute to meaning.</li>
+        <li><strong>Prose fiction analysis:</strong> analyze how elements of prose fiction contribute to meaning.</li>
+        <li><strong>Literary argument:</strong> develop an interpretation of a work in response to a thematic prompt.</li>
+      </ul>
+      <p>Look beyond identifying devices. Ask how choices in language, structure, characterization, imagery, and form develop an interpretation.</p>`;
+  }
+
+  if (/\b(poem|poetry|poetic|stanza|meter|enjambment)\b/.test(text)) {
+    return `<div class="response-label">Reading poetry closely</div>
+      <p>Begin with the poem's movement rather than immediately searching for devices.</p>
+      <ol>
+        <li>Who appears to be speaking, and what situation are they in?</li>
+        <li>What changes between the beginning and the end?</li>
+        <li>Which images, contrasts, or patterns recur?</li>
+        <li>How do line breaks, sound, rhythm, or syntax shape the reading?</li>
+        <li>What interpretation can you defend using details from the poem?</li>
+      </ol>
+      <p>A strong interpretation explains how several choices work together. Avoid treating a poem as a checklist of isolated devices.</p>`;
+  }
+
+  if (/\b(neuroplasticity|plasticity|synapse|synaptic)\b/.test(text)) {
+    return `<div class="response-label">Neuroscience · Neuroplasticity</div>
+      <p><strong>Neuroplasticity</strong> is the nervous system's capacity to change its structure or function in response to experience, learning, development, and sometimes injury.</p>
+      <p>One important mechanism involves changes in the strength of connections between neurons. Repeated patterns of activity can contribute to changes in synaptic efficiency.</p>
+      <h4>Why it matters</h4>
+      <ul>
+        <li>Learning can alter how neural networks respond to information.</li>
+        <li>Experience contributes to development across the lifespan.</li>
+        <li>Plasticity is not unlimited; changes depend on biological and environmental conditions.</li>
+      </ul>
+      <p><strong>Think further:</strong> why might the ability to change in response to experience be beneficial during development but also require regulation?</p>`;
+  }
+
+  if (/\b(dopamine|reward system|reward pathway)\b/.test(text)) {
+    return `<div class="response-label">Neuroscience · Reward and motivation</div>
+      <p>Dopamine is a neurotransmitter involved in several processes, including movement, motivation, learning, and reward-related prediction.</p>
+      <p>It is misleading to describe dopamine simply as the brain's pleasure chemical. Dopamine signaling can help the brain learn which actions or cues predict important outcomes.</p>
+      <p><strong>Useful distinction:</strong> reward, motivation, reinforcement, and pleasure are related concepts, but they are not interchangeable.</p>
+      <p>When studying dopamine, ask which brain circuits and behaviors are being discussed rather than assuming every dopamine effect is the same.</p>`;
+  }
+
+  if (/\b(psychology|cognitive bias|behavior|behaviour|memory|conditioning)\b/.test(text)) {
+    return `<div class="response-label">Psychology · A starting framework</div>
+      <p>Psychology investigates behavior and mental processes using different theoretical and research approaches.</p>
+      <p>When studying a psychological concept, separate three questions:</p>
+      <ol>
+        <li><strong>Description:</strong> What behavior or mental process is being observed?</li>
+        <li><strong>Explanation:</strong> What mechanisms or theories might account for it?</li>
+        <li><strong>Evidence:</strong> What research supports the explanation, and what are its limitations?</li>
+      </ol>
+      <p>Be cautious about explanations that sound intuitively convincing but are not supported by evidence.</p>`;
+  }
+
+  if (/\b(thesis|claim|commentary|evidence|essay|paragraph)\b/.test(text)) {
+    return `<div class="response-label">Writing and argument</div>
+      <h4>Move from assertion to analysis</h4>
+      <p>A useful analytical paragraph does more than make a claim and insert an example. It explains the relationship between the example and the claim.</p>
+      <ol>
+        <li><strong>Claim:</strong> establish the point you want to prove.</li>
+        <li><strong>Evidence:</strong> provide a specific example or textual detail.</li>
+        <li><strong>Reasoning:</strong> explain how the evidence supports the claim.</li>
+        <li><strong>Significance:</strong> connect the point to the larger argument or interpretation.</li>
+      </ol>
+      <p>If your commentary could be removed without changing the paragraph's meaning, it may be too general. Ask yourself: what does this evidence actually demonstrate?</p>`;
+  }
+
+  if (/\b(literary device|figurative language|metaphor|symbolism|imagery|personification)\b/.test(text)) {
+    return `<div class="response-label">Literary analysis</div>
+      <p>A literary device is a choice or technique, not an interpretation by itself.</p>
+      <p>For example, identifying a metaphor is only the first step. Ask:</p>
+      <ul>
+        <li>What two ideas or things are being connected?</li>
+        <li>What qualities does the comparison emphasize?</li>
+        <li>Does the comparison change or develop throughout the work?</li>
+        <li>How does it contribute to the passage's larger meaning?</li>
+      </ul>
+      <p>Move from <em>what the author uses</em> to <em>what the choice helps the reader understand</em>.</p>`;
+  }
+
+  if (/\b(creative writing|story|character|plot|fiction|novel)\b/.test(text)) {
+    return `<div class="response-label">Creative writing</div>
+      <p>Strong fiction often develops from the tension between what a character wants, what they believe, and what reality allows.</p>
+      <p>Consider these questions:</p>
+      <ol>
+        <li>What does the character want immediately?</li>
+        <li>What deeper need or fear shapes that desire?</li>
+        <li>What contradiction exists within the character?</li>
+        <li>How does the setting create pressure or possibility?</li>
+        <li>What changes because of the character's choices?</li>
+      </ol>
+      <p>Try giving a character a meaningful contradiction. It can make their decisions feel less predictable and more human.</p>`;
+  }
+
+  if (/\b(what is|define|definition of|explain)\b/.test(text)) {
+    return `<div class="response-label">Let's clarify the concept</div>
+      <p>I can help build an explanation, but this prototype has a limited prepared knowledge base and may not recognize every topic.</p>
+      <p>Try naming the exact term or adding its subject area. For example: <em>Explain operant conditioning in psychology</em> or <em>Explain exigence in AP Lang</em>.</p>
+      <p>For an unfamiliar or advanced topic, verify the explanation against a textbook or reliable academic source.</p>`;
+  }
+
+  return `<div class="response-label">Let's examine your question</div>
+    <p>That is worth exploring. My current browser-based knowledge is limited, so I may not have a prepared explanation for this particular question.</p>
+    <p>Try breaking it into a smaller question:</p>
+    <ul>
+      <li>What concept are you trying to understand?</li>
+      <li>What part is confusing or uncertain?</li>
+      <li>What do you already think the answer might be?</li>
+    </ul>
+    <p>You can also select a subject above to help guide the conversation. I would rather be transparent about a limitation than invent an answer.</p>`;
+}
+
+function makeQuiz(subject) {
+  const quizzes = {
+    aplang:[
+      ["What is the primary purpose of rhetorical analysis?","To explain how a writer's choices contribute to a purpose in a particular rhetorical situation."],
+      ["What makes a thesis defensible?","It makes a specific claim that can be supported with reasoning and evidence."],
+      ["What is synthesis?","Developing an argument using evidence from multiple provided sources."]
+    ],
+    aplit:[
+      ["What is close reading?","Careful examination of textual details and how they contribute to meaning."],
+      ["Why is identifying a metaphor insufficient?","Analysis must explain what the comparison suggests and how it contributes to an interpretation."],
+      ["What is a defensible literary interpretation?","A reading of the work that can be supported by specific textual evidence and reasoning."]
+    ],
+    psychology:[
+      ["What is a hypothesis?","A testable prediction about a relationship or outcome."],
+      ["What is an independent variable?","The variable manipulated or used as the predictor in a study."],
+      ["Why does correlation not establish causation?","An association alone does not establish that one variable caused the other."]
+    ],
+    neuroscience:[
+      ["What is a synapse?","A junction through which neurons communicate with other cells."],
+      ["What is neuroplasticity?","The nervous system's capacity to change in response to experience or other conditions."],
+      ["What is a neurotransmitter?","A chemical messenger involved in communication between neurons or other cells."]
+    ],
+    science:[
+      ["What is a hypothesis?","A testable proposed explanation or prediction."],
+      ["Why are controls useful in experiments?","They help researchers interpret results by providing a comparison."],
+      ["What is a scientific model?","A representation used to explain, describe, or predict aspects of a system."]
+    ],
+    general:[
+      ["What is active recall?","Retrieving information from memory rather than simply rereading it."],
+      ["What is a thesis?","A central claim that an essay or argument develops and supports."],
+      ["What is evidence?","Information or examples used to support a claim."]
+    ]
+  };
+
+  const selected = quizzes[subject] || quizzes.general;
+  return `<div class="response-label">Quick knowledge check</div>
+    <p>Try answering these without looking anything up:</p>
+    ${selected.map((item,index)=>`<p><strong>${index+1}. ${item[0]}</strong><br><span style="color:#8d4235">Answer:</span> ${item[1]}</p>`).join("")}
+    <p>For a more challenging exercise, explain one answer in your own words and give an original example.</p>`;
+}
+
+/* Suggested prompts */
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => sendMessage(button.dataset.prompt));
+});
+
+$("sendBtn").addEventListener("click", () => sendMessage($("messageInput").value));
+
+$("messageInput").addEventListener("keydown",event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage($("messageInput").value);
+  }
+});
+
+$("clearChat").addEventListener("click",() => {
+  if (!confirm("Clear this conversation from this browser?")) return;
+  chat = [];
+  save(STORAGE.chat,chat);
+  renderChat();
+});
+
+$("subjectSelect").value = load(STORAGE.subject,"general");
+$("subjectSelect").addEventListener("change",() => {
+  save(STORAGE.subject,getSubject());
+});
+
+/* Vocabulary notebook */
+function renderWords() {
+  const container = $("wordList");
+  if (!words.length) {
+    container.innerHTML = "<p>Your notebook is empty. Add a word above to begin.</p>";
+    return;
+  }
+
+  container.innerHTML = words.map((item,index)=>`
+    <div class="word-item">
+      <strong>${escapeHTML(item.word)}</strong>
+      <p>${escapeHTML(item.definition)}</p>
+      <button class="small-btn" style="margin-top:8px" data-delete-word="${index}">Remove</button>
+    </div>
+  `).join("");
+
+  container.querySelectorAll("[data-delete-word]").forEach(button => {
+    button.addEventListener("click",() => {
+      words.splice(Number(button.dataset.deleteWord),1);
+      save(STORAGE.words,words);
+      renderWords();
+    });
+  });
+}
+
+$("addWord").addEventListener("click",() => {
+  const word = $("newWord").value.trim();
+  const definition = $("newDefinition").value.trim();
+
+  if (!word || !definition) {
+    alert("Please enter both a word and its definition.");
+    return;
+  }
+
+  words.unshift({word,definition});
+  save(STORAGE.words,words);
+  $("newWord").value = "";
+  $("newDefinition").value = "";
+  renderWords();
+});
+
+/* Flashcards */
+function renderCard() {
+  const card = cards[currentCard];
+  $("flashFront").textContent = card[0];
+  $("flashBack").textContent = card[1];
+  $("flashBack").hidden = !cardRevealed;
+  $("flashLabel").textContent = cardRevealed ? "Consider the definition" : "Try to recall the meaning";
+  $("revealCard").textContent = cardRevealed ? "Hide answer" : "Reveal answer";
+}
+
+$("revealCard").addEventListener("click",() => {
+  cardRevealed = !cardRevealed;
+  renderCard();
+});
+
+$("flashcard").addEventListener("click",() => {
+  cardRevealed = !cardRevealed;
+  renderCard();
+});
+
+$("nextCard").addEventListener("click",() => {
+  currentCard = (currentCard + 1) % cards.length;
+  cardRevealed = false;
+  renderCard();
+});
+
+/* Essay planning review */
+$("reviewEssay").addEventListener("click",() => {
+  const type = $("essayType").value;
+  const claim = $("essayClaim").value.trim();
+  const evidence = $("essayEvidence").value.trim();
+  const commentary = $("essayCommentary").value.trim();
+
+  const output = $("essayOutput");
+  const feedback = [];
+
+  if (!claim) feedback.push("THESIS / CLAIM: You have not entered a central claim. Write a specific, defensible interpretation or position.");
+  else if (claim.split(/\s+/).length < 8) feedback.push("THESIS / CLAIM: Your claim is brief. Check whether it establishes a clear position and responds to the full task.");
+  else feedback.push("THESIS / CLAIM: A claim is present. Review whether it is defensible, specific, and directly responsive to the prompt.");
+
+  if (!evidence) feedback.push("EVIDENCE: Add specific textual details, examples, or source material.");
+  else feedback.push("EVIDENCE: Material is present. Check its relevance, specificity, and accuracy.");
+
+  if (!commentary) feedback.push("COMMENTARY: Explain how your evidence supports your claim. Do not leave the reader to make the connection.");
+  else if (commentary.split(/\s+/).length < 20) feedback.push("COMMENTARY: Your explanation may need further development. Explain the connection between the evidence and your reasoning.");
+  else feedback.push("COMMENTARY: An explanation is present. Check that it analyzes the evidence rather than repeating it.");
+
+  const taskNames = {
+    argument:"AP Lang argument",
+    rhetorical:"AP Lang rhetorical analysis",
+    synthesis:"AP Lang synthesis",
+    poetry:"AP Lit poetry analysis",
+    prose:"AP Lit prose fiction analysis",
+    literary:"AP Lit literary argument"
+  };
+
+  output.hidden = false;
+  output.textContent = `WORKSPACE REVIEW — ${taskNames[type]}\n\n` + feedback.join("\n\n") +
+    "\n\nThis is a basic completeness check, not an AP rubric score. It cannot judge the quality of your reasoning, evidence, interpretation, or sophistication.";
+  save(STORAGE.essay,{type,claim,evidence,commentary});
+});
+
+/* Restore essay planner */
+const savedEssay = load(STORAGE.essay,null);
+if (savedEssay) {
+  $("essayType").value = savedEssay.type || "argument";
+  $("essayClaim").value = savedEssay.claim || "";
+  $("essayEvidence").value = savedEssay.evidence || "";
+  $("essayCommentary").value = savedEssay.commentary || "";
+}
+
+/* Erase local information */
+$("eraseData").addEventListener("click",() => {
+  if (!confirm("This will erase Litly's locally saved conversation, vocabulary, subject preference, and essay notes in this browser. Continue?")) return;
+
+  Object.values(STORAGE).forEach(key => localStorage.removeItem(key));
+  chat = [];
+  words = [];
+  renderChat();
+  renderWords();
+  $("essayClaim").value = "";
+  $("essayEvidence").value = "";
+  $("essayCommentary").value = "";
+  $("essayOutput").hidden = true;
+  $("subjectSelect").value = "general";
+  save(STORAGE.subject,"general");
+  alert("Local Litly data has been cleared.");
+});
+
+/* Initialize */
+renderChat();
+renderWords();
+renderCard();
+</script>
+</body>
+</html>
